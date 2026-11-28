@@ -33,7 +33,7 @@ class TransactionService {
 
     final response = await supabase
         .from('transactions')
-        .select()
+        .select('*, hotel_rooms!transactions_room_id_fkey(room_type)')
         .eq('user_id', user.id) //memastikan hanya transaksi milik pengguna tersebut yang diambil.
         .order('created_at', ascending: false); //.order('created_at', ascending: false) mengurutkan transaksi dari yang terbaru (jadi nnti di booking page, yg terbaru jd teratas)
 

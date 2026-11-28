@@ -12,6 +12,7 @@ class PaymentPage extends StatefulWidget {
   final int guest;
   final int room;
   final int roomId;
+  final String roomType;
   final int totalPrice;
   final DateTime checkInDate;
   final DateTime checkOutDate;
@@ -22,6 +23,7 @@ class PaymentPage extends StatefulWidget {
     required this.guest,
     required this.room,
     required this.roomId,
+    required this.roomType,
     required this.totalPrice,
     required this.checkInDate,
     required this.checkOutDate,
@@ -135,6 +137,7 @@ class _PaymentPage extends State<PaymentPage> {
           hotel: widget.hotel,
           guest: widget.guest,
           room: widget.room,
+          roomType: widget.roomType,
           roomId: widget.roomId,
           totalPrice: widget.totalPrice,
 

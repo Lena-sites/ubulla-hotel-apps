@@ -12,6 +12,7 @@ class ConfirmPage extends StatefulWidget {
   final int guest;
   final int room;
   final int roomId;
+  final String roomType;
   final int totalPrice;
   final String payMet;
   final DateTime checkInDate;
@@ -23,6 +24,7 @@ class ConfirmPage extends StatefulWidget {
     required this.guest,
     required this.room,
     required this.roomId,
+    required this.roomType,
     required this.totalPrice,
     required this.payMet,
     required this.checkInDate,
@@ -452,6 +454,7 @@ class _ConfirmPage extends State<ConfirmPage> {
                             hotel: widget.hotel,
                             guest: widget.guest,
                             room: widget.room,
+                            roomType: widget.roomType,
                             totalPrice: widget.totalPrice,
                             payMet: widget.payMet,
                             checkInDate: widget.checkInDate,

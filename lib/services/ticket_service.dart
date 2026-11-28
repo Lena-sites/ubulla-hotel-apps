@@ -10,7 +10,9 @@ class TicketService {
     required String username,
     required String email,
     required String hotelName,
+    required String roomType,
     required int guest,
+    required int room,
     required DateTime checkInDate,
     required DateTime checkOutDate,
   }) async {
@@ -19,7 +21,14 @@ class TicketService {
     // Membuat QR Code dari ID transaksi langsung, jadi ga perlu diubah ke gambar dulu
     final qrImage = pw.BarcodeWidget(
       barcode: pw.Barcode.qrCode(),
-      data: transactionId.toString(),
+      data: 'Transaction ID: $transactionId\n'
+          'Customer Username: $username\n'
+          'Hotel Name: $hotelName\n'
+          'Room Type: $roomType\n'
+          'Number of Guests: $guest\n'
+          'Number of Rooms: $room\n'
+          'Check-in: ${checkInDate.toString().split(' ')[0]}\n'
+          'Check-out: ${checkOutDate.toString().split(' ')[0]}',
       width: 180,
       height: 180,
     );

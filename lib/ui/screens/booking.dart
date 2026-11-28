@@ -406,6 +406,7 @@ class _BookingPage extends State<BookingPage> {
                                                   hotel: hotel,
                                                   guest: (transaction['guest'] as num).toInt(),
                                                   room: (transaction['room'] as num).toInt(),
+                                                  roomType: transaction['hotel_rooms']?['room_type'] ?? '-',
                                                   totalPrice: (transaction['total_price'] as num).toInt(),
                                                   payMet: transaction['payment_method'],
                                                   checkInDate: DateTime.parse(transaction['check_in']),

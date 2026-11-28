@@ -10,6 +10,7 @@ class TicketPage extends StatefulWidget {
   final Hotels hotel;
   final int guest;
   final int room;
+  final String roomType;
   final int totalPrice;
   final String payMet;
   final DateTime checkInDate;
@@ -20,6 +21,7 @@ class TicketPage extends StatefulWidget {
     required this.hotel,
     required this.guest,
     required this.room,
+    required this.roomType,
     required this.totalPrice,
     required this.payMet,
     required this.checkInDate,
@@ -104,7 +106,14 @@ class _TicketPage extends State<TicketPage> {
                   Divider(color: dividerColor, thickness: 1, height: 30),
                   //isi dari QR Code nya ini kode booking yaa
                   QrImageView(
-                    data: widget.transactionId.toString(), //isi QR Code, yaitu ID transaksi
+                    data: 'Transaction ID: ${widget.transactionId}\n'
+                        'Customer Username: $username\n'
+                        'Hotel Name: ${widget.hotel.name}\n'
+                        'Room Type: ${widget.roomType}\n'
+                        'Number of Guests: ${widget.guest}\n'
+                        'Number of Rooms: ${widget.room}\n'
+                        'Check-in: ${widget.checkInDate.toString().split(' ')[0]}\n'
+                        'Check-out: ${widget.checkOutDate.toString().split(' ')[0]}', //isi QR Code pas di scan
                     version: QrVersions.auto, //menentukan versi QR secara otomatis
                     size: 250,
                     backgroundColor: Colors.white,
@@ -207,6 +216,8 @@ class _TicketPage extends State<TicketPage> {
                           email: userEmail,
                           hotelName: widget.hotel.name,
                           guest: widget.guest,
+                          roomType: widget.roomType,
+                          room: widget.room,
                           checkInDate: widget.checkInDate,
                           checkOutDate: widget.checkOutDate,
                         );
