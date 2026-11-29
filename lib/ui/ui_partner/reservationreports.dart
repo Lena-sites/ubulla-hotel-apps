@@ -25,11 +25,18 @@ class _ReservationReportsPageState extends State<ReservationReportsPage> {
     const green = Color(0xFF10B981);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: const Color(0xFFF5F3EC),
       appBar: AppBar(
-        title: const Text('Reservation Reports'),
-        backgroundColor: Colors.white,
-        foregroundColor: Colors.black,
+        title: const Text(
+          'Reservation Reports',
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            color: Color(0xFF394438),
+          ),
+        ),
+        backgroundColor: const Color(0xFFF5F3EC),
+        foregroundColor: const Color(0xFF394438),
+        elevation: 0,
       ),
       body: FutureBuilder(
         future: reservationsFuture,

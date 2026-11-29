@@ -44,6 +44,9 @@ class _MyAppState extends State<MyApp>{
   //Simpan Future agar tidak dipanggil berulang
   late Future<Widget> _initialPageFuture;
 
+  //Atur tema berdasarkan role
+  bool _isCustomer = false;
+
   //fungsi untuk menentukan halaman awal.
   Future<Widget> _getInitialPage() async {
     final supabase = Supabase.instance.client;
@@ -60,6 +63,11 @@ class _MyAppState extends State<MyApp>{
         .maybeSingle();
 
     final role = profile?['role'];
+    if (mounted) {
+      setState(() {
+        _isCustomer = role == 'customer';
+      });
+    }
 
     if (role == 'admin') {
       return const AdminDashboard();
@@ -112,6 +120,7 @@ class _MyAppState extends State<MyApp>{
     _initialPageFuture = _getInitialPage();
     _authSubscription = Supabase.instance.client.auth.onAuthStateChange.listen((data) {
       if (data.event == AuthChangeEvent.signedIn) {
+        _updateCurrentRole();
         _listenToRoleChanges();
       }
 
@@ -120,6 +129,7 @@ class _MyAppState extends State<MyApp>{
           Supabase.instance.client.removeChannel(_profileChannel!);
           _profileChannel = null;
         }
+        _isCustomer = false;
       }
 
       if (data.event == AuthChangeEvent.passwordRecovery) {
@@ -153,6 +163,25 @@ class _MyAppState extends State<MyApp>{
     }
 
     super.dispose();
+  }
+
+  Future<void> _updateCurrentRole() async {
+    final supabase = Supabase.instance.client;
+    final user = supabase.auth.currentUser;
+
+    if (user == null) return;
+
+    final profile = await supabase
+        .from('profiles')
+        .select('role')
+        .eq('id', user.id)
+        .maybeSingle();
+
+    if (!mounted) return;
+
+    setState(() {
+      _isCustomer = profile?['role'] == 'customer';
+    });
   }
 
   @override
@@ -205,7 +234,8 @@ class _MyAppState extends State<MyApp>{
           ),
 
           // tema yang sedang aktif
-          themeMode: currentTheme,
+          //Kalau role Customer atau Admin, tema selalu Light Mode
+          themeMode: _isCustomer ? currentTheme : ThemeMode.light,
 
           //Kalau sesi login tersimpan dan role admin → AdminDashboard
           //Kalau role user → HomePage

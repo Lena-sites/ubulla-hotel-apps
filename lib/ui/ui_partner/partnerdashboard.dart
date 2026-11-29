@@ -9,8 +9,8 @@ import 'package:hotelapps/ui/ui_partner/reservationreports.dart';
 class PartnerDashboard extends StatelessWidget {
   const PartnerDashboard({super.key});
 
-  static const Color primaryGreen = Color(0xFF10B981);
-  static const Color darkGreen = Color(0xFF047857);
+  static const Color primaryGreen = Color(0xFF68745B);
+  static const Color darkGreen = Color(0xFF394438);
 
   Future<void> _signOut(BuildContext context) async {
     final confirmed = await showDialog<bool>(
@@ -72,23 +72,55 @@ class PartnerDashboard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF7F9F8),
+      backgroundColor: const Color(0xFFF5F3EC),
       appBar: AppBar(
-        backgroundColor: Colors.white,
-        foregroundColor: const Color(0xFF1F2937),
-        elevation: 0,
-        title: const Text(
-          'UBULLA Partner',
-          style: TextStyle(fontWeight: FontWeight.bold),
+        backgroundColor: Theme.of(context).appBarTheme.backgroundColor,
+        title: Row(
+          children: [
+            ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: Image.asset(
+                  'assets/images/logo.png',
+                  width: 40,
+                  height: 40,
+                )
+            ),
+            SizedBox(width: 5,),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('UBULLA',
+                    style: TextStyle(fontFamily: 'Cormorant_Garamond', fontSize: 18),
+                  ),
+                  Text('Hotel and Resort',
+                    style: TextStyle(fontFamily: 'Cormorant_Garamond', fontSize: 9),
+                  )
+                ],
+              ),
+            ),
+          ],
         ),
-        actions: [
-          IconButton(
-            onPressed: () {},
-            icon: const Icon(Icons.notifications_none_rounded),
-          ),
-          const SizedBox(width: 8),
-        ],
+        automaticallyImplyLeading: false, //matiin tanda panah back otomatis
       ),
+      // appBar: AppBar(
+      //   // backgroundColor: Colors.white,
+      //   // foregroundColor: const Color(0xFF1F2937),
+      //   backgroundColor: const Color(0xFFF5F3EC),
+      //   foregroundColor: const Color(0xFF394438),
+      //   elevation: 0,
+      //   title: const Text(
+      //     'UBULLA Partner',
+      //     style: TextStyle(fontWeight: FontWeight.bold),
+      //   ),
+      //   actions: [
+      //     IconButton(
+      //       onPressed: () {},
+      //       icon: const Icon(Icons.notifications_none_rounded),
+      //     ),
+      //     const SizedBox(width: 8),
+      //   ],
+      // ),
 
       body: SafeArea(
         child: SingleChildScrollView(
@@ -102,7 +134,10 @@ class PartnerDashboard extends StatelessWidget {
                 padding: const EdgeInsets.all(22),
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [primaryGreen, darkGreen],
+                    colors: [
+                      Color(0xFF193B40),
+                      Color(0xFF31565A),
+                    ],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                   ),
@@ -145,7 +180,8 @@ class PartnerDashboard extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 19,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF1F2937),
+                  color: Color(0xFF394438),
+                  // color: Color(0xFF1F2937),
                 ),
               ),
               const SizedBox(height: 6),

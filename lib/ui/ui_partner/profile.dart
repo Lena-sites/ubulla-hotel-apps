@@ -192,7 +192,7 @@ class _PartnerProfilePageState extends State<PartnerProfilePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF7F9F8),
+      backgroundColor: const Color(0xFFF5F3EC),
       appBar: AppBar(
         title: const Text(
           'My Profile',
@@ -214,7 +214,12 @@ class _PartnerProfilePageState extends State<PartnerProfilePage> {
               padding: const EdgeInsets.all(22),
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
-                  colors: [primaryGreen, Color(0xFF047857)],
+                  colors: [
+                    Color(0xFF193B40),
+                    Color(0xFF31565A),
+                  ],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
                 ),
                 borderRadius: BorderRadius.circular(18),
               ),

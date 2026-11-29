@@ -84,6 +84,7 @@ class _PartnerHelpPageState extends State<PartnerHelpPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor:  Colors.white,
       appBar: AppBar(
         title: const Text('Help & Support'),
       ),

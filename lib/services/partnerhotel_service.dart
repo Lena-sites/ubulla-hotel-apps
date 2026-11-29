@@ -284,5 +284,29 @@ class PartnerHotelService {
     });
   }
 
+  Future<void> updatePartnerHotelImage({
+    required int hotelId,
+    required String imageUrl,
+  }) async {
+    final user = supabase.auth.currentUser;
+
+    if (user == null) {
+      throw Exception('User belum login');
+    }
+
+    final result = await supabase
+        .from('hotels')
+        .update({
+      'image_url': imageUrl,
+    })
+        .eq('id', hotelId)
+        .eq('partner_id', user.id)
+        .select('id')
+        .maybeSingle();
+
+    if (result == null) {
+      throw Exception('Gagal menyimpan foto hotel.');
+    }
+  }
 
 }

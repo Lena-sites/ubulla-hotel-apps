@@ -745,7 +745,23 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
           .from('hotel-images')
           .getPublicUrl(fileName);
 
-      await saveHotelChanges(imageUrl: imageUrl);
+      await _service.updatePartnerHotelImage(
+        hotelId: widget.hotel.id,
+        imageUrl: imageUrl,
+      );
+
+      if (!mounted) return;
+
+      setState(() {
+        hotelImageUrl = imageUrl;
+      });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Hotel photo updated successfully!'),
+          backgroundColor: primaryColor,
+        ),
+      );
     } catch (e) {
       if (!mounted) return;
 
@@ -1186,14 +1202,17 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF7F9F8),
+      backgroundColor: const Color(0xFFF5F3EC),
       appBar: AppBar(
         title: const Text(
           'Hotel Details',
-          style: TextStyle(fontWeight: FontWeight.bold),
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            color: Color(0xFF394438),
+          ),
         ),
-        backgroundColor: primaryColor,
-        foregroundColor: Colors.white,
+        backgroundColor: const Color(0xFFF5F3EC),
+        foregroundColor: const Color(0xFF394438),
         elevation: 0,
       ),
       body: SingleChildScrollView(

@@ -73,14 +73,17 @@ class _MyHotelsPageState extends State<MyHotelsPage> {
     }).toList();
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF7F9F8),
+      backgroundColor: const Color(0xFFF5F3EC),
       appBar: AppBar(
         title: const Text(
           'My Hotels',
-          style: TextStyle(fontWeight: FontWeight.bold),
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            color: Color(0xFF394438),
+          ),
         ),
-        backgroundColor: const Color(0xFF10B981),
-        foregroundColor: Colors.white,
+        backgroundColor: const Color(0xFFF5F3EC),
+        foregroundColor: const Color(0xFF394438),
         elevation: 0,
       ),
 
