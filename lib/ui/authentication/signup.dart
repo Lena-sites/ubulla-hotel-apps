@@ -27,7 +27,7 @@ class _SignupPageState extends State<SignupPage>{
             child: Column(
               children: [
                 Image.asset(
-                  'assets/images/logo.png',
+                  'assets/images/app_icon.png',
                   width: 100,
                   height: 100,
                 ),

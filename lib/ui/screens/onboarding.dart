@@ -122,7 +122,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                       ClipRRect(
                         borderRadius: BorderRadius.circular(24),
                         child: Image.asset(
-                          'assets/images/logo.png',
+                          'assets/images/app_icon.png',
                           width: 120,
                           height: 120,
                         ),

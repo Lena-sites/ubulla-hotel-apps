@@ -110,7 +110,7 @@ class _HomePageState extends State<HomePage>{
             ClipRRect(
                 borderRadius: BorderRadius.circular(12),
                 child: Image.asset(
-                  'assets/images/logo.png',
+                  'assets/images/app_icon.png',
                   width: 40,
                   height: 40,
                 )

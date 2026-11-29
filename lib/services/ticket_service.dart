@@ -1,8 +1,8 @@
-import 'dart:io';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
-import 'package:path_provider/path_provider.dart';
-import 'package:share_plus/share_plus.dart';
+import 'package:file_saver/file_saver.dart';
+// import 'package:path_provider/path_provider.dart';
+// import 'package:share_plus/share_plus.dart';
 // import 'package:file_saver/file_saver.dart';
 
 
@@ -75,17 +75,18 @@ class TicketService {
     );
 
     final pdfBytes = await pdf.save();
-    // Simpan sementara di folder app, lalu buka share sheet Android
-    final dir = await getTemporaryDirectory();
-    final file = File('${dir.path}/ticket_$transactionId.pdf');
-    await file.writeAsBytes(pdfBytes);
 
-    await SharePlus.instance.share(
-      ShareParams(
-        files: [XFile(file.path, mimeType: 'application/pdf')],
-        subject: 'Ticket UBULLA #$transactionId',
-      ),
+    // Muncul pemilih lokasi bawaan Android, tanpa permission storage
+    final path = await FileSaver.instance.saveAs(
+      name: 'ticket_$transactionId',
+      bytes: pdfBytes,
+      fileExtension: 'pdf',
+      mimeType: MimeType.pdf,
     );
+
+    if (path == null) {
+      throw 'Penyimpanan dibatalkan';
+    }
     // await FileSaver.instance.saveToDownloads(
     //   name: 'ticket_$transactionId',
     //   bytes: pdfBytes,
