@@ -44,14 +44,29 @@ class _DetailPage extends State<DetailPage> {
     final latitude = widget.hotel.latitude;
     final longitude = widget.hotel.longitude;
 
-    final url = Uri.parse(
-      'https://www.google.com/maps/search/?api=1&query=$latitude,$longitude',
+    final url = Uri.https(
+      'www.google.com',
+      '/maps/search/',
+      {
+        'api': '1',
+        'query': '$latitude,$longitude',
+      },
     );
 
-    if (await canLaunchUrl(url)) {
+    try {
       await launchUrl(
         url,
         mode: LaunchMode.externalApplication,
+      );
+    } catch (e) {
+      debugPrint('Gagal membuka Google Maps: $e');
+
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Gagal membuka Google Maps'),
+        ),
       );
     }
   }
