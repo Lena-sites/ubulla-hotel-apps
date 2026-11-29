@@ -533,7 +533,10 @@ class _DetailPage extends State<DetailPage> {
                   child: Center(
                     child: CircularProgressIndicator(),
                   ),
-                ) else
+                )
+              else if (selectedRoom == null)
+                const SizedBox.shrink()
+              else
               Container( //ttampilan
                 width: screenWidth,
                 height: 70,
