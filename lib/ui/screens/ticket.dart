@@ -210,17 +210,25 @@ class _TicketPage extends State<TicketPage> {
                     height: 50,
                     child: ElevatedButton(
                       onPressed: () async {
-                        await ticketService.downloadTicket(
-                          transactionId: widget.transactionId,
-                          username: username?.toString() ?? '',
-                          email: userEmail,
-                          hotelName: widget.hotel.name,
-                          guest: widget.guest,
-                          roomType: widget.roomType,
-                          room: widget.room,
-                          checkInDate: widget.checkInDate,
-                          checkOutDate: widget.checkOutDate,
-                        );
+                        try {
+                          await ticketService.downloadTicket(
+                            transactionId: widget.transactionId,
+                            username: username?.toString() ?? '',
+                            email: userEmail,
+                            hotelName: widget.hotel.name,
+                            guest: widget.guest,
+                            roomType: widget.roomType,
+                            room: widget.room,
+                            checkInDate: widget.checkInDate,
+                            checkOutDate: widget.checkOutDate,
+                          );
+                        } catch (e, st) {
+                          debugPrint('Download ticket error: $e\n$st');
+                          if (!context.mounted) return;
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text('Gagal download: $e')),
+                          );
+                        }
                       },
                       style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
                       child: Text(
