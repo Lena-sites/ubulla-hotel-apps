@@ -1,4 +1,5 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:flutter/foundation.dart';
 
 //all proses authentication diatur ama backend dari supabase
 //Memanggil Google OAuth melalui Supabase
@@ -11,7 +12,10 @@ class AuthService {
   Future<void> loginWithGoogle() async {
     await supabase.auth.signInWithOAuth(
       OAuthProvider.google,
-      redirectTo: 'http://localhost:5000',
+      // redirectTo: 'http://localhost:5000',
+      redirectTo: kIsWeb
+          ? 'http://localhost:5000'
+          : 'com.example.hotelapps://login-callback/',
     );
   }
 
@@ -31,7 +35,10 @@ class AuthService {
   Future<void> signUpWithGoogle() async {
     await supabase.auth.signInWithOAuth(
       OAuthProvider.google,
-      redirectTo: 'http://localhost:5000',
+      // redirectTo: 'http://localhost:5000',
+      redirectTo: kIsWeb
+          ? 'http://localhost:5000'
+          : 'com.example.hotelapps://login-callback/',
     );
   }
 
