@@ -4,6 +4,7 @@ import 'package:hotelapps/ui/screens/onboarding.dart';
 import 'package:hotelapps/ui/ui_admin/hotelmanagement.dart';
 import 'package:hotelapps/ui/ui_admin/customermanagement.dart';
 import 'package:hotelapps/ui/ui_admin/partnerapproval.dart';
+import 'package:hotelapps/ui/ui_admin/partnermanagement.dart';
 
 class AdminDashboard extends StatefulWidget {
   const AdminDashboard({super.key});
@@ -316,6 +317,57 @@ class _AdminDashboard extends State<AdminDashboard> {
                             SizedBox(height: 12),
                             Text(
                               'CUSTOMER\nMANAGEMENT',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                color: Color(0xFF10A05A),
+                                fontWeight: FontWeight.bold,
+                                fontSize: 11,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+
+                    // PARTNER MANAGEMENT
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const PartnerManagementPage(),
+                          ),
+                        );
+                      },
+                      child: Container(
+                        width: 125,
+                        height: 125,
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(15),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.12),
+                              blurRadius: 5,
+                              offset: const Offset(0, 3),
+                            ),
+                          ],
+                        ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            CircleAvatar(
+                              radius: 22,
+                              backgroundColor: Color(0xFF10A05A),
+                              child: Icon(
+                                Icons.business_center_rounded,
+                                color: Colors.white,
+                                size: 25,
+                              ),
+                            ),
+                            SizedBox(height: 12),
+                            Text(
+                              'PARTNER\nMANAGEMENT',
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 color: Color(0xFF10A05A),
