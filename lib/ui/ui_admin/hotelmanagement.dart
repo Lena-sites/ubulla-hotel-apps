@@ -205,7 +205,7 @@ class _HotelManagementPageState extends State<HotelManagementPage> {
     if (newStatus == null || newStatus == hotel.status) return;
 
     try {
-      await _service.changeHotelStatus(hotel.id, newStatus);
+      await _service.updateHotelStatus(hotel.id, newStatus);
 
       if (!mounted) return;
 

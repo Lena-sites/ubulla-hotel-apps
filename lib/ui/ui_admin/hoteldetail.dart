@@ -447,7 +447,7 @@ class _HotelDetailPageState extends State<HotelDetailPage> {
                 ElevatedButton(
                   onPressed: () async {
                     try {
-                      await _service.changeHotelStatus(
+                      await _service.updateHotelStatus(
                         widget.hotel.id,
                         selectedStatus,
                       );

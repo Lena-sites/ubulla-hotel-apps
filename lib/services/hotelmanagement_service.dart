@@ -25,33 +25,6 @@ class HotelManagementService {
         .single();
   }
 
-  // Memproses pembatalan booking dan notifikasi refund
-  Future<void> processHotelRefunds(int hotelId) async {
-    final response = await supabase.functions.invoke(
-      'process-hotel-refunds', //pemanggil Edge Function
-      body: {
-        'hotel_id': hotelId,
-      },
-    );
-
-    if (response.status != 200) {
-      throw Exception(
-        'Gagal memproses refund: ${response.data}',
-      );
-    }
-  }
-
-  // Mengubah status hotel sekaligus memproses refund jika diperlukan
-  Future<void> changeHotelStatus(int hotelId, String newStatus) async {
-    // Simpan perubahan status hotel terlebih dahulu
-    await updateHotelStatus(hotelId, newStatus);
-
-    // Proses refund hanya jika hotel Non-active atau Suspend
-    if (newStatus == 'Non-active' || newStatus == 'Suspend') {
-      await processHotelRefunds(hotelId);
-    }
-  }
-
   //fungsi update nama hotel
   Future<void> updateHotelName(int hotelId, String newName) async {
     await supabase

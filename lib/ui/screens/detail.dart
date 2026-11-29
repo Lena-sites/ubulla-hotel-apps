@@ -266,7 +266,7 @@ class _DetailPage extends State<DetailPage> {
                           ),
                         ),
                         Spacer(),
-                        Text('See All', style: TextStyle(color: Colors.green, fontWeight: FontWeight.bold),)
+                        Text('Hotel Moments', style: TextStyle(color: Colors.green, fontWeight: FontWeight.bold),)
                       ],
                     ),
                     SizedBox(height: 5,),
