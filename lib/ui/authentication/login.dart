@@ -130,7 +130,7 @@ class _LoginPageState extends State<LoginPage>{
                 SizedBox(height: 10),
                 Text('Welcome Back!',style: TextStyle(
                     fontSize: 25,
-                    color: Colors.black,
+                    color: Theme.of(context).colorScheme.onSurface,
                     decoration: TextDecoration.none
                 ),
                     textAlign: TextAlign.center
@@ -138,7 +138,7 @@ class _LoginPageState extends State<LoginPage>{
                 SizedBox(height: 10),
                 Text('Log in to your Ubulla account and discover a comfortable stay for your next journey.', style: TextStyle(
                     fontSize: 16,
-                    color: Colors.grey,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                     decoration: TextDecoration.none
                 ),
                     textAlign: TextAlign.center
@@ -150,13 +150,35 @@ class _LoginPageState extends State<LoginPage>{
                   controller: emailController,
                   keyboardType: TextInputType.emailAddress,
                   decoration: InputDecoration(
+                      filled: true,
+                      fillColor: Theme.of(context).colorScheme.surface,
+                      labelStyle: TextStyle(
+                        color: Theme.of(context).colorScheme.onSurface,
+                      ),
+                      prefixIconColor: Theme.of(context).colorScheme.onSurface,
                       labelText: 'Enter your email address',
                       prefixIcon: Icon(Icons.email_outlined),
                       floatingLabelBehavior: FloatingLabelBehavior.auto, //supaya pas pencet field inputnya, textnya jd naik ke atas kiri
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-                    //kondisi klo fieldnya ditekan, bordernya tetap warna hitam
-                    focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12),borderSide: BorderSide(color: Colors.black)),
-                    floatingLabelStyle: TextStyle(color: Colors.black) //warna labelTextnya saat floating biar tetap hitam
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide(
+                        color: Theme.of(context).colorScheme.outline,
+                      ),
+                    ),
+
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide(
+                        color: Theme.of(context).colorScheme.primary,
+                      ),
+                    ),
+
+                    floatingLabelStyle: TextStyle(
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
+                  ),
+                  style: TextStyle(
+                    color: Theme.of(context).colorScheme.onSurface,
                   ),
                 ),
                 SizedBox(height: 20),
@@ -165,6 +187,12 @@ class _LoginPageState extends State<LoginPage>{
                   controller: passwordController,
                   obscureText: _obscurePassword,
                   decoration: InputDecoration(
+                      filled: true,
+                      fillColor: Theme.of(context).colorScheme.surface,
+                      labelStyle: TextStyle(
+                        color: Theme.of(context).colorScheme.onSurface,
+                      ),
+                    prefixIconColor: Theme.of(context).colorScheme.onSurface,
                       labelText: 'Enter your Password',
                       prefixIcon: Icon(Icons.lock_outline),
                       floatingLabelBehavior: FloatingLabelBehavior.auto, //supaya pas pencet field inputnya, textnya jd naik ke atas kiri
@@ -174,12 +202,31 @@ class _LoginPageState extends State<LoginPage>{
                               _obscurePassword=!_obscurePassword;
                             });
                           },
-                          icon: Icon(_obscurePassword ? Icons.visibility_off: Icons.visibility)
+                        icon: Icon(
+                          _obscurePassword ? Icons.visibility_off : Icons.visibility,
+                          color: Theme.of(context).colorScheme.onSurface,
+                        ),
                       ),
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-                      //kondisi klo fieldnya ditekan, bordernya tetap warna hitam
-                      focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12),borderSide: BorderSide(color: Colors.black)),
-                      floatingLabelStyle: TextStyle(color: Colors.black) //warna labelTextnya saat floating biar tetap hitam
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide(
+                        color: Theme.of(context).colorScheme.outline,
+                      ),
+                    ),
+
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide(
+                        color: Theme.of(context).colorScheme.primary,
+                      ),
+                    ),
+
+                    floatingLabelStyle: TextStyle(
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
+                  ),
+                  style: TextStyle(
+                    color: Theme.of(context).colorScheme.onSurface,
                   ),
                 ),
                 SizedBox(height: 20),
@@ -224,8 +271,13 @@ class _LoginPageState extends State<LoginPage>{
                   children: [
                     Expanded(child: Divider()),
                     Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 15),
-                      child: Text('OR', style: TextStyle(color: Colors.grey)),
+                      padding: EdgeInsets.symmetric(horizontal: 15),
+                      child: Text(
+                        'OR',
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
+                      ),
                     ),
                     Expanded(child: Divider())
                   ],
@@ -241,7 +293,10 @@ class _LoginPageState extends State<LoginPage>{
                       minimumSize: Size(double.infinity, 50),
                       backgroundColor: Colors.white,
                       foregroundColor: Colors.black,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12), side: BorderSide(color: Colors.black)),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        side: BorderSide(color: Colors.grey.shade400),
+                      ),
                     ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -265,7 +320,7 @@ class _LoginPageState extends State<LoginPage>{
                     },
                     //supaya ga ada efek2 di pas mau mencet tulisannya
                     style: TextButton.styleFrom(overlayColor: Colors.transparent),
-                    child: Text('Forgot Password?',style: TextStyle(color: Colors.black, fontSize: 14, decoration: TextDecoration.underline,))
+                    child: Text('Forgot Password?',style: TextStyle(color: Theme.of(context).colorScheme.onSurface, fontSize: 14, decoration: TextDecoration.underline,))
                 ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,

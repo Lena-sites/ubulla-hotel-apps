@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hotelapps/ui/ui_partner/myhotels.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:hotelapps/ui/screens/onboarding.dart';
+import 'package:hotelapps/ui/screens/splashscreen.dart';
 import 'package:hotelapps/ui/ui_partner/profile.dart';
 import 'package:hotelapps/ui/ui_partner/partnerhelp.dart';
 import 'package:hotelapps/ui/ui_partner/reservationreports.dart';
@@ -53,7 +53,7 @@ class PartnerDashboard extends StatelessWidget {
       Navigator.pushAndRemoveUntil(
         context,
         MaterialPageRoute(
-          builder: (context) => const OnboardingPage(),
+          builder: (context) => const SplashScreen(),
         ),
             (route) => false,
       );

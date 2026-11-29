@@ -1,13 +1,15 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:hotelapps/ui/authentication/resetpassword.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:hotelapps/ui/screens/onboarding.dart';
+import 'package:hotelapps/ui/screens/splashscreen.dart';
 import 'package:hotelapps/services/auth_state.dart';
 import 'package:hotelapps/services/theme_controller.dart';
 import 'package:hotelapps/ui/screens/home.dart';
 import 'package:hotelapps/ui/ui_admin/admindashboard.dart';
 import 'package:hotelapps/ui/ui_partner/partnerdashboard.dart';
+import 'package:hotelapps/ui/authentication/login.dart';
 
 
 final navigatorKey = GlobalKey<NavigatorState>();
@@ -53,7 +55,7 @@ class _MyAppState extends State<MyApp>{
     final user = supabase.auth.currentUser;
 
     if (user == null) {
-      return const OnboardingPage();
+      return const SplashScreen();
     }
 
     final profile = await supabase
@@ -77,7 +79,7 @@ class _MyAppState extends State<MyApp>{
       return const HomePage();
     }
 
-    return const OnboardingPage();
+    return const SplashScreen();
   }
 
   void _listenToRoleChanges() {
@@ -105,7 +107,7 @@ class _MyAppState extends State<MyApp>{
 
           navigatorKey.currentState?.pushAndRemoveUntil(
             MaterialPageRoute(
-              builder: (context) => const OnboardingPage(),
+              builder: (context) => const SplashScreen(),
             ),
                 (route) => false,
           );
@@ -235,7 +237,7 @@ class _MyAppState extends State<MyApp>{
 
           // tema yang sedang aktif
           //Kalau role Customer atau Admin, tema selalu Light Mode
-          themeMode: _isCustomer ? currentTheme : ThemeMode.light,
+          themeMode: currentTheme,
 
           //Kalau sesi login tersimpan dan role admin → AdminDashboard
           //Kalau role user → HomePage
@@ -253,10 +255,10 @@ class _MyAppState extends State<MyApp>{
               }
 
               if (snapshot.hasError) {
-                return const OnboardingPage();
+                return const SplashScreen();
               }
 
-              return snapshot.data ?? const OnboardingPage();
+              return snapshot.data ?? const SplashScreen();
             },
           ),
         );

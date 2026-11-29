@@ -8,14 +8,14 @@ import 'package:hotelapps/ui/authentication/resetpassword.dart';
 import 'package:hotelapps/services/auth_state.dart';
 import 'package:hotelapps/ui/ui_admin/admindashboard.dart';
 
-class OnboardingPage extends StatefulWidget {
-  const OnboardingPage({super.key});
+class SplashScreen extends StatefulWidget {
+  const SplashScreen({super.key});
 
   @override
-  State<OnboardingPage> createState() => _OnboardingPageState();
+  State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _OnboardingPageState extends State<OnboardingPage> {
+class _SplashScreenState extends State<SplashScreen> {
   // Variabel onboarding
   bool showLogo = false;
   bool showLoading = false;

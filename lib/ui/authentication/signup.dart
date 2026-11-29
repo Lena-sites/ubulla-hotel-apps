@@ -34,7 +34,7 @@ class _SignupPageState extends State<SignupPage>{
                 SizedBox(height: 10),
                 Text('Create an Account!',style: TextStyle(
                     fontSize: 25,
-                    color: Colors.black,
+                    color: Theme.of(context).colorScheme.onSurface,
                     decoration: TextDecoration.none
                 ),
                     textAlign: TextAlign.center
@@ -42,7 +42,7 @@ class _SignupPageState extends State<SignupPage>{
                 SizedBox(height: 10),
                 Text('Join Ubulla today and start exploring comfortable stays for your next getaway. Your perfect stay is just a few taps away.', style: TextStyle(
                     fontSize: 16,
-                    color: Colors.grey,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                     decoration: TextDecoration.none
                 ),
                     textAlign: TextAlign.center
@@ -54,13 +54,34 @@ class _SignupPageState extends State<SignupPage>{
                   controller: emailController,
                   keyboardType: TextInputType.emailAddress,
                   decoration: InputDecoration(
+                      filled: true,
+                      fillColor: Theme.of(context).colorScheme.surface,
+                      labelStyle: TextStyle(
+                        color: Theme.of(context).colorScheme.onSurface,
+                      ),
+                      prefixIconColor: Theme.of(context).colorScheme.onSurface,
                       labelText: 'E-Mail',
                       prefixIcon: Icon(Icons.email_outlined),
                       floatingLabelBehavior: FloatingLabelBehavior.auto, //supaya pas pencet field inputnya, textnya jd naik ke atas kiri
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                       //kondisi klo fieldnya ditekan, bordernya tetap warna hitam
-                      focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12),borderSide: BorderSide(color: Colors.black)),
-                      floatingLabelStyle: TextStyle(color: Colors.black) //warna labelTextnya saat floating biar tetap hitam
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide(
+                        color: Theme.of(context).colorScheme.outline,
+                      ),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide(
+                        color: Theme.of(context).colorScheme.primary,
+                      ),
+                    ),
+                    floatingLabelStyle: TextStyle(
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
+                  ),
+                  style: TextStyle(
+                    color: Theme.of(context).colorScheme.onSurface,
                   ),
                 ),
                 SizedBox(height: 20),
@@ -68,13 +89,33 @@ class _SignupPageState extends State<SignupPage>{
                 TextFormField(
                   controller: usernameController,
                   decoration: InputDecoration(
+                      filled: true,
+                      fillColor: Theme.of(context).colorScheme.surface,
+                      labelStyle: TextStyle(
+                        color: Theme.of(context).colorScheme.onSurface,
+                      ),
+                      prefixIconColor: Theme.of(context).colorScheme.onSurface,
                       labelText: 'Username',
                       prefixIcon: Icon(Icons.email_outlined),
                       floatingLabelBehavior: FloatingLabelBehavior.auto, //supaya pas pencet field inputnya, textnya jd naik ke atas kiri
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-                      //kondisi klo fieldnya ditekan, bordernya tetap warna hitam
-                      focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12),borderSide: BorderSide(color: Colors.black)),
-                      floatingLabelStyle: TextStyle(color: Colors.black) //warna labelTextnya saat floating biar tetap hitam
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide(
+                        color: Theme.of(context).colorScheme.outline,
+                      ),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide(
+                        color: Theme.of(context).colorScheme.primary,
+                      ),
+                    ),
+                    floatingLabelStyle: TextStyle(
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
+                  ),
+                  style: TextStyle(
+                    color: Theme.of(context).colorScheme.onSurface,
                   ),
                 ),
                 SizedBox(height: 20),
@@ -83,6 +124,12 @@ class _SignupPageState extends State<SignupPage>{
                   controller: passwordController,
                   obscureText: _obscurePassword,
                   decoration: InputDecoration(
+                      filled: true,
+                      fillColor: Theme.of(context).colorScheme.surface,
+                      labelStyle: TextStyle(
+                        color: Theme.of(context).colorScheme.onSurface,
+                      ),
+                      prefixIconColor: Theme.of(context).colorScheme.onSurface,
                       labelText: 'Create your Password',
                       prefixIcon: Icon(Icons.lock_outline),
                       floatingLabelBehavior: FloatingLabelBehavior.auto, //supaya pas pencet field inputnya, textnya jd naik ke atas kiri
@@ -92,12 +139,29 @@ class _SignupPageState extends State<SignupPage>{
                               _obscurePassword=!_obscurePassword;
                             });
                           },
-                          icon: Icon(_obscurePassword ? Icons.visibility_off: Icons.visibility)
+                        icon: Icon(
+                          _obscurePassword ? Icons.visibility_off : Icons.visibility,
+                          color: Theme.of(context).colorScheme.onSurface,
+                        ),
                       ),
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-                      //kondisi klo fieldnya ditekan, bordernya tetap warna hitam
-                      focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12),borderSide: BorderSide(color: Colors.black)),
-                      floatingLabelStyle: TextStyle(color: Colors.black) //warna labelTextnya saat floating biar tetap hitam
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide(
+                        color: Theme.of(context).colorScheme.outline,
+                      ),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide(
+                        color: Theme.of(context).colorScheme.primary,
+                      ),
+                    ),
+                    floatingLabelStyle: TextStyle(
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
+                  ),
+                  style: TextStyle(
+                    color: Theme.of(context).colorScheme.onSurface,
                   ),
                 ),
                 SizedBox(height: 25),
@@ -221,7 +285,12 @@ class _SignupPageState extends State<SignupPage>{
                     Expanded(child: Divider()),
                     Padding(
                       padding: EdgeInsets.symmetric(horizontal: 15),
-                      child: Text('OR', style: TextStyle(color: Colors.grey)),
+                      child: Text(
+                        'OR',
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
+                      ),
                     ),
                     Expanded(child: Divider())
                   ],
@@ -237,7 +306,7 @@ class _SignupPageState extends State<SignupPage>{
                       minimumSize: Size(double.infinity, 50),
                       backgroundColor: Colors.white,
                       foregroundColor: Colors.black,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12), side: BorderSide(color: Colors.black)),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12), side: BorderSide(color: Colors.grey.shade400)),
                     ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -257,7 +326,13 @@ class _SignupPageState extends State<SignupPage>{
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text("Already have an account?", style: TextStyle(color: Colors.grey, fontSize: 14,)),
+                    Text(
+                      "Already have an account?",
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        fontSize: 14,
+                      ),
+                    ),
                     SizedBox(width: 3,),
                     TextButton(
                       onPressed: () {

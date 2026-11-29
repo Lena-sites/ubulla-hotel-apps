@@ -48,7 +48,7 @@ class _Onboarding2State extends State<Onboarding2>{
               final prefs = await SharedPreferences.getInstance();
 
               //simpan status onboarding sudah selesai
-              await prefs.setBool('hasSeenOnBoarding', true);
+              await prefs.setBool('hasSeenOnboarding', true);
 
               if (!mounted) return;
               Navigator.push(context, MaterialPageRoute(builder: (context) => const LoginPage()));
