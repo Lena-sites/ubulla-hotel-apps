@@ -48,4 +48,12 @@ class PaymentMethodManagementService {
     })
         .eq('id', id);
   }
+
+  // Menghapus payment method
+  Future<void> deletePaymentMethod(int id) async {
+    await supabase
+        .from('payment_methods')
+        .delete()
+        .eq('id', id);
+  }
 }

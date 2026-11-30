@@ -5,8 +5,7 @@ class ManagePaymentMethodPage extends StatefulWidget {
   const ManagePaymentMethodPage({super.key});
 
   @override
-  State<ManagePaymentMethodPage> createState() =>
-      _ManagePaymentMethodPageState();
+  State<ManagePaymentMethodPage> createState() => _ManagePaymentMethodPageState();
 }
 
 class _ManagePaymentMethodPageState
@@ -97,6 +96,59 @@ class _ManagePaymentMethodPageState
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Failed to add payment method: $e')),
+      );
+    }
+  }
+
+  Future<void> _deletePaymentMethod(int id, String methodName) async {
+    final confirm = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          title: const Text('Delete Payment Method'),
+          content: Text(
+            'Are you sure you want to delete "$methodName"?',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext, false),
+              child: const Text('Cancel'),
+            ),
+            ElevatedButton(
+              onPressed: () => Navigator.pop(dialogContext, true),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.red,
+                foregroundColor: Colors.white,
+              ),
+              child: const Text('Delete'),
+            ),
+          ],
+        );
+      },
+    );
+
+    if (confirm != true) return;
+
+    try {
+      await _service.deletePaymentMethod(id);
+      await _loadPaymentMethods();
+
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Payment method deleted successfully!'),
+        ),
+      );
+    } catch (e) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Cannot delete this payment method because it is already used in transactions. You can deactivate it instead.',
+          ),
+        ),
       );
     }
   }
@@ -206,6 +258,20 @@ class _ManagePaymentMethodPageState
                       }
                     },
                   ),
+                  if (!isCard)
+                    IconButton(
+                      icon: const Icon(
+                        Icons.delete_outline,
+                        color: Colors.red,
+                      ),
+                      tooltip: 'Delete Payment Method',
+                      onPressed: () {
+                        _deletePaymentMethod(
+                          method['id'],
+                          methodName,
+                        );
+                      },
+                    ),
                   if (!isCard)
                     Switch(
                       value: isActive,
