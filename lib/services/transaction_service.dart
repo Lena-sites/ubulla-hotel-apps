@@ -70,8 +70,9 @@ class TransactionService {
 
     var query = supabase
         .from('transactions')
-        .select('*, hotel_rooms(room_type, hotels(*, hotel_categories(category_name)), hotel_prices(price_per_night, currency))')
+        .select('*, hotel_rooms!inner(room_type, hotels!inner(*, hotel_categories(category_name)), hotel_prices(price_per_night, currency))')
         .eq('user_id', user.id)
+        .eq('hotel_rooms.hotels.status', 'Active')
         .neq('booking_status', 'canceled')
         .order('created_at', ascending: false);
 

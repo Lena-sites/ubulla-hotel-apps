@@ -99,8 +99,14 @@ class _MyAppState extends State<MyApp>{
         column: 'id',
         value: user.id,
       ),
+      //Customer mengubah nama = tdk logout
+      //Partner mengubah nama = tdk logout
+      //Admin mengubah data profil partner = tdk logout
+      //Role customer berubah menjadi partner setelah approval = logout dan login ulang
       callback: (payload) async {
-        if (payload.newRecord['role'] == 'partner' && mounted) {
+        if (payload.oldRecord['role'] != 'partner' &&
+            payload.newRecord['role'] == 'partner' &&
+            mounted) {
           await supabase.auth.signOut();
 
           if (!mounted) return;
@@ -237,7 +243,7 @@ class _MyAppState extends State<MyApp>{
 
           // tema yang sedang aktif
           //Kalau role Customer atau Admin, tema selalu Light Mode
-          themeMode: currentTheme,
+          themeMode: _isCustomer ? currentTheme : ThemeMode.light,
 
           //Kalau sesi login tersimpan dan role admin → AdminDashboard
           //Kalau role user → HomePage
@@ -266,7 +272,3 @@ class _MyAppState extends State<MyApp>{
     );
   }
 }
-
-
-
-

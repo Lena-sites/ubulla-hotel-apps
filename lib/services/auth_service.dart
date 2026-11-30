@@ -49,12 +49,14 @@ class AuthService {
     required String password,
   }) async {
     return await supabase.auth.signUp(
-      //email dan pass dikelola supabasenya
-      email: email,
-      password: password,
-      data: {
-        'username': username, //Username tersimpan di metadata akun (simpan di dbnya)
-      }
+        email: email,
+        password: password,
+        emailRedirectTo: kIsWeb
+            ? 'http://localhost:5000'
+            : 'com.example.hotelapps://login-callback/',
+        data: {
+          'username': username,
+        }
     );
   }
 }
