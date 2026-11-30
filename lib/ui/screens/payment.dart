@@ -144,6 +144,7 @@ class _PaymentPage extends State<PaymentPage> {
           payMet: selectedMethod.methodName == 'Credit/Debit Card'
               ? '${selectedMethod.methodName} - ${defaultPayment!.cardType} •••• ${defaultPayment!.cardLast4}'
               : selectedMethod.methodName,
+          paymentMethodId: selectedMethod.id,
 
           checkInDate: widget.checkInDate,
           checkOutDate: widget.checkOutDate,

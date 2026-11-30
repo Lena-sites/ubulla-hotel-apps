@@ -8,6 +8,7 @@ class Transaction {
   final DateTime checkOut;
   final int totalPrice;
   final String paymentMethod;
+  final int paymentMethodId;
 
   Transaction({
     required this.hotelId,
@@ -19,6 +20,7 @@ class Transaction {
     required this.checkOut,
     required this.totalPrice,
     required this.paymentMethod,
+    required this.paymentMethodId,
   });
 
   Map<String, dynamic> toJson(String userId) { //toJson itu mengubah data menjadi format yang bisa dikirim ke Supabase
@@ -33,6 +35,7 @@ class Transaction {
       'check_out': checkOut.toIso8601String().split('T')[0],
       'total_price': totalPrice,
       'payment_method': paymentMethod,
+      'payment_method_id': paymentMethodId,
 
       'status': 'success',
       'booking_status': 'ongoing',

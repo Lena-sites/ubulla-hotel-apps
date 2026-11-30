@@ -15,6 +15,7 @@ class ConfirmPage extends StatefulWidget {
   final String roomType;
   final int totalPrice;
   final String payMet;
+  final int paymentMethodId;
   final DateTime checkInDate;
   final DateTime checkOutDate;
   final String? cardholderName; //optional karna bca ama paypal ga ada namanya
@@ -27,6 +28,7 @@ class ConfirmPage extends StatefulWidget {
     required this.roomType,
     required this.totalPrice,
     required this.payMet,
+    required this.paymentMethodId,
     required this.checkInDate,
     required this.checkOutDate,
     this.cardholderName
@@ -83,6 +85,7 @@ class _ConfirmPage extends State<ConfirmPage> {
         checkOut: widget.checkOutDate,
         totalPrice: finalPrice, //masukin yg uda final (uda include pajak)
         paymentMethod: widget.payMet,
+        paymentMethodId: widget.paymentMethodId,
       );
 
       //setelah transaksi berhasil disimpan, ID transaksi barunya akan tersimpan di variabel transactionId

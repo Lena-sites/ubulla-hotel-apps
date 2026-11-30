@@ -78,7 +78,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage>{
                       try {
                         await Supabase.instance.client.auth.resetPasswordForEmail(
                           emailController.text.trim(),
-                          redirectTo: 'http://localhost:5000',
+                          redirectTo: 'ubulla://reset-password',
                         );
                         if (!mounted) return;
                         
