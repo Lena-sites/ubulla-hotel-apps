@@ -222,10 +222,18 @@ class _HelpPageState extends State<HelpPage> {
               child: ElevatedButton(
                 onPressed: isSending ? null : sendMessage,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.black,
+                  backgroundColor: isDark
+                      ? const Color(0xFF10B981)
+                      : Colors.black,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(
                     vertical: 16,
+                  ),
+                  side: BorderSide(
+                    color: isDark
+                        ? const Color(0xFF10B981)
+                        : Colors.black,
+                    width: 1,
                   ),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
