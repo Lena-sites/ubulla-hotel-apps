@@ -17,7 +17,7 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-  // Variabel onboarding
+  // Variabel splash nya
   bool showLogo = false;
   bool showLoading = false;
 
@@ -45,13 +45,10 @@ class _SplashScreenState extends State<SplashScreen> {
   Future<void> navigateAfterSplash() async {
     await Future.delayed(Duration(seconds: 3));
 
-    if (!mounted) return;
+    if (!mounted) return; //Memastikan Splash Screen masih aktif setelah menunggu 3 detik
 
     final prefs = await SharedPreferences.getInstance();
-
-    final hasSeenOnboarding =
-        prefs.getBool('hasSeenOnboarding') ?? false;
-
+    final hasSeenOnboarding = prefs.getBool('hasSeenOnboarding') ?? false;
     final session = Supabase.instance.client.auth.currentSession;
 
     Widget nextPage;
@@ -71,11 +68,11 @@ class _SplashScreenState extends State<SplashScreen> {
 
       final role = profile['role'];
 
-      //Admin → Admin Dashboard
-      // Partner → Partner Dashboard
-      // Customer → Home Page
-      // Belum login → Login Page atau Onboarding sesuai status onboarding
-      // Reset password → Reset Password Page
+      //Admin >> Admin Dashboard
+      // Partner >> Partner Dashboard
+      // Customer >> Home Page
+      // Belum login >> Login Page atau Onboarding sesuai status onboarding
+      // Reset password >> Reset Password Page
       if (role == 'admin') {
         nextPage = const AdminDashboard();
       } else if (role == 'partner') {
@@ -95,12 +92,9 @@ class _SplashScreenState extends State<SplashScreen> {
       nextPage = Onboarding2();
     }
 
-    if (!mounted) return;
+    if (!mounted) return; //Memastikan Splash Screen masih aktif setelah proses asynchronous lainnya selesai
 
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(builder: (context) => nextPage),
-    );
+    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => nextPage));
   }
 
   @override
@@ -108,7 +102,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
     //dark atau light mode
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final bgColor = isDark ? const Color(0xFF121212) : Colors.white;
+    final bgColor = isDark ? Color(0xFF121212) : Colors.white; //0xFF121212 kode warna dark charcoal
     final textColor = Theme.of(context).colorScheme.onSurface;
 
     return Scaffold(
@@ -158,9 +152,7 @@ class _SplashScreenState extends State<SplashScreen> {
                   ),
                 ),
               ),
-
               SizedBox(height: 40),
-
               // Loading animation
               AnimatedOpacity(
                 opacity: showLoading ? 1.0 : 0.0,
@@ -169,7 +161,7 @@ class _SplashScreenState extends State<SplashScreen> {
                   width: 30,
                   height: 30,
                   child: CircularProgressIndicator(
-                    color: Color(0xFF10B981),
+                    color: Color(0xFF10B981), //kode warna Emerald Green
                     strokeWidth: 3,
                   ),
                 ),
