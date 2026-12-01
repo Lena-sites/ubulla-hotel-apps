@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:hotelapps/ui/screens/payment.dart';
 import 'package:hotelapps/models/hotels.dart';
 import 'package:hotelapps/models/hotelrooms.dart';
+import 'package:hotelapps/services/transaction_service.dart';
 
 class CustomPage extends StatefulWidget {
   //mengambil data hotel yang telah dipilih sebelumnya di search page
@@ -26,7 +27,14 @@ class _CustomPage extends State<CustomPage> {
   DateTime? checkInDate;
   DateTime? checkOutDate;
 
+  final TransactionService _transactionService = TransactionService();
+
+  int availableRooms = 0;
+  bool isCheckingRooms = false;
+
   int get totalPrice => widget.selectedRoom.pricePerNight * day * room;
+
+
 
   //fungsi pilih tanggal Check-in
   Future<void> pilihCheckIn() async {
@@ -50,6 +58,10 @@ class _CustomPage extends State<CustomPage> {
           checkOutDate = null;
         }
       });
+      //pastikan kalau pengguna mengganti tanggal check-in, stok kamar juga diperiksa ulang
+      if (checkOutDate != null) {
+        await checkAvailableRoom();
+      }
     }
   }
 
@@ -75,11 +87,14 @@ class _CustomPage extends State<CustomPage> {
     );
 
     //day otomatis menghitung jumlah malam
+    //dan setiap pengguna memilih tanggal check-out, aplikasi langsung mengecek berapa kamar yang masih tersedia
     if (picked != null) {
       setState(() {
         checkOutDate = picked;
         day = checkOutDate!.difference(checkInDate!).inDays;
       });
+
+      await checkAvailableRoom();
     }
   }
 
@@ -89,6 +104,46 @@ class _CustomPage extends State<CustomPage> {
       RegExp(r'\B(?=(\d{3})+(?!\d))'),
           (match) => '.',
     );
+  }
+
+  //fungsi pengecekan stok room yang dipilih
+  Future<void> checkAvailableRoom() async {
+    if (checkInDate == null || checkOutDate == null) return;
+
+    setState(() {
+      isCheckingRooms = true;
+    });
+
+    try {
+      final result = await _transactionService.getAvailableRooms(
+        roomId: widget.selectedRoom.id,
+        totalRooms: widget.selectedRoom.totalRooms,
+        checkIn: checkInDate!,
+        checkOut: checkOutDate!,
+      );
+
+      if (!mounted) return;
+
+      setState(() {
+        availableRooms = result;
+
+        if (room > availableRooms) {
+          room = availableRooms > 0 ? availableRooms : 1;
+        }
+
+        isCheckingRooms = false;
+      });
+    } catch (e) {
+      if (!mounted) return;
+
+      setState(() {
+        isCheckingRooms = false;
+      });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Failed to check room availability: $e')),
+      );
+    }
   }
 
   @override
@@ -377,9 +432,28 @@ class _CustomPage extends State<CustomPage> {
                           // TOMBOL PLUS
                           GestureDetector(
                             onTap: () {
-                              setState(() {
-                                room++;
-                              });
+                              if (checkInDate == null || checkOutDate == null) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text('Please select check-in and check-out dates first.'),
+                                  ),
+                                );
+                                return;
+                              }
+
+                              if (isCheckingRooms) return;
+
+                              if (room < availableRooms) {
+                                setState(() {
+                                  room++;
+                                });
+                              } else {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text('No more rooms available for the selected dates.'),
+                                  ),
+                                );
+                              }
                             },
                             child: Container(
                               width: 50,
@@ -407,20 +481,49 @@ class _CustomPage extends State<CustomPage> {
                 SizedBox(height: 20,),
                 Text('Rp ${formatRupiah(totalPrice)}', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20, color: textColor),textAlign: TextAlign.center,),
                 ElevatedButton(
-                    onPressed: (){
-                      // Cek apakah tanggal check-in dan check-out sudah dipilih
-                      if (checkInDate == null || checkOutDate == null) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text('Please select check-in and check-out dates first.'),
-                            backgroundColor: Colors.red,
-                          ),
-                        );
-                        return;
-                      }
-                      Navigator.push(context, MaterialPageRoute(builder: (context) => PaymentPage(hotel:widget.hotel, guest: guest, room: room, roomId: widget.selectedRoom.id, roomType: widget.selectedRoom.roomType, totalPrice: totalPrice, checkInDate: checkInDate!, checkOutDate: checkOutDate!)) //KIRIM VARIABEL ke page Payment
+                  onPressed: () async {
+                    // Cek apakah tanggal check-in dan check-out sudah dipilih
+                    if (checkInDate == null || checkOutDate == null) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text('Please select check-in and check-out dates first.'),
+                          backgroundColor: Colors.red,
+                        ),
                       );
-                    },
+                      return;
+                    }
+
+                    // Cek ulang stok kamar sebelum melanjutkan
+                    await checkAvailableRoom();
+
+                    if (!mounted) return;
+
+                    if (availableRooms <= 0 || room > availableRooms) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('Not enough rooms available for the selected dates.'),
+                          backgroundColor: Colors.red,
+                        ),
+                      );
+                      return;
+                    }
+
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => PaymentPage(
+                          hotel: widget.hotel,
+                          guest: guest,
+                          room: room,
+                          roomId: widget.selectedRoom.id,
+                          roomType: widget.selectedRoom.roomType,
+                          totalPrice: totalPrice,
+                          checkInDate: checkInDate!,
+                          checkOutDate: checkOutDate!,
+                        ),
+                      ),
+                    );
+                  },
                   style: ElevatedButton.styleFrom(backgroundColor: Colors.green,   minimumSize: Size(double.infinity, 50)),
                     child: Text('Continue',
                       style: TextStyle(color: Colors.white, fontSize: 20),

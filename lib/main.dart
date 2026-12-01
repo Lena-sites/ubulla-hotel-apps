@@ -1,15 +1,10 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:hotelapps/ui/authentication/resetpassword.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:hotelapps/ui/screens/splashscreen.dart';
 import 'package:hotelapps/services/auth_state.dart';
 import 'package:hotelapps/services/theme_controller.dart';
-import 'package:hotelapps/ui/screens/home.dart';
-import 'package:hotelapps/ui/ui_admin/admindashboard.dart';
-import 'package:hotelapps/ui/ui_partner/partnerdashboard.dart';
-import 'package:hotelapps/ui/authentication/login.dart';
 
 
 final navigatorKey = GlobalKey<NavigatorState>();
@@ -44,43 +39,43 @@ class _MyAppState extends State<MyApp>{
   StreamSubscription<AuthState>? _authSubscription;
 
   //Simpan Future agar tidak dipanggil berulang
-  late Future<Widget> _initialPageFuture;
+  // late Future<Widget> _initialPageFuture;
 
   //Atur tema berdasarkan role
   bool _isCustomer = false;
 
   //fungsi untuk menentukan halaman awal.
-  Future<Widget> _getInitialPage() async {
-    final supabase = Supabase.instance.client;
-    final user = supabase.auth.currentUser;
-
-    if (user == null) {
-      return const SplashScreen();
-    }
-
-    final profile = await supabase
-        .from('profiles')
-        .select('role')
-        .eq('id', user.id)
-        .maybeSingle();
-
-    final role = profile?['role'];
-    if (mounted) {
-      setState(() {
-        _isCustomer = role == 'customer';
-      });
-    }
-
-    if (role == 'admin') {
-      return const AdminDashboard();
-    } else if (role == 'partner') {
-      return const PartnerDashboard();
-    } else if (role == 'customer') {
-      return const HomePage();
-    }
-
-    return const SplashScreen();
-  }
+  // Future<Widget> _getInitialPage() async {
+  //   final supabase = Supabase.instance.client;
+  //   final user = supabase.auth.currentUser;
+  //
+  //   if (user == null) {
+  //     return const SplashScreen();
+  //   }
+  //
+  //   final profile = await supabase
+  //       .from('profiles')
+  //       .select('role')
+  //       .eq('id', user.id)
+  //       .maybeSingle();
+  //
+  //   final role = profile?['role'];
+  //   if (mounted) {
+  //     setState(() {
+  //       _isCustomer = role == 'customer';
+  //     });
+  //   }
+  //
+  //   if (role == 'admin') {
+  //     return const AdminDashboard();
+  //   } else if (role == 'partner') {
+  //     return const PartnerDashboard();
+  //   } else if (role == 'customer') {
+  //     return const HomePage();
+  //   }
+  //
+  //   return const SplashScreen();
+  // }
 
   void _listenToRoleChanges() {
     final supabase = Supabase.instance.client;
@@ -125,7 +120,7 @@ class _MyAppState extends State<MyApp>{
   @override
   void initState(){
     super.initState();
-    _initialPageFuture = _getInitialPage();
+    _updateCurrentRole();
     _authSubscription = Supabase.instance.client.auth.onAuthStateChange.listen((data) {
       if (data.event == AuthChangeEvent.signedIn) {
         _updateCurrentRole();
@@ -245,28 +240,8 @@ class _MyAppState extends State<MyApp>{
           //Kalau role Customer atau Admin, tema selalu Light Mode
           themeMode: _isCustomer ? currentTheme : ThemeMode.light,
 
-          //Kalau sesi login tersimpan dan role admin → AdminDashboard
-          //Kalau role user → HomePage
-          //Kalau belum login → OnboardingPage
-          //Selama pengecekan berlangsung → loading indicator
-          home: FutureBuilder<Widget>(
-            future: _initialPageFuture,
-            builder: (context, snapshot) {
-              if (snapshot.connectionState == ConnectionState.waiting) {
-                return const Scaffold(
-                  body: Center(
-                    child: CircularProgressIndicator(),
-                  ),
-                );
-              }
-
-              if (snapshot.hasError) {
-                return const SplashScreen();
-              }
-
-              return snapshot.data ?? const SplashScreen();
-            },
-          ),
+          //selalu dimulai dari splash screen
+          home: const SplashScreen(),
         );
       },
     );

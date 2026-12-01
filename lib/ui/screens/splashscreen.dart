@@ -7,6 +7,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:hotelapps/ui/authentication/resetpassword.dart';
 import 'package:hotelapps/services/auth_state.dart';
 import 'package:hotelapps/ui/ui_admin/admindashboard.dart';
+import 'package:hotelapps/ui/ui_partner/partnerdashboard.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -70,10 +71,19 @@ class _SplashScreenState extends State<SplashScreen> {
 
       final role = profile['role'];
 
+      //Admin → Admin Dashboard
+      // Partner → Partner Dashboard
+      // Customer → Home Page
+      // Belum login → Login Page atau Onboarding sesuai status onboarding
+      // Reset password → Reset Password Page
       if (role == 'admin') {
         nextPage = const AdminDashboard();
+      } else if (role == 'partner') {
+        nextPage = const PartnerDashboard();
+      } else if (role == 'customer') {
+        nextPage = const HomePage();
       } else {
-        nextPage = HomePage();
+        nextPage = LoginPage();
       }
 
     } else if (hasSeenOnboarding) {

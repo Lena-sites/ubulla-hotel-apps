@@ -133,13 +133,6 @@ class _PartnerApprovalPageState extends State<PartnerApprovalPage> {
         title: const Text('Partner Approval'),
         backgroundColor: const Color(0xFF10A05A),
         foregroundColor: Colors.white,
-        actions: [
-          IconButton(
-            onPressed: _loadApplications,
-            icon: const Icon(Icons.refresh),
-            tooltip: 'Refresh',
-          ),
-        ],
       ),
       body: _isLoading
           ? const Center(
