@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:confetti/confetti.dart'; //pake confetti
 import 'package:hotelapps/ui/screens/home.dart';
 import 'package:hotelapps/ui/screens/ticket.dart';
 import 'package:hotelapps/models/hotels.dart';
 import 'package:hotelapps/models/transaction.dart';
 import 'package:hotelapps/services/transaction_service.dart';
 import 'package:hotelapps/services/hotelroom_service.dart';
+
 
 class ConfirmPage extends StatefulWidget {
   //mengambil data hotel yang telah dipilih sebelumnya
@@ -47,6 +49,9 @@ class _ConfirmPage extends State<ConfirmPage> {
 
   int? transactionId;
 
+  //controller confetti
+  late ConfettiController confettiController;
+
   //perhitungan pajak dan juga total finalnya
   int get taxesFees => (widget.totalPrice * 0.1).round();
   int get finalPrice => widget.totalPrice + taxesFees;
@@ -66,6 +71,21 @@ class _ConfirmPage extends State<ConfirmPage> {
       RegExp(r'\B(?=(\d{3})+(?!\d))'),
           (match) => '.',
     );
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    confettiController = ConfettiController(
+      duration: const Duration(seconds: 3),
+    );
+  }
+
+  //supaya animasi tidak berjalan lagi ketika halaman konfirmasi ditutup
+  @override
+  void dispose() {
+    confettiController.dispose();
+    super.dispose();
   }
 
   // function untuk menyimpan transaksi ke Supabase
@@ -403,120 +423,151 @@ class _ConfirmPage extends State<ConfirmPage> {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(25),
           ),
-          child: Padding(
-            padding: EdgeInsets.all(24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min, // tinggi mengikuti isi
+          child: Stack(
+            alignment: Alignment.topCenter,
+            clipBehavior: Clip.none,
               children: [
-                // ICON CENTANG
-                Container(
-                  width: 120,
-                  height: 120,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle, color: Colors.green
-                  ),
-                  child: Center(
-                    child: Container(
-                      width: 50,
-                      height: 50,
+                Padding(
+                padding: EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min, // tinggi mengikuti isi
+                  children: [
+                    // ICON CENTANG
+                    Container(
+                      width: 120,
+                      height: 120,
                       decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(12),
+                        shape: BoxShape.circle, color: Colors.green
                       ),
-                      child: Icon(Icons.check, color: Color(0xFF10B981), size: 32),
+                      child: Center(
+                        child: Container(
+                          width: 50,
+                          height: 50,
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Icon(Icons.check, color: Color(0xFF10B981), size: 32),
+                        ),
+                      ),
                     ),
-                  ),
-                ),
-                SizedBox(height: 25),
-                // JUDUL
-                Text('Payment Successfull!',
-                  style: TextStyle(
-                    color: Color(0xFF10B981),
-                    fontSize: 20,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                SizedBox(height: 12),
-                // DESKRIPSI
-                Text('Successfully made payment and hotel booking',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 14, color: Theme.of(context).colorScheme.onSurface),
-                ),
-                SizedBox(height: 25),
-                // TOMBOL VIEW TICKET
-                SizedBox(
-                  width: double.infinity,
-                  height: 50,
-                  child: ElevatedButton(
-                    onPressed: () {
-                      Navigator.pop(dialogContext);
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => TicketPage(
-                            hotel: widget.hotel,
-                            guest: widget.guest,
-                            room: widget.room,
-                            roomType: widget.roomType,
-                            totalPrice: widget.totalPrice,
-                            payMet: widget.payMet,
-                            checkInDate: widget.checkInDate,
-                            checkOutDate: widget.checkOutDate,
-                            transactionId: transactionId!,
+                    SizedBox(height: 25),
+                    // JUDUL
+                    Text('Payment Successfull!',
+                      style: TextStyle(
+                        color: Color(0xFF10B981),
+                        fontSize: 20,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    SizedBox(height: 12),
+                    // DESKRIPSI
+                    Text('Successfully made payment and hotel booking',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 14, color: Theme.of(context).colorScheme.onSurface),
+                    ),
+                    SizedBox(height: 25),
+                    // TOMBOL VIEW TICKET
+                    SizedBox(
+                      width: double.infinity,
+                      height: 50,
+                      child: ElevatedButton(
+                        onPressed: () {
+                          Navigator.pop(dialogContext);
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => TicketPage(
+                                hotel: widget.hotel,
+                                guest: widget.guest,
+                                room: widget.room,
+                                roomType: widget.roomType,
+                                totalPrice: widget.totalPrice,
+                                payMet: widget.payMet,
+                                checkInDate: widget.checkInDate,
+                                checkOutDate: widget.checkOutDate,
+                                transactionId: transactionId!,
+                              ),
+                            ),
+                          );
+                        },
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Color(0xFF10B981),
+                          foregroundColor: Colors.white,
+                          elevation: 0,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(25),
                           ),
                         ),
-                      );
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Color(0xFF10B981),
-                      foregroundColor: Colors.white,
-                      elevation: 0,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(25),
+                        child: Text(
+                          'View Ticket',
+                          style: TextStyle(fontWeight: FontWeight.w600),
+                        ),
                       ),
                     ),
-                    child: Text(
-                      'View Ticket',
-                      style: TextStyle(fontWeight: FontWeight.w600),
+                    SizedBox(height: 10),
+                    // TOMBOL CANCEL
+                    SizedBox(
+                      width: double.infinity,
+                      height: 50,
+                      child: ElevatedButton(
+                        onPressed: () {
+                          // bookingList.add(widget.hotel); //walaupun pengguna tekan cancel, bukan view ticket, data bookingnya tetap disimpan karna udah pembayaran
+                          Navigator.pop(dialogContext); // tutup popup
+                          //KE HALAMAN HOME PAGE klo dia tekan cancel
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (context) => HomePage()),
+                          );
+                        },
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Theme.of(context).brightness == Brightness.dark
+                              ? const Color(0xFF164B38)
+                              : const Color(0xFFE8F7EF),
+                          foregroundColor: Color(0xFF10B981),
+                          elevation: 0,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(25),
+                          ),
+                        ),
+                        child: Text(
+                          'Cancel',
+                          style: TextStyle(fontWeight: FontWeight.w600),
+                        ),
+                      ),
                     ),
-                  ),
+                  ],
                 ),
-                SizedBox(height: 10),
-                // TOMBOL CANCEL
-                SizedBox(
-                  width: double.infinity,
-                  height: 50,
-                  child: ElevatedButton(
-                    onPressed: () {
-                      // bookingList.add(widget.hotel); //walaupun pengguna tekan cancel, bukan view ticket, data bookingnya tetap disimpan karna udah pembayaran
-                      Navigator.pop(dialogContext); // tutup popup
-                      //KE HALAMAN HOME PAGE klo dia tekan cancel
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (context) => HomePage()),
-                      );
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Theme.of(context).brightness == Brightness.dark
-                          ? const Color(0xFF164B38)
-                          : const Color(0xFFE8F7EF),
-                      foregroundColor: Color(0xFF10B981),
-                      elevation: 0,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(25),
-                      ),
-                    ),
-                    child: Text(
-                      'Cancel',
-                      style: TextStyle(fontWeight: FontWeight.w600),
+                ),
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: ConfettiWidget(
+                      confettiController: confettiController,
+                      blastDirectionality: BlastDirectionality.explosive,
+                      shouldLoop: false,
+                      numberOfParticles: 35,
+                      maxBlastForce: 20,
+                      minBlastForce: 8,
+                      gravity: 0.2,
+                      colors: const [
+                        Color(0xFF10B981),
+                        Color(0xFFFFD700),
+                        Color(0xFFE8F7EF),
+                        Color(0xFFB7D9C5),
+                      ],
                     ),
                   ),
                 ),
               ],
-            ),
           ),
         );
       },
     );
+    //addPostFrameCallback supaya animasi mulai setelah popup selesai ditampilkan dan widget confetti sudah siap menerima perintah
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        confettiController.play();
+      }
+    });
   }
 }
