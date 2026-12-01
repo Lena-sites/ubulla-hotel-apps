@@ -13,7 +13,7 @@ class HomePage extends StatefulWidget{
   State<StatefulWidget> createState()=>_HomePageState();
 }
 
-class _HomePageState extends State<HomePage>{
+class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin{ //Mixin ini diperlukan supaya halaman bisa menjalankan animation controller
 
   List<Hotels> fiveStarHotels = [];
   bool isLoading = true;
@@ -22,10 +22,31 @@ class _HomePageState extends State<HomePage>{
   bool isTransactionLoading = true;
   bool showAllTransactions = false;
 
+  //buat animation
+  late AnimationController _welcomeController;
+  late Animation<double> _welcomeAnimation;
+
 
   @override
   void initState() {
     super.initState();
+    _welcomeController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1200),
+    );
+
+    _welcomeAnimation = Tween<double>(
+      begin: 0,
+      end: -6,
+    ).animate(
+      CurvedAnimation(
+        parent: _welcomeController,
+        curve: Curves.easeInOut,
+      ),
+    );
+
+    _welcomeController.repeat(reverse: true);
+
     loadFiveStarHotels();
     loadRecentTransactions();
   }
@@ -74,6 +95,13 @@ class _HomePageState extends State<HomePage>{
       RegExp(r'\B(?=(\d{3})+(?!\d))'),
           (match) => '.',
     );
+  }
+
+  //supaya controller animasi dihentikan ketika HomePage ditutup
+  @override
+  void dispose() {
+    _welcomeController.dispose();
+    super.dispose();
   }
 
   @override
@@ -147,8 +175,21 @@ class _HomePageState extends State<HomePage>{
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Welcome, $username!',
-                          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                        AnimatedBuilder(
+                          animation: _welcomeAnimation,
+                          builder: (context, child) {
+                            return Transform.translate(
+                              offset: Offset(0, _welcomeAnimation.value),
+                              child: child,
+                            );
+                          },
+                          child: Text(
+                            'Welcome, $username!',
+                            style: TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
                         ),
                         SizedBox(height: 10),
                       ],
