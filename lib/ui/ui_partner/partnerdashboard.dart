@@ -6,11 +6,36 @@ import 'package:hotelapps/ui/ui_partner/profile.dart';
 import 'package:hotelapps/ui/ui_partner/partnerhelp.dart';
 import 'package:hotelapps/ui/ui_partner/reservationreports.dart';
 
-class PartnerDashboard extends StatelessWidget {
+class PartnerDashboard extends StatefulWidget {
   const PartnerDashboard({super.key});
+
+  @override
+  State<PartnerDashboard> createState() => _PartnerDashboardState();
+}
+
+class _PartnerDashboardState extends State<PartnerDashboard> with SingleTickerProviderStateMixin{
 
   static const Color primaryGreen = Color(0xFF68745B);
   static const Color darkGreen = Color(0xFF394438);
+
+  late AnimationController shineController; //efek kea shimmer atau moving light reflection
+
+  @override
+  void initState() {
+    super.initState();
+
+    shineController = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 3), //Kilatan bergerak selama 3 detik
+    )..repeat(); //membuatnya terus berulang
+  }
+
+  //menghentikan animasi saat halaman ditutup.
+  @override
+  void dispose() {
+    shineController.dispose();
+    super.dispose();
+  }
 
   Future<void> _signOut(BuildContext context) async {
     final confirmed = await showDialog<bool>(
@@ -103,25 +128,6 @@ class PartnerDashboard extends StatelessWidget {
         ),
         automaticallyImplyLeading: false, //matiin tanda panah back otomatis
       ),
-      // appBar: AppBar(
-      //   // backgroundColor: Colors.white,
-      //   // foregroundColor: const Color(0xFF1F2937),
-      //   backgroundColor: const Color(0xFFF5F3EC),
-      //   foregroundColor: const Color(0xFF394438),
-      //   elevation: 0,
-      //   title: const Text(
-      //     'UBULLA Partner',
-      //     style: TextStyle(fontWeight: FontWeight.bold),
-      //   ),
-      //   actions: [
-      //     IconButton(
-      //       onPressed: () {},
-      //       icon: const Icon(Icons.notifications_none_rounded),
-      //     ),
-      //     const SizedBox(width: 8),
-      //   ],
-      // ),
-
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(20),
@@ -129,48 +135,89 @@ class PartnerDashboard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Welcome Section
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(22),
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [
-                      Color(0xFF193B40),
-                      Color(0xFF31565A),
-                    ],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Icon(
-                      Icons.waving_hand_rounded,
-                      color: Colors.white,
-                      size: 30,
+              // Welcome Section
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  return ClipRRect(
+                    borderRadius: BorderRadius.circular(20),
+                    child: Stack(
+                      children: [
+                        // Container Welcome asli
+                        Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.all(22),
+                          decoration: const BoxDecoration(
+                            gradient: LinearGradient(
+                              colors: [
+                                Color(0xFF193B40),
+                                Color(0xFF31565A),
+                              ],
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                            ),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Icon(
+                                Icons.waving_hand_rounded,
+                                color: Colors.white,
+                                size: 30,
+                              ),
+                              const SizedBox(height: 16),
+                              const Text(
+                                'Welcome, Partner!',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 23,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              Text(
+                                'Manage your properties and reservations with UBULLA.',
+                                style: TextStyle(
+                                  color: Colors.white.withOpacity(0.9),
+                                  fontSize: 14,
+                                  height: 1.5,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+
+                        // Efek kilauan bergerak
+                        AnimatedBuilder(
+                          animation: shineController,
+                          builder: (context, child) {
+                            return Positioned(
+                              top: -20,
+                              bottom: -20,
+                              left: -80 +
+                                  (constraints.maxWidth + 160) *
+                                      shineController.value,
+                              child: Transform.rotate(
+                                angle: 0.3,
+                                child: Container(
+                                  width: 55,
+                                  decoration: BoxDecoration(
+                                    gradient: LinearGradient(
+                                      colors: [
+                                        Colors.transparent,
+                                        Colors.white.withOpacity(0.3),
+                                        Colors.transparent,
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: 16),
-                    const Text(
-                      'Welcome, Partner!',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 23,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      'Manage your properties and reservations with UBULLA.',
-                      style: TextStyle(
-                        color: Colors.white.withOpacity(0.9),
-                        fontSize: 14,
-                        height: 1.5,
-                      ),
-                    ),
-                  ],
-                ),
+                  );
+                },
               ),
 
               const SizedBox(height: 28),
