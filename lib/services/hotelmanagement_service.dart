@@ -56,6 +56,7 @@ class HotelManagementService {
         .eq('id', hotelId);
   }
 
+  //update titik koordinat hotel
   Future<void> updateHotelCoordinates(
       int hotelId,
       double latitude,
@@ -70,6 +71,7 @@ class HotelManagementService {
         .eq('id', hotelId);
   }
 
+  //update bintang hotel
   Future<void> updateHotelStars(int hotelId, int newStars) async {
     await supabase
         .from('hotels')
@@ -77,6 +79,7 @@ class HotelManagementService {
         .eq('id', hotelId);
   }
 
+  // update deskripsi hotel
   Future<void> updateHotelDescription(
       int hotelId,
       String newDescription,
@@ -87,6 +90,7 @@ class HotelManagementService {
         .eq('id', hotelId);
   }
 
+  //update fasilitas hotel
   Future<void> updateHotelFacilities(
       int hotelId,
       List<String> newFacilities,
@@ -97,6 +101,7 @@ class HotelManagementService {
         .eq('id', hotelId);
   }
 
+  //update ketersediaan ruangan
   Future<void> updateAvailableRooms(
       int roomId,
       int newTotalRooms,

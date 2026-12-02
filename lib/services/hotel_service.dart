@@ -11,6 +11,11 @@ class HotelService {
   })async {
     // Mengambil data hotel langsung dari tabel di Supabase
 
+    // request pengambilan :
+    // Hotel: semua informasi hotel
+    // Kamar: semua informasi kamar
+    // Harga: semua informasi harga.
+    // Kategori: hanya nama kategorinya
     final response = await supabase
         .from('hotels')
         .select('*, hotel_rooms(*, hotel_prices(*)), hotel_categories(category_name)')

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+
+// disini futurenya static karena loadTheme() dan setTheme() ingin dipanggil langsung melalui nama class ThemeController tanpa harus membuat objek terlebih dahulu
 class ThemeController {
   static final ValueNotifier<ThemeMode> themeNotifier = ValueNotifier(ThemeMode.light);
 
@@ -10,8 +12,7 @@ class ThemeController {
 
     final isDark = prefs.getBool('isDarkMode') ?? false;
 
-    themeNotifier.value =
-    isDark ? ThemeMode.dark : ThemeMode.light;
+    themeNotifier.value = isDark ? ThemeMode.dark : ThemeMode.light;
   }
 
   // Mengubah dan menyimpan tema

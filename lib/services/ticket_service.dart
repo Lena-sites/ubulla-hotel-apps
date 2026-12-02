@@ -1,12 +1,10 @@
 import 'package:pdf/pdf.dart';
-import 'package:pdf/widgets.dart' as pw;
+import 'package:pdf/widgets.dart' as pw; //mengimpor library pdf untuk membuat dokumen PDF menggunakan widget, kemudian memberikan nama singkat pw untuk mengakses widget-widget dari library tersebut
 import 'package:file_saver/file_saver.dart';
-// import 'package:path_provider/path_provider.dart';
-// import 'package:share_plus/share_plus.dart';
-// import 'package:file_saver/file_saver.dart';
-
 
 class TicketService {
+
+  //Fungsi untuk membuat dan mengunduh tiket reservasi dalam bentuk PDF
   Future<void> downloadTicket({
     required int transactionId,
     required String username,
@@ -18,11 +16,15 @@ class TicketService {
     required DateTime checkInDate,
     required DateTime checkOutDate,
   }) async {
+    // Membuat dokumen PDF baru
     final pdf = pw.Document();
 
     // Membuat QR Code dari ID transaksi langsung, jadi ga perlu diubah ke gambar dulu
     final qrImage = pw.BarcodeWidget(
+      // Menentukan jenis barcode yang digunakan, yaitu QR Code
       barcode: pw.Barcode.qrCode(),
+
+      // Menentukan informasi yang akan disimpan di dalam QR Code
       data: 'Transaction ID: $transactionId\n'
           'Customer Username: $username\n'
           'Hotel Name: $hotelName\n'
@@ -31,10 +33,13 @@ class TicketService {
           'Number of Rooms: $room\n'
           'Check-in: ${checkInDate.toString().split(' ')[0]}\n'
           'Check-out: ${checkOutDate.toString().split(' ')[0]}',
+
+      // Mengatur lebar dan tinggi QR Code
       width: 180,
       height: 180,
     );
 
+    // Menambahkan halaman baru ke dalam dokumen PDF
     pdf.addPage(
       pw.Page(
         pageFormat: PdfPageFormat.a4,
@@ -87,11 +92,5 @@ class TicketService {
     if (path == null) {
       throw 'Penyimpanan dibatalkan';
     }
-    // await FileSaver.instance.saveToDownloads(
-    //   name: 'ticket_$transactionId',
-    //   bytes: pdfBytes,
-    //   fileExtension: 'pdf',
-    //   mimeType: MimeType.pdf,
-    // );
   }
 }

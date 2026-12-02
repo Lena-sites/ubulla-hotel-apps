@@ -32,7 +32,7 @@ class PartnerApprovalService {
     );
   }
 
-
+  //menggambil email customer yang mendaftar sebagai partner
   Future<String> getCustomerEmail(String userId) async {
     final response = await supabase
         .from('profiles')

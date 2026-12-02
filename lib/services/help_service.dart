@@ -3,6 +3,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 class SupportService {
   final supabase = Supabase.instance.client;
 
+  //fungsi untuk mengirimkan email berisi Support and Help ke gmail admin aplikasi
   Future<void> sendSupportEmail({
     required String subject,
     required String category,
@@ -14,6 +15,7 @@ class SupportService {
       throw Exception('Please login first.');
     }
 
+    //pengiriman json ke supabase melalui edge function 'send-support-email'
     final response = await supabase.functions.invoke(
       'send-support-email',
       body: {

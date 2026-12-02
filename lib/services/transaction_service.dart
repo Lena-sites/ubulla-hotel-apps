@@ -53,7 +53,6 @@ class TransactionService {
   }
 
   // function untuk membatalkan booking
-  // function untuk membatalkan booking
   Future<void> cancelBooking(int transactionId) async {
     final user = supabase.auth.currentUser;
 
@@ -112,14 +111,18 @@ class TransactionService {
         .lt('check_in', checkOut.toIso8601String().split('T')[0])
         .gt('check_out', checkIn.toIso8601String().split('T')[0]);
 
-    int bookedRooms = 0;
+    int bookedRooms = 0; // // Variabel untuk menghitung total kamar yang sudah dipesan
 
+    //Melakukan perulangan untuk setiap transaksi yang ditemukan
     for (final transaction in response) {
       bookedRooms += (transaction['room'] as num).toInt();
     }
 
+    // Menghitung jumlah kamar yang masih tersedia
     final availableRooms = totalRooms - bookedRooms;
 
+    // Jika hasil perhitungan kurang dari 0, kembalikan 0
+    // Jika tidak, kembalikan jumlah kamar yang tersedia
     return availableRooms < 0 ? 0 : availableRooms;
   }
 }

@@ -43,7 +43,7 @@ class UserService {
 
     final bucket = supabase.storage.from('profile-photos');
 
-    // 1. Upload file baru dengan nama unik (cukup policy INSERT)
+    // Upload file baru dengan nama unik (cukup policy INSERT)
     final fileName = 'profile_${DateTime.now().millisecondsSinceEpoch}.$extension';
     final path = '${user.id}/$fileName';
 
@@ -53,13 +53,13 @@ class UserService {
       fileOptions: FileOptions(contentType: contentType),
     );
 
-    // 2. Simpan URL baru ke metadata
+    // Simpan URL baru ke metadata
     final imageUrl = bucket.getPublicUrl(path);
     await supabase.auth.updateUser(
       UserAttributes(data: {'avatar_url': imageUrl}),
     );
 
-    // 3. Hapus semua file lain di folder user, sisakan yang baru
+    // Hapus semua file lain di folder user, sisakan yang baru
     final files = await bucket.list(path: user.id);
     final toRemove = files
         .where((f) => f.name != fileName && f.name != '.emptyFolderPlaceholder')
@@ -73,6 +73,7 @@ class UserService {
     }
   }
 
+  //fungsi delete foto profile
   Future<void> deleteProfilePhoto() async {
     final user = supabase.auth.currentUser;
     if (user == null) throw Exception('User belum login.');

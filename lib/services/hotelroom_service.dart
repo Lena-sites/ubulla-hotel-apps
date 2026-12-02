@@ -4,6 +4,7 @@ import 'package:hotelapps/models/hotelrooms.dart';
 class HotelRoomService {
   final supabase = Supabase.instance.client;
 
+  //mengambil data rooms hotel
   Future<List<HotelRooms>> getHotelRooms(int hotelId) async {
     final response = await supabase
         .from('hotel_rooms')
