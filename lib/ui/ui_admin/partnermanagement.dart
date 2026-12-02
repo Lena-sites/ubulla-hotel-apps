@@ -6,11 +6,11 @@ class PartnerManagementPage extends StatefulWidget {
   const PartnerManagementPage({super.key});
 
   @override
-  State<PartnerManagementPage> createState() =>
-      _PartnerManagementPageState();
+  State<PartnerManagementPage> createState() => _PartnerManagementPageState();
 }
 
 class _PartnerManagementPageState extends State<PartnerManagementPage> {
+  // Mengambil seluruh data partner yang terdaftar dari tabel profiles
   Future<List<Map<String, dynamic>>> _getPartners() async {
     final response = await Supabase.instance.client
         .from('profiles')
@@ -26,24 +26,24 @@ class _PartnerManagementPageState extends State<PartnerManagementPage> {
     return Scaffold(
       backgroundColor: Colors.grey[100],
       appBar: AppBar(
-        title: const Text(
-          'Partner Management',
-          style: TextStyle(fontWeight: FontWeight.bold),
-        ),
-        backgroundColor: const Color(0xFF10A05A),
+        title: Text('Partner Management', style: TextStyle(fontWeight: FontWeight.bold)),
+        backgroundColor: Color(0xFF10A05A),
         foregroundColor: Colors.white,
       ),
+      // Mengambil dan menampilkan data partner menggunakan FutureBuilder
       body: FutureBuilder<List<Map<String, dynamic>>>(
         future: _getPartners(),
         builder: (context, snapshot) {
+          // Menampilkan indikator loading selama data partner diambil
           if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(
+            return Center(
               child: CircularProgressIndicator(
                 color: Color(0xFF10A05A),
               ),
             );
           }
 
+          // Menampilkan pesan jika terjadi kesalahan saat mengambil data partner
           if (snapshot.hasError) {
             return Center(
               child: Text('Failed to load partners: ${snapshot.error}'),
@@ -52,40 +52,37 @@ class _PartnerManagementPageState extends State<PartnerManagementPage> {
 
           final partners = snapshot.data ?? [];
 
+          // Menampilkan pesan jika belum ada partner yang terdaftar
           if (partners.isEmpty) {
-            return const Center(
+            return Center(
               child: Text('No partners registered yet.'),
             );
           }
 
+          // Menampilkan seluruh partner dalam bentuk daftar kartu
           return ListView.builder(
-            padding: const EdgeInsets.all(16),
+            padding: EdgeInsets.all(16),
             itemCount: partners.length,
             itemBuilder: (context, index) {
               final partner = partners[index];
 
               return Card(
                 color: Colors.white,
-                margin: const EdgeInsets.only(bottom: 12),
+                margin: EdgeInsets.only(bottom: 12),
                 elevation: 2,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(15),
                 ),
                 child: ListTile(
-                  contentPadding: const EdgeInsets.all(14),
+                  contentPadding: EdgeInsets.all(14),
+                  // Membuka halaman detail ketika data partner dipilih
                   onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => PartnerDetailPage(
-                          partner: partner,
-                        ),
-                      ),
-                    );
+                    Navigator.push(context, MaterialPageRoute(builder: (context) => PartnerDetailPage(partner: partner)));
                   },
+                  // Menampilkan foto profil partner atau ikon pengganti jika foto tidak tersedia
                   leading: CircleAvatar(
                     radius: 25,
-                    backgroundColor: const Color(0xFFE4F5EC),
+                    backgroundColor: Color(0xFFE4F5EC),
                     backgroundImage:
                     partner['avatar_url'] != null &&
                         partner['avatar_url'].toString().isNotEmpty
@@ -99,19 +96,14 @@ class _PartnerManagementPageState extends State<PartnerManagementPage> {
                     )
                         : null,
                   ),
+                  // Menampilkan nama dan email partner
                   title: Text(
                     partner['name'] ?? 'Unnamed Partner',
-                    style: const TextStyle(
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: TextStyle(fontWeight: FontWeight.bold),
                   ),
-                  subtitle: Text(
-                    partner['email'] ?? '-',
-                  ),
-                  trailing: const Icon(
-                    Icons.chevron_right_rounded,
-                    color: Color(0xFF10A05A),
-                  ),
+                  subtitle: Text(partner['email'] ?? '-'),
+                  // Ikon penanda bahwa kartu dapat ditekan untuk melihat detail partner
+                  trailing: Icon(Icons.chevron_right_rounded, color: Color(0xFF10A05A)),
                 ),
               );
             },

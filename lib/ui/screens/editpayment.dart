@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-// import 'package:hotelapps/services/profile_service.dart';
 import 'package:hotelapps/services/paymentuser_service.dart';
 import 'package:hotelapps/models/paymentuser.dart';
 
-
+// Fungsi untuk menampilkan dialog pengelolaan metode pembayaran
 Future<bool?> showEditPaymentDialog(BuildContext context) async {
   final paymentService = PaymentUserService();
 
@@ -47,6 +46,7 @@ class _EditPaymentDialogState extends State<_EditPaymentDialog> {
     loadPayments();
   }
 
+  //// Membersihkan controller ketika dialog sudah tidak digunakan
   @override
   void dispose() {
     cardholderController.dispose();
@@ -62,6 +62,7 @@ class _EditPaymentDialogState extends State<_EditPaymentDialog> {
         .trim();
   }
 
+  // Fungsi untuk mengambil daftar metode pembayaran dari database
   Future<void> loadPayments() async {
     try {
       final result = await widget.paymentService.getPayments();
@@ -83,6 +84,7 @@ class _EditPaymentDialogState extends State<_EditPaymentDialog> {
     }
   }
 
+  // Fungsi untuk menambahkan metode pembayaran baru
   Future<void> addPayment() async {
     final name = cardholderController.text.trim();
     final cardNumber = cardNumberController.text.replaceAll(' ', '');
@@ -97,6 +99,8 @@ class _EditPaymentDialogState extends State<_EditPaymentDialog> {
       return;
     }
 
+    // Memvalidasi nomor kartu harus tepat 16 digit
+    // Memvalidasi tanggal kedaluwarsa harus menggunakan format MM/YY
     if (!RegExp(r'^[0-9]{16}$').hasMatch(cardNumber) ||
         !RegExp(r'^(0[1-9]|1[0-2])/[0-9]{2}$').hasMatch(expiry)) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -148,6 +152,7 @@ class _EditPaymentDialogState extends State<_EditPaymentDialog> {
     }
   }
 
+  // Fungsi untuk menghapus metode pembayaran berdasarkan ID kartu
   Future<void> deletePayment(int id) async {
     try {
       await widget.paymentService.deletePayment(id);
@@ -167,6 +172,7 @@ class _EditPaymentDialogState extends State<_EditPaymentDialog> {
     }
   }
 
+  // Fungsi untuk menjadikan kartu tertentu sebagai metode pembayaran default
   Future<void> setDefaultPayment(int id) async {
     try {
       await widget.paymentService.setDefaultPayment(id);
@@ -192,7 +198,7 @@ class _EditPaymentDialogState extends State<_EditPaymentDialog> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final textColor = Theme.of(context).colorScheme.onSurface;
     final subTextColor = Theme.of(context).colorScheme.onSurfaceVariant;
-    final fieldColor = isDark ? const Color(0xFF2A2A2A) : Colors.grey.shade100;
+    final fieldColor = isDark ? Color(0xFF2A2A2A) : Colors.grey.shade100;
     final borderColor = isDark ? Colors.white24 : Colors.grey.shade300;
     final dialogColor = Theme.of(context).dialogBackgroundColor;
 
@@ -202,9 +208,9 @@ class _EditPaymentDialogState extends State<_EditPaymentDialog> {
         borderRadius: BorderRadius.circular(20),
       ),
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 420),
+        constraints: BoxConstraints(maxWidth: 420),
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
+          padding: EdgeInsets.all(24),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -228,17 +234,17 @@ class _EditPaymentDialogState extends State<_EditPaymentDialog> {
                 ],
               ),
 
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
 
               Text(
                 'Manage your saved payment methods.',
                 style: TextStyle(color: subTextColor),
               ),
 
-              const SizedBox(height: 20),
+              SizedBox(height: 20),
 
               if (isLoading)
-                const Center(child: CircularProgressIndicator())
+                 Center(child: CircularProgressIndicator())
               else if (payments.isEmpty)
                 Center(
                   child: Padding(
@@ -250,7 +256,7 @@ class _EditPaymentDialogState extends State<_EditPaymentDialog> {
                           size: 42,
                           color: subTextColor,
                         ),
-                        const SizedBox(height: 10),
+                        SizedBox(height: 10),
                         Text(
                           'No payment methods yet.',
                           style: TextStyle(color: subTextColor),
@@ -259,25 +265,23 @@ class _EditPaymentDialogState extends State<_EditPaymentDialog> {
                     ),
                   ),
                 )
+              // Jika data pembayaran tersedia, tampilkan daftar kartu
               else
                 ...payments.map((payment) {
                   final isDefault = payment.isDefault;
 
                   // kartu baru tampil nomor penuh, kartu lama tetap 4 digit terakhir
                   final cardText = '${payment.cardType} •••• ${payment.cardLast4}';
-                  // final cardText = payment['card_number'] != null
-                  //     ? '${payment['card_type']}  ${formatCardNumber(payment['card_number'].toString())}'
-                  //     : '${payment['card_type']} •••• ${payment['card_last4']}';
 
                   return Container(
-                    margin: const EdgeInsets.only(bottom: 12),
-                    padding: const EdgeInsets.all(14),
+                    margin: EdgeInsets.only(bottom: 12),
+                    padding: EdgeInsets.all(14),
                     decoration: BoxDecoration(
                       color: fieldColor,
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
                         color: isDefault
-                            ? const Color(0xFF10B981)
+                            ? Color(0xFF10B981)
                             : borderColor,
                       ),
                     ),
@@ -288,7 +292,7 @@ class _EditPaymentDialogState extends State<_EditPaymentDialog> {
                           size: 30,
                           color: textColor,
                         ),
-                        const SizedBox(width: 12),
+                        SizedBox(width: 12),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -308,7 +312,7 @@ class _EditPaymentDialogState extends State<_EditPaymentDialog> {
                                 ),
                               ),
                               if (isDefault)
-                                const Text(
+                                 Text(
                                   'Default Card',
                                   style: TextStyle(
                                     fontSize: 11,
@@ -319,6 +323,7 @@ class _EditPaymentDialogState extends State<_EditPaymentDialog> {
                             ],
                           ),
                         ),
+                        // Tombol menu untuk mengatur kartu
                         PopupMenuButton<String>(
                           onSelected: (value) {
                             final id = payment.id;
@@ -331,11 +336,11 @@ class _EditPaymentDialogState extends State<_EditPaymentDialog> {
                           },
                           itemBuilder: (context) => [
                             if (!isDefault)
-                              const PopupMenuItem(
+                               PopupMenuItem(
                                 value: 'default',
                                 child: Text('Set as Default'),
                               ),
-                            const PopupMenuItem(
+                             PopupMenuItem(
                               value: 'delete',
                               child: Text('Delete'),
                             ),
@@ -346,11 +351,12 @@ class _EditPaymentDialogState extends State<_EditPaymentDialog> {
                   );
                 }),
 
-              const SizedBox(height: 12),
+              SizedBox(height: 12),
 
+              // Jika showAddForm bernilai true, tampilkan form penambahan kartu
               if (showAddForm) ...[
                 Divider(color: subTextColor),
-                const SizedBox(height: 12),
+                SizedBox(height: 12),
 
                 Text(
                   'Add New Card',
@@ -361,7 +367,7 @@ class _EditPaymentDialogState extends State<_EditPaymentDialog> {
                   ),
                 ),
 
-                const SizedBox(height: 14),
+                SizedBox(height: 14),
 
                 TextField(
                   controller: cardholderController,
@@ -376,7 +382,7 @@ class _EditPaymentDialogState extends State<_EditPaymentDialog> {
                   ),
                 ),
 
-                const SizedBox(height: 12),
+                SizedBox(height: 12),
 
                 TextField(
                   controller: cardNumberController,
@@ -395,7 +401,7 @@ class _EditPaymentDialogState extends State<_EditPaymentDialog> {
                   ),
                 ),
 
-                const SizedBox(height: 12),
+                SizedBox(height: 12),
 
                 DropdownButtonFormField<String>(
                   value: cardType,
@@ -423,7 +429,7 @@ class _EditPaymentDialogState extends State<_EditPaymentDialog> {
                   },
                 ),
 
-                const SizedBox(height: 12),
+                SizedBox(height: 12),
 
                 TextField(
                   controller: expiryController,
@@ -441,7 +447,7 @@ class _EditPaymentDialogState extends State<_EditPaymentDialog> {
                   ),
                 ),
 
-                const SizedBox(height: 16),
+                SizedBox(height: 16),
 
                 SizedBox(
                   width: double.infinity,
@@ -450,10 +456,10 @@ class _EditPaymentDialogState extends State<_EditPaymentDialog> {
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.black,
                       foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      padding: EdgeInsets.symmetric(vertical: 14),
                     ),
                     child: isSaving
-                        ? const SizedBox(
+                        ?  SizedBox(
                       height: 18,
                       width: 18,
                       child: CircularProgressIndicator(
@@ -461,7 +467,7 @@ class _EditPaymentDialogState extends State<_EditPaymentDialog> {
                         color: Colors.white,
                       ),
                     )
-                        : const Text('Save Card'),
+                        : Text('Save Card'),
                   ),
                 ),
               ] else
@@ -471,11 +477,11 @@ class _EditPaymentDialogState extends State<_EditPaymentDialog> {
                     onPressed: () {
                       setState(() => showAddForm = true);
                     },
-                    icon: const Icon(Icons.add),
-                    label: const Text('Add New Card'),
+                    icon: Icon(Icons.add),
+                    label: Text('Add New Card'),
                     style: OutlinedButton.styleFrom(
                       foregroundColor: textColor,
-                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      padding: EdgeInsets.symmetric(vertical: 14),
                     ),
                   ),
                 ),

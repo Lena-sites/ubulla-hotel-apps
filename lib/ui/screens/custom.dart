@@ -507,7 +507,6 @@ class _CustomPage extends State<CustomPage> {
                       );
                       return;
                     }
-
                     Navigator.push(
                       context,
                       MaterialPageRoute(

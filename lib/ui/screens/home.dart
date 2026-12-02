@@ -22,29 +22,40 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
   bool isTransactionLoading = true;
   bool showAllTransactions = false;
 
-  //buat animation
+  //ANIMASI : [Sumber : AI]
+  //Controller untuk mengatur jalannya animasi
   late AnimationController _welcomeController;
+  // Menyimpan nilai perubahan posisi animasi dalam bentuk double
   late Animation<double> _welcomeAnimation;
 
 
   @override
   void initState() {
     super.initState();
+
+    // Membuat controller untuk mengatur animasi Welcome
+    // vsync: this digunakan agar animasi mengikuti siklus tampilan halaman
+    // duration: waktu yang dibutuhkan untuk satu kali animasi, yaitu 1200 ms
     _welcomeController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1200),
     );
 
+    // Mengatur perubahan posisi animasi dari 0 ke -6
+    // Artinya, teks akan bergerak naik sejauh 6 pixel
     _welcomeAnimation = Tween<double>(
       begin: 0,
       end: -6,
     ).animate(
+      // Mengatur pola kecepatan animasi agar gerakannya lebih halus
       CurvedAnimation(
         parent: _welcomeController,
         curve: Curves.easeInOut,
       ),
     );
 
+    // Menjalankan animasi secara berulang
+    // reverse: true membuat animasi bergerak naik dan turun secara bergantian
     _welcomeController.repeat(reverse: true);
 
     loadFiveStarHotels();
@@ -175,14 +186,18 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        // Menampilkan animasi pada teks Welcome
+// AnimatedBuilder membangun ulang bagian ini setiap nilai animasi berubah
                         AnimatedBuilder(
                           animation: _welcomeAnimation,
                           builder: (context, child) {
+                            // Menggeser posisi teks secara vertikal mengikuti nilai animasi
                             return Transform.translate(
                               offset: Offset(0, _welcomeAnimation.value),
                               child: child,
                             );
                           },
+                          // Widget yang dianimasikan, yaitu teks Welcome
                           child: Text(
                             'Welcome, $username!',
                             style: TextStyle(
@@ -196,16 +211,15 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
                     ),
                   ),
                   //item2 hotel hasil dari filtering dan bisa di scroll ke samping
-
                   if (isLoading)
-                    const Center(child: CircularProgressIndicator())
+                     Center(child: CircularProgressIndicator())
                   else if (fiveStarHotels.isEmpty)
-                    const Center(child: Text('Belum ada hotel bintang 5'))
+                     Center(child: Text('Belum ada hotel bintang 5'))
                   else
                     SizedBox(
                       height: 260,
                       child: ListView.builder(
-                        scrollDirection: Axis.horizontal,
+                        scrollDirection: Axis.horizontal, //scroll ke samping
                         itemCount: fiveStarHotels.length,
                         itemBuilder: (context, index) {
                           final hotel = fiveStarHotels[index];
@@ -239,7 +253,7 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
                                           width: 190,
                                           height: 260,
                                           color: Colors.grey[400],
-                                          child: const Icon(Icons.hotel, size: 50),
+                                          child: Icon(Icons.hotel, size: 50),
                                         );
                                       },
                                     ),
@@ -250,7 +264,7 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
                                     top: 12,
                                     right: 12,
                                     child: Container(
-                                      padding: const EdgeInsets.symmetric(
+                                      padding: EdgeInsets.symmetric(
                                         horizontal: 10,
                                         vertical: 7,
                                       ),
@@ -260,15 +274,15 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
                                       ),
                                       child: Row(
                                         children: [
-                                          const Icon(
+                                          Icon(
                                             Icons.star,
                                             color: Colors.white,
                                             size: 13,
                                           ),
-                                          const SizedBox(width: 5),
+                                          SizedBox(width: 5),
                                           Text(
                                             '${hotel.hotelStars}',
-                                            style: const TextStyle(
+                                            style: TextStyle(
                                               fontSize: 12,
                                               color: Colors.white,
                                             ),
@@ -290,7 +304,7 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
                                           hotel.name,
                                           maxLines: 1,
                                           overflow: TextOverflow.ellipsis,
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                             color: Colors.white,
                                             fontWeight: FontWeight.bold,
                                           ),
@@ -299,7 +313,7 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
                                           '${hotel.city}, ${hotel.country}',
                                           maxLines: 1,
                                           overflow: TextOverflow.ellipsis,
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                             color: Colors.white,
                                             fontSize: 10,
                                           ),
@@ -340,13 +354,13 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
                         },
                         child: Text(
                           showAllTransactions ? 'See Less' : 'See All',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontWeight: FontWeight.bold,
                             color: Colors.green,
                           ),
                         ),
                       ),
-                      const SizedBox(width: 20),
+                      SizedBox(width: 20),
                     ],
                   ),
                   //History Booking
@@ -356,28 +370,24 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
                     Column(
                       children: [
                         if (isTransactionLoading)
-                          const Center(child: CircularProgressIndicator())
+                          Center(child: CircularProgressIndicator())
                         else if (displayedTransactions.isEmpty)
-                          const Center(
+                          Center(
                             child: Text('Belum ada riwayat booking'),
                           )
                         else
                           ...displayedTransactions.map((transaction) {
 
                             // Mengambil data kamar
-                            final roomData =
-                            transaction['hotel_rooms'] as Map<String, dynamic>?;
+                            final roomData = transaction['hotel_rooms'] as Map<String, dynamic>?;
 
                             // Mengambil data harga kamar
-                            final priceData =
-                            roomData?['hotel_prices'] as Map<String, dynamic>?;
+                            final priceData = roomData?['hotel_prices'] as Map<String, dynamic>?;
 
-                            final roomPrice =
-                                (priceData?['price_per_night'] as num?)?.toInt() ?? 0;
+                            final roomPrice = (priceData?['price_per_night'] as num?)?.toInt() ?? 0;
 
                             // Mengambil data hotel
-                            final hotelData =
-                            roomData?['hotels'] as Map<String, dynamic>?;
+                            final hotelData = roomData?['hotels'] as Map<String, dynamic>?;
 
                             if (hotelData == null) {
                               return const SizedBox.shrink();
@@ -388,20 +398,15 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
                               Map<String, dynamic>.from(hotelData),
                             );
 
-                            final hotelImage =
-                                hotelData?['image_url'] as String? ?? '';
+                            final hotelImage = hotelData['image_url'] as String? ?? '';
 
-                            final hotelCity =
-                                hotelData?['city'] as String? ?? '';
+                            final hotelCity = hotelData['city'] as String? ?? '';
 
-                            final hotelCountry =
-                                hotelData?['country'] as String? ?? '';
+                            final hotelCountry = hotelData['country'] as String? ?? '';
 
-                            final hotelName =
-                                transaction['hotel_name']?.toString() ?? 'Hotel';
+                            final hotelName = transaction['hotel_name']?.toString() ?? 'Hotel';
 
-                            final roomType =
-                                roomData?['room_type']?.toString() ?? 'Room';
+                            final roomType = roomData?['room_type']?.toString() ?? 'Room';
 
                             return GestureDetector(
                                 onTap: () {
@@ -415,8 +420,8 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
                                   );
                                 },
                                 child: Container(
-                                  margin: const EdgeInsets.only(bottom: 20),
-                                  padding: const EdgeInsets.all(5),
+                                  margin: EdgeInsets.only(bottom: 20),
+                                  padding: EdgeInsets.all(5),
                                   decoration: BoxDecoration(
                                     color: cardColor,
                                     borderRadius: BorderRadius.circular(10),
@@ -454,14 +459,14 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
                                           children: [
                                             Text(
                                               hotelName,
-                                              style: const TextStyle(
+                                              style: TextStyle(
                                                 fontWeight: FontWeight.bold,
                                                 fontSize: 15,
                                               ),
                                             ),
                                             Text(
                                               '$hotelCity, $hotelCountry',
-                                              style: const TextStyle(
+                                              style: TextStyle(
                                                 fontWeight: FontWeight.bold,
                                                 fontSize: 10,
                                               ),
@@ -470,24 +475,18 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
                                               children: [
                                                 Text(
                                                   'Rp ${formatRupiah(roomPrice)}',
-                                                  style: const TextStyle(
-                                                    fontSize: 15,
-                                                    fontWeight: FontWeight.bold,
-                                                  ),
+                                                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
                                                 ),
-                                                const Text(
-                                                  ' / night',
-                                                  style: TextStyle(fontSize: 12),
-                                                ),
+                                                Text(' / night', style: TextStyle(fontSize: 12)),
                                               ],
                                             ),
                                           ],
                                         ),
                                       ),
-                                      const SizedBox(width: 10),
+                                      SizedBox(width: 10),
                                       //tampilin room type yg dia pesen
                                       Container(
-                                        padding: const EdgeInsets.symmetric(
+                                        padding: EdgeInsets.symmetric(
                                           horizontal: 10,
                                           vertical: 8,
                                         ),
@@ -498,9 +497,7 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
                                         child: Text(
                                           roomType,
                                           style: TextStyle(
-                                            color: isDark
-                                                ? Colors.green.shade100
-                                                : Colors.green.shade800,
+                                            color: isDark ? Colors.green.shade100 : Colors.green.shade800,
                                             fontSize: 12,
                                             fontWeight: FontWeight.bold,
                                           ),
@@ -513,7 +510,7 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
                           }),
                       ],
                     )
-                  ) // sini
+                  )
                 ],
               )
           ),

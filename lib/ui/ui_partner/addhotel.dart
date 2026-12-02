@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -77,8 +76,7 @@ class _AddHotelPageState extends State<AddHotelPage> {
 
       final imageBytes = await image.readAsBytes();
 
-      final fileName =
-          '${DateTime.now().millisecondsSinceEpoch}_${image.name}';
+      final fileName = '${DateTime.now().millisecondsSinceEpoch}_${image.name}';
 
       await supabase.storage
           .from('hotel-images')
@@ -91,9 +89,7 @@ class _AddHotelPageState extends State<AddHotelPage> {
         ),
       );
 
-      uploadedImageUrl = supabase.storage
-          .from('hotel-images')
-          .getPublicUrl(fileName);
+      uploadedImageUrl = supabase.storage.from('hotel-images').getPublicUrl(fileName);
 
       if (!mounted) return;
 
@@ -164,30 +160,18 @@ class _AddHotelPageState extends State<AddHotelPage> {
         rooms: [
           {
             'room_type': 'Standard',
-            'total_rooms': standardAvailable
-                ? int.parse(standardRoomsController.text.trim())
-                : 0,
-            'price_per_night': standardAvailable
-                ? double.parse(standardPriceController.text.trim())
-                : 0,
+            'total_rooms': standardAvailable ? int.parse(standardRoomsController.text.trim()) : 0,
+            'price_per_night': standardAvailable ? double.parse(standardPriceController.text.trim()) : 0,
           },
           {
             'room_type': 'Deluxe',
-            'total_rooms': deluxeAvailable
-                ? int.parse(deluxeRoomsController.text.trim())
-                : 0,
-            'price_per_night': deluxeAvailable
-                ? double.parse(deluxePriceController.text.trim())
-                : 0,
+            'total_rooms': deluxeAvailable ? int.parse(deluxeRoomsController.text.trim()) : 0,
+            'price_per_night': deluxeAvailable ? double.parse(deluxePriceController.text.trim()) : 0,
           },
           {
             'room_type': 'Suite',
-            'total_rooms': suiteAvailable
-                ? int.parse(suiteRoomsController.text.trim())
-                : 0,
-            'price_per_night': suiteAvailable
-                ? double.parse(suitePriceController.text.trim())
-                : 0,
+            'total_rooms': suiteAvailable ? int.parse(suiteRoomsController.text.trim()) : 0,
+            'price_per_night': suiteAvailable ? double.parse(suitePriceController.text.trim()) : 0,
           },
         ],
       );
@@ -216,56 +200,30 @@ class _AddHotelPageState extends State<AddHotelPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Add New Hotel'),
+        title: Text('Add New Hotel'),
       ),
-
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
+        padding: EdgeInsets.all(20),
         child: Form(
           key: formKey,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-
-              // =====================================
               // BASIC INFORMATION
-              // =====================================
+              Text('Basic Information', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+              SizedBox(height: 6),
+              Text('Tell us about your property.', style: TextStyle(fontSize: 14, color: Colors.grey.shade600)),
+              SizedBox(height: 24),
 
-              const Text(
-                'Basic Information',
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-
-              const SizedBox(height: 6),
-
-              Text(
-                'Tell us about your property.',
-                style: TextStyle(
-                  fontSize: 14,
-                  color: Colors.grey.shade600,
-                ),
-              ),
-
-              const SizedBox(height: 24),
-
-              const Text(
-                'Hotel Name',
-                style: TextStyle(fontWeight: FontWeight.w600),
-              ),
-
-              const SizedBox(height: 8),
-
+              //input nama hotel
+              Text('Hotel Name', style: TextStyle(fontWeight: FontWeight.w600)),
+              SizedBox(height: 8),
               TextFormField(
                 controller: hotelNameController,
                 decoration: InputDecoration(
                   hintText: 'Enter hotel name',
-                  prefixIcon: const Icon(Icons.hotel_outlined),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
+                  prefixIcon: Icon(Icons.hotel_outlined),
+                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                 ),
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
@@ -274,27 +232,21 @@ class _AddHotelPageState extends State<AddHotelPage> {
                   return null;
                 },
               ),
+              SizedBox(height: 20),
 
-              const SizedBox(height: 20),
-
-              const Text(
-                'Hotel Stars',
-                style: TextStyle(fontWeight: FontWeight.w600),
-              ),
-
-              const SizedBox(height: 8),
-
+              //pilih hotel star
+              Text('Hotel Stars', style: TextStyle(fontWeight: FontWeight.w600)),
+              SizedBox(height: 8),
               DropdownButtonFormField<int>(
                 value: selectedStars,
                 decoration: InputDecoration(
-                  prefixIcon: const Icon(Icons.star_outline),
+                  prefixIcon: Icon(Icons.star_outline),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
                 ),
                 items: List.generate(5, (index) {
                   final stars = index + 1;
-
                   return DropdownMenuItem(
                     value: stars,
                     child: Text('$stars Stars'),
@@ -308,26 +260,18 @@ class _AddHotelPageState extends State<AddHotelPage> {
                   }
                 },
               ),
+              SizedBox(height: 20),
 
-              const SizedBox(height: 20),
-
-              const Text(
-                'Hotel Description',
-                style: TextStyle(fontWeight: FontWeight.w600),
-              ),
-
-              const SizedBox(height: 8),
-
+              //input deskripsi hotel
+              Text('Hotel Description', style: TextStyle(fontWeight: FontWeight.w600)),
+              SizedBox(height: 8),
               TextFormField(
                 controller: descriptionController,
                 maxLines: 4,
                 decoration: InputDecoration(
-                  hintText:
-                  'Describe your hotel, its atmosphere, and services...',
+                  hintText: 'Describe your hotel, its atmosphere, and services...',
                   alignLabelWithHint: true,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
+                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                 ),
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
@@ -336,51 +280,25 @@ class _AddHotelPageState extends State<AddHotelPage> {
                   return null;
                 },
               ),
-
-              const SizedBox(height: 32),
-              const Divider(),
-              const SizedBox(height: 20),
-
-              // =====================================
+              SizedBox(height: 32),
+              Divider(),
+              SizedBox(height: 20),
               // LOCATION DETAILS
-              // =====================================
+              Text('Location Details', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+              SizedBox(height: 6),
+              Text('Provide the exact location of your property.', style: TextStyle(fontSize: 14, color: Colors.grey.shade600)),
+              SizedBox(height: 24),
 
-              const Text(
-                'Location Details',
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-
-              const SizedBox(height: 6),
-
-              Text(
-                'Provide the exact location of your property.',
-                style: TextStyle(
-                  fontSize: 14,
-                  color: Colors.grey.shade600,
-                ),
-              ),
-
-              const SizedBox(height: 24),
-
-              const Text(
-                'Full Address',
-                style: TextStyle(fontWeight: FontWeight.w600),
-              ),
-
-              const SizedBox(height: 8),
-
+              //input alamat hotel
+              Text('Full Address', style: TextStyle(fontWeight: FontWeight.w600)),
+              SizedBox(height: 8),
               TextFormField(
                 controller: addressController,
                 maxLines: 2,
                 decoration: InputDecoration(
                   hintText: 'Enter complete hotel address',
-                  prefixIcon: const Icon(Icons.location_on_outlined),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
+                  prefixIcon: Icon(Icons.location_on_outlined),
+                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                 ),
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
@@ -389,24 +307,17 @@ class _AddHotelPageState extends State<AddHotelPage> {
                   return null;
                 },
               ),
+              SizedBox(height: 20),
 
-              const SizedBox(height: 20),
-
-              const Text(
-                'City',
-                style: TextStyle(fontWeight: FontWeight.w600),
-              ),
-
-              const SizedBox(height: 8),
-
+              //input nama kota tempat hotel
+              Text('City', style: TextStyle(fontWeight: FontWeight.w600)),
+              SizedBox(height: 8),
               TextFormField(
                 controller: cityController,
                 decoration: InputDecoration(
                   hintText: 'Enter city',
-                  prefixIcon: const Icon(Icons.location_city_outlined),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
+                  prefixIcon: Icon(Icons.location_city_outlined),
+                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                 ),
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
@@ -415,21 +326,16 @@ class _AddHotelPageState extends State<AddHotelPage> {
                   return null;
                 },
               ),
+              SizedBox(height: 20),
 
-              const SizedBox(height: 20),
-
-              const Text(
-                'Country',
-                style: TextStyle(fontWeight: FontWeight.w600),
-              ),
-
-              const SizedBox(height: 8),
-
+              //input nama negara tempat hotel berada
+              Text('Country', style: TextStyle(fontWeight: FontWeight.w600)),
+              SizedBox(height: 8),
               TextFormField(
                 controller: countryController,
                 decoration: InputDecoration(
                   hintText: 'Enter country',
-                  prefixIcon: const Icon(Icons.public),
+                  prefixIcon: Icon(Icons.public),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -441,26 +347,13 @@ class _AddHotelPageState extends State<AddHotelPage> {
                   return null;
                 },
               ),
+              SizedBox(height: 20),
 
-              const SizedBox(height: 20),
-
-              const Text(
-                'Coordinates',
-                style: TextStyle(fontWeight: FontWeight.w600),
-              ),
-
-              const SizedBox(height: 6),
-
-              Text(
-                'Enter the geographical coordinates of your hotel.',
-                style: TextStyle(
-                  fontSize: 13,
-                  color: Colors.grey.shade600,
-                ),
-              ),
-
-              const SizedBox(height: 12),
-
+              Text('Coordinates', style: TextStyle(fontWeight: FontWeight.w600)),
+              SizedBox(height: 6),
+              Text('Enter the geographical coordinates of your hotel.', style: TextStyle(fontSize: 13, color: Colors.grey.shade600)),
+              SizedBox(height: 12),
+              //input titik koordinat
               Row(
                 children: [
                   Expanded(
@@ -498,9 +391,7 @@ class _AddHotelPageState extends State<AddHotelPage> {
                       },
                     ),
                   ),
-
-                  const SizedBox(width: 12),
-
+                  SizedBox(width: 12),
                   Expanded(
                     child: TextFormField(
                       controller: longitudeController,
@@ -538,44 +429,23 @@ class _AddHotelPageState extends State<AddHotelPage> {
                   ),
                 ],
               ),
+              SizedBox(height: 32),
+              Divider(),
+              SizedBox(height: 20),
 
-              const SizedBox(height: 32),
-              const Divider(),
-              const SizedBox(height: 20),
-
-              // =====================================
               // HOTEL IMAGES
-              // =====================================
-
-              const Text(
-                'Hotel Images',
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-
-              const SizedBox(height: 6),
-
-              Text(
-                'Upload a photo that represents your hotel.',
-                style: TextStyle(
-                  fontSize: 14,
-                  color: Colors.grey.shade600,
-                ),
-              ),
-
-              const SizedBox(height: 20),
-
+              Text('Hotel Images', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+              SizedBox(height: 6),
+              Text('Upload a photo that represents your hotel.', style: TextStyle(fontSize: 14, color: Colors.grey.shade600)),
+              SizedBox(height: 20),
+              //tempat upload foto
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.all(16),
+                padding: EdgeInsets.all(16),
                 decoration: BoxDecoration(
                   color: Colors.grey.shade50,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: Colors.grey.shade300,
-                  ),
+                  border: Border.all(color: Colors.grey.shade300),
                 ),
                 child: Column(
                   children: [
@@ -591,7 +461,7 @@ class _AddHotelPageState extends State<AddHotelPage> {
                             return Container(
                               height: 200,
                               color: Colors.grey.shade200,
-                              child: const Center(
+                              child: Center(
                                 child: Icon(
                                   Icons.broken_image,
                                   size: 40,
@@ -601,35 +471,17 @@ class _AddHotelPageState extends State<AddHotelPage> {
                           },
                         ),
                       ),
-
-                      const SizedBox(height: 12),
-
-                      const Text(
-                        'Image uploaded successfully!',
-                        style: TextStyle(
-                          color: Colors.green,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
+                      SizedBox(height: 12),
+                      Text('Image uploaded successfully!', style: TextStyle(color: Colors.green, fontWeight: FontWeight.w600)),
                     ] else ...[
-                      const Icon(
+                      Icon(
                         Icons.cloud_upload_outlined,
                         size: 40,
                         color: Colors.green,
                       ),
-
-                      const SizedBox(height: 12),
-
-                      const Text(
-                        'Upload Hotel Photo',
-                        style: TextStyle(
-                          fontWeight: FontWeight.w600,
-                          fontSize: 15,
-                        ),
-                      ),
-
-                      const SizedBox(height: 6),
-
+                      SizedBox(height: 12),
+                      Text('Upload Hotel Photo', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 15)),
+                      SizedBox(height: 6),
                       Text(
                         'Choose an image from your gallery',
                         style: TextStyle(
@@ -639,11 +491,10 @@ class _AddHotelPageState extends State<AddHotelPage> {
                       ),
                     ],
 
-                    const SizedBox(height: 16),
+                    SizedBox(height: 16),
 
                     OutlinedButton.icon(
-                      onPressed:
-                      isUploadingImage ? null : pickHotelImage,
+                      onPressed: isUploadingImage ? null : pickHotelImage,
                       icon: isUploadingImage
                           ? const SizedBox(
                         width: 18,
@@ -652,7 +503,7 @@ class _AddHotelPageState extends State<AddHotelPage> {
                           strokeWidth: 2,
                         ),
                       )
-                          : const Icon(
+                          : Icon(
                         Icons.add_photo_alternate_outlined,
                       ),
                       label: Text(
@@ -665,15 +516,12 @@ class _AddHotelPageState extends State<AddHotelPage> {
                 ),
               ),
 
-              const SizedBox(height: 32),
-              const Divider(),
-              const SizedBox(height: 20),
+              SizedBox(height: 32),
+              Divider(),
+              SizedBox(height: 20),
 
-              // =====================================
               // HOTEL FACILITIES
-              // =====================================
-
-              const Text(
+              Text(
                 'Hotel Facilities',
                 style: TextStyle(
                   fontSize: 20,

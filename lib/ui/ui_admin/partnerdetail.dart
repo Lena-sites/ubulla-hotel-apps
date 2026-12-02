@@ -14,6 +14,7 @@ class PartnerDetailPage extends StatefulWidget {
 }
 
 class _PartnerDetailPageState extends State<PartnerDetailPage> {
+  // Mengambil daftar hotel yang dimiliki oleh partner dari database Supabase
   Future<List<Map<String, dynamic>>> _getPartnerHotels() async {
     final response = await Supabase.instance.client
         .from('hotels')
@@ -31,19 +32,16 @@ class _PartnerDetailPageState extends State<PartnerDetailPage> {
     return Scaffold(
       backgroundColor: Colors.grey[100],
       appBar: AppBar(
-        title: const Text(
-          'Partner Details',
-          style: TextStyle(fontWeight: FontWeight.bold),
-        ),
-        backgroundColor: const Color(0xFF10A05A),
+        title: Text('Partner Details', style: TextStyle(fontWeight: FontWeight.bold)),
+        backgroundColor: Colors.green,
         foregroundColor: Colors.white,
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
+        padding: EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // PARTNER INFORMATION
+            // PARTNER INFORMATION (Menampilkan informasi profil partner, email, dan tanggal bergabung)
             Card(
               color: Colors.white,
               elevation: 2,
@@ -51,12 +49,12 @@ class _PartnerDetailPageState extends State<PartnerDetailPage> {
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Padding(
-                padding: const EdgeInsets.all(18),
+                padding: EdgeInsets.all(18),
                 child: Row(
                   children: [
                     CircleAvatar(
                       radius: 30,
-                      backgroundColor: const Color(0xFFE4F5EC),
+                      backgroundColor: Color(0xFFE4F5EC),
                       backgroundImage:
                       partner['avatar_url'] != null &&
                           partner['avatar_url'].toString().isNotEmpty
@@ -64,31 +62,24 @@ class _PartnerDetailPageState extends State<PartnerDetailPage> {
                           : null,
                       child: partner['avatar_url'] == null ||
                           partner['avatar_url'].toString().isEmpty
-                          ? const Icon(
-                        Icons.person,
-                        color: Color(0xFF10A05A),
-                        size: 30,
-                      )
+                          ? Icon(Icons.person, color: Colors.green, size: 30)
                           : null,
                     ),
-                    const SizedBox(width: 15),
+                    SizedBox(width: 15),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
                             partner['name'] ?? 'Unnamed Partner',
-                            style: const TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold,
-                            ),
+                            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                           ),
-                          const SizedBox(height: 5),
+                          SizedBox(height: 5),
                           Text(partner['email'] ?? '-'),
-                          const SizedBox(height: 5),
+                          SizedBox(height: 5),
                           Text(
                             'Joined: ${partner['created_at']?.toString().substring(0, 10) ?? '-'}',
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: Colors.grey,
                               fontSize: 12,
                             ),
@@ -101,10 +92,9 @@ class _PartnerDetailPageState extends State<PartnerDetailPage> {
               ),
             ),
 
-            const SizedBox(height: 24),
-
-            const Text(
-              'Partner Hotels',
+            SizedBox(height: 24),
+            // Judul bagian daftar hotel yang dimiliki oleh partner
+            Text('Partner Hotels',
               style: TextStyle(
                 fontSize: 19,
                 fontWeight: FontWeight.bold,
@@ -112,13 +102,14 @@ class _PartnerDetailPageState extends State<PartnerDetailPage> {
               ),
             ),
 
-            const SizedBox(height: 12),
-
+            SizedBox(height: 12),
+            // Mengambil dan menampilkan daftar hotel menggunakan FutureBuilder
             FutureBuilder<List<Map<String, dynamic>>>(
               future: _getPartnerHotels(),
               builder: (context, snapshot) {
+                // Menampilkan indikator loading selama data hotel diambil
                 if (snapshot.connectionState == ConnectionState.waiting) {
-                  return const Center(
+                  return Center(
                     child: Padding(
                       padding: EdgeInsets.all(30),
                       child: CircularProgressIndicator(
@@ -128,6 +119,7 @@ class _PartnerDetailPageState extends State<PartnerDetailPage> {
                   );
                 }
 
+                // Menampilkan pesan jika terjadi kesalahan saat mengambil data hotel
                 if (snapshot.hasError) {
                   return Center(
                     child: Text(
@@ -137,9 +129,9 @@ class _PartnerDetailPageState extends State<PartnerDetailPage> {
                 }
 
                 final hotels = snapshot.data ?? [];
-
+                // Menampilkan pesan jika partner belum memiliki hotel
                 if (hotels.isEmpty) {
-                  return const Center(
+                  return Center(
                     child: Padding(
                       padding: EdgeInsets.all(30),
                       child: Text('This partner has no hotels yet.'),
@@ -147,24 +139,26 @@ class _PartnerDetailPageState extends State<PartnerDetailPage> {
                   );
                 }
 
+                // Menampilkan seluruh hotel partner dalam bentuk daftar kartu
                 return ListView.builder(
                   shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
+                  physics: NeverScrollableScrollPhysics(),
                   itemCount: hotels.length,
                   itemBuilder: (context, index) {
                     final hotel = hotels[index];
 
                     return Card(
                       color: Colors.white,
-                      margin: const EdgeInsets.only(bottom: 12),
+                      margin: EdgeInsets.only(bottom: 12),
                       elevation: 2,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(15),
                       ),
                       child: Padding(
-                        padding: const EdgeInsets.all(12),
+                        padding: EdgeInsets.all(12),
                         child: Row(
                           children: [
+                            // Menampilkan foto hotel atau ikon pengganti jika foto tidak tersedia
                             ClipRRect(
                               borderRadius: BorderRadius.circular(10),
                               child: hotel['image_url'] != null
@@ -173,12 +167,13 @@ class _PartnerDetailPageState extends State<PartnerDetailPage> {
                                 width: 85,
                                 height: 85,
                                 fit: BoxFit.cover,
+                                //errorBuilder [Sumber : Code saat praktikum]
                                 errorBuilder: (context, error, stackTrace) {
                                   return Container(
                                     width: 85,
                                     height: 85,
                                     color: Colors.grey[200],
-                                    child: const Icon(Icons.hotel),
+                                    child: Icon(Icons.hotel),
                                   );
                                 },
                               )
@@ -186,51 +181,30 @@ class _PartnerDetailPageState extends State<PartnerDetailPage> {
                                 width: 85,
                                 height: 85,
                                 color: Colors.grey[200],
-                                child: const Icon(Icons.hotel),
+                                child: Icon(Icons.hotel),
                               ),
                             ),
-                            const SizedBox(width: 12),
+                            SizedBox(width: 12),
+                            // Menampilkan nama, lokasi, jumlah bintang, dan status hotel
                             Expanded(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(
-                                    hotel['name'] ?? '-',
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 15,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 5),
-                                  Text(
-                                    '${hotel['city'] ?? '-'}, ${hotel['country'] ?? '-'}',
-                                    style: const TextStyle(
-                                      color: Colors.grey,
-                                      fontSize: 12,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 5),
+                                  Text(hotel['name'] ?? '-', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
+                                  SizedBox(height: 5),
+                                  Text('${hotel['city'] ?? '-'}, ${hotel['country'] ?? '-'}', style: TextStyle(color: Colors.grey, fontSize: 12)),
+                                  SizedBox(height: 5),
                                   Row(
                                     children: [
-                                      const Icon(
-                                        Icons.star,
-                                        color: Colors.amber,
-                                        size: 16,
-                                      ),
-                                      Text(
-                                        ' ${hotel['hotel_stars'] ?? '-'} Stars',
-                                        style: const TextStyle(fontSize: 12),
-                                      ),
+                                      Icon(Icons.star, color: Colors.amber, size: 16),
+                                      Text(' ${hotel['hotel_stars'] ?? '-'} Stars', style: TextStyle(fontSize: 12)),
                                     ],
                                   ),
-                                  const SizedBox(height: 5),
-                                  Text(
-                                    'Status: ${hotel['status'] ?? '-'}',
+                                  SizedBox(height: 5),
+                                  Text('Status: ${hotel['status'] ?? '-'}',
                                     style: TextStyle(
                                       fontSize: 12,
-                                      color: hotel['status'] == 'Active'
-                                          ? Colors.green
-                                          : Colors.red,
+                                      color: hotel['status'] == 'Active' ? Colors.green : Colors.red,
                                       fontWeight: FontWeight.bold,
                                     ),
                                   ),

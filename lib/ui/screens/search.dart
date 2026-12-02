@@ -36,6 +36,7 @@ class _SearchPageState extends State<SearchPage> {
     loadBookmarkedHotels();
   }
 
+  //menampilkan daftar hotel
   Future<void> daftarHotel() async {
     try{
       final result = await hotelService.getHotels(
@@ -103,7 +104,7 @@ class _SearchPageState extends State<SearchPage> {
     }
   }
 
-  //BUAT APA INI? HMM
+  // Menyimpan ID hotel yang sudah ditambahkan ke Favorite
   Set<int> bookmarkedHotels = {};
 
   List<Hotels> get filteredHotels{
@@ -219,6 +220,7 @@ class _SearchPageState extends State<SearchPage> {
                     controller: searchController,
                     keyboardType: TextInputType.text,
                     textInputAction: TextInputAction.search,
+                    //membuat hasil pencarian muncul secara live tanpa perlu menekan Enter
                     onChanged: (value){
                       setState(() {
                         searchQuery = value;
@@ -293,9 +295,7 @@ class _SearchPageState extends State<SearchPage> {
                                       });
                                     },
                                     style: ElevatedButton.styleFrom(
-                                      backgroundColor: selectedCategory == 'Recommended'
-                                          ? Color(0xFF10B981)
-                                          : cardColor,
+                                      backgroundColor: selectedCategory == 'Recommended' ? Color(0xFF10B981) : cardColor,
                                       side: BorderSide(
                                         color: Colors.green, // Warna border hijau untuk kedua kondisi
                                         width: 1.5,
@@ -341,9 +341,7 @@ class _SearchPageState extends State<SearchPage> {
                                       });
                                     },
                                     style: ElevatedButton.styleFrom(
-                                      backgroundColor: selectedCategory == 'Trending'
-                                          ? const Color(0xFF10B981)
-                                          : cardColor,
+                                      backgroundColor: selectedCategory == 'Trending' ? Color(0xFF10B981) : cardColor,
                                       side: BorderSide(
                                         color: Colors.green, // Warna border hijau untuk kedua kondisi
                                         width: 1.5,
@@ -365,9 +363,7 @@ class _SearchPageState extends State<SearchPage> {
                                       });
                                     },
                                     style: ElevatedButton.styleFrom(
-                                      backgroundColor: selectedCategory == 'New'
-                                          ? const Color(0xFF10B981)
-                                          : cardColor,
+                                      backgroundColor: selectedCategory == 'New' ? Color(0xFF10B981) : cardColor,
                                       side: BorderSide(
                                         color: Colors.green, // Warna border hijau untuk kedua kondisi
                                         width: 1.5,
@@ -420,9 +416,6 @@ class _SearchPageState extends State<SearchPage> {
                               separatorBuilder: (context, index) => SizedBox(height: 12),
                               itemBuilder: (context, index){
                                 final hotel = shownHotels[index];
-
-                                //fotooo hotelnya di acak
-                                // final gambar = 'assets/images/hotel${(index % 6) + 5}.jpg';
                                 final isBookmarked = bookmarkedHotels.contains(hotel.id);
 
                                 return GestureDetector(
@@ -438,7 +431,6 @@ class _SearchPageState extends State<SearchPage> {
                                     child: Row(
                                       children: [
                                         // FOTO HOTEL
-                                        // FOTO HOTEL
                                         ClipRRect(
                                           borderRadius: BorderRadius.circular(8),
                                           child: hotel.imageUrl.isNotEmpty
@@ -449,7 +441,7 @@ class _SearchPageState extends State<SearchPage> {
                                             fit: BoxFit.cover,
                                             loadingBuilder: (context, child, progress) {
                                               if (progress == null) return child;
-                                              return const SizedBox(
+                                              return SizedBox(
                                                 width: 80,
                                                 height: 80,
                                                 child: Center(child: CircularProgressIndicator(strokeWidth: 2)),
@@ -459,7 +451,7 @@ class _SearchPageState extends State<SearchPage> {
                                               width: 80,
                                               height: 80,
                                               color: placeholderColor,
-                                              child: const Icon(Icons.hotel, color: Colors.grey),
+                                              child: Icon(Icons.hotel, color: Colors.grey),
                                             ),
                                           )
                                               : Container(
@@ -478,7 +470,7 @@ class _SearchPageState extends State<SearchPage> {
                                                 Text(hotel.name,
                                                   maxLines: 1,
                                                   overflow: TextOverflow.ellipsis,
-                                                  style: const TextStyle(
+                                                  style: TextStyle(
                                                     fontWeight: FontWeight.bold,
                                                     fontSize: 13,
                                                   ),
@@ -516,13 +508,8 @@ class _SearchPageState extends State<SearchPage> {
                                           onTap: () {
                                             toggleFavorite(hotel);
                                           },
-                                          child: Icon(
-                                            isBookmarked
-                                                ? Icons.bookmark
-                                                : Icons.bookmark_outline,
-                                            color: isBookmarked
-                                                ? const Color(0xFF10B981)
-                                                : textColor,
+                                          child: Icon(isBookmarked ? Icons.bookmark : Icons.bookmark_outline,
+                                            color: isBookmarked ? Color(0xFF10B981) : textColor,
                                             size: 20,
                                           ),
                                         ),
@@ -554,7 +541,7 @@ class _SearchPageState extends State<SearchPage> {
                   ),
                   child: Text(
                     notifText,
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: Colors.white,
                       fontWeight: FontWeight.bold,
                     ),

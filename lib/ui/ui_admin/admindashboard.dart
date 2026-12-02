@@ -26,26 +26,16 @@ class _AdminDashboard extends State<AdminDashboard> {
             // HEADER
             Container(
               width: double.infinity,
-              padding: const EdgeInsets.symmetric(
-                horizontal: 20,
-                vertical: 18,
-              ),
-              decoration: const BoxDecoration(
+              padding:  EdgeInsets.symmetric(horizontal: 20, vertical: 18,),
+              decoration: BoxDecoration(
                 color: Color(0xFF10A05A),
-                borderRadius: BorderRadius.only(
-                  bottomLeft: Radius.circular(25),
-                  bottomRight: Radius.circular(25),
-                ),
+                borderRadius: BorderRadius.only(bottomLeft: Radius.circular(25), bottomRight: Radius.circular(25)),
               ),
               child: Row(
                 children: [
-                  const Icon(
-                    Icons.dashboard,
-                    color: Colors.white,
-                    size: 26,
-                  ),
-                  const SizedBox(width: 12),
-                  const Expanded(
+                  Icon(Icons.dashboard, color: Colors.white, size: 26,),
+                  SizedBox(width: 12),
+                  Expanded(
                     child: Text(
                       'Dashboard',
                       style: TextStyle(
@@ -60,8 +50,8 @@ class _AdminDashboard extends State<AdminDashboard> {
                       showDialog(
                         context: context,
                         builder: (dialogContext) => AlertDialog(
-                          title: const Text('Logout'),
-                          content: const Text(
+                          title: Text('Logout'),
+                          content: Text(
                             'Are you sure you want to logout?',
                           ),
                           actions: [
@@ -69,7 +59,7 @@ class _AdminDashboard extends State<AdminDashboard> {
                               onPressed: () {
                                 Navigator.pop(dialogContext);
                               },
-                              child: const Text('Cancel'),
+                              child: Text('Cancel'),
                             ),
                             TextButton(
                               onPressed: () async {
@@ -87,7 +77,7 @@ class _AdminDashboard extends State<AdminDashboard> {
                                       (route) => false,
                                 );
                               },
-                              child: const Text(
+                              child: Text(
                                 'Logout',
                                 style: TextStyle(
                                   color: Colors.red,
@@ -98,7 +88,7 @@ class _AdminDashboard extends State<AdminDashboard> {
                         ),
                       );
                     },
-                    icon: const Icon(
+                    icon: Icon(
                       Icons.power_settings_new,
                       color: Colors.white,
                       size: 25,
@@ -110,13 +100,13 @@ class _AdminDashboard extends State<AdminDashboard> {
 
             // PROFILE CARD
             Transform.translate(
-              offset: const Offset(0, -5),
+              offset: Offset(0, -5),
               child: Container(
                 width: double.infinity,
-                margin: const EdgeInsets.symmetric(
+                margin: EdgeInsets.symmetric(
                   horizontal: 20,
                 ),
-                padding: const EdgeInsets.all(18),
+                padding: EdgeInsets.all(18),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(18),
@@ -124,13 +114,13 @@ class _AdminDashboard extends State<AdminDashboard> {
                     BoxShadow(
                       color: Colors.black.withOpacity(0.12),
                       blurRadius: 5,
-                      offset: const Offset(0, 3),
+                      offset: Offset(0, 3),
                     ),
                   ],
                 ),
                 child: Row(
                   children: [
-                    const Expanded(
+                    Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -153,7 +143,7 @@ class _AdminDashboard extends State<AdminDashboard> {
                         ],
                       ),
                     ),
-                    const CircleAvatar(
+                    CircleAvatar(
                       radius: 23,
                       backgroundColor: Color(0xFFE4F5EC),
                       child: Icon(
@@ -167,7 +157,7 @@ class _AdminDashboard extends State<AdminDashboard> {
               ),
             ),
 
-            const SizedBox(height: 15),
+            SizedBox(height: 15),
 
             // MENU ADMIN
             Expanded(
@@ -193,13 +183,6 @@ class _AdminDashboard extends State<AdminDashboard> {
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(15),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withOpacity(0.12),
-                              blurRadius: 5,
-                              offset: const Offset(0, 3),
-                            ),
-                          ],
                         ),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -244,13 +227,6 @@ class _AdminDashboard extends State<AdminDashboard> {
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(15),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withOpacity(0.12),
-                              blurRadius: 5,
-                              offset: const Offset(0, 3),
-                            ),
-                          ],
                         ),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -295,13 +271,6 @@ class _AdminDashboard extends State<AdminDashboard> {
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(15),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withOpacity(0.12),
-                              blurRadius: 5,
-                              offset: const Offset(0, 3),
-                            ),
-                          ],
                         ),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -346,13 +315,6 @@ class _AdminDashboard extends State<AdminDashboard> {
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(15),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withOpacity(0.12),
-                              blurRadius: 5,
-                              offset: const Offset(0, 3),
-                            ),
-                          ],
                         ),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -396,18 +358,11 @@ class _AdminDashboard extends State<AdminDashboard> {
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(15),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withOpacity(0.12),
-                              blurRadius: 5,
-                              offset: const Offset(0, 3),
-                            ),
-                          ],
                         ),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            const CircleAvatar(
+                            CircleAvatar(
                               radius: 22,
                               backgroundColor: Color(0xFF10A05A),
                               child: Icon(
@@ -416,8 +371,8 @@ class _AdminDashboard extends State<AdminDashboard> {
                                 size: 25,
                               ),
                             ),
-                            const SizedBox(height: 12),
-                            const Text(
+                            SizedBox(height: 12),
+                            Text(
                               'PAYMENT METHOD',
                               textAlign: TextAlign.center,
                               style: TextStyle(

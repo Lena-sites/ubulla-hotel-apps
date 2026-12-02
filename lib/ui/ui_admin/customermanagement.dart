@@ -6,28 +6,27 @@ class CustomerManagementPage extends StatefulWidget {
   const CustomerManagementPage({super.key});
 
   @override
-  State<CustomerManagementPage> createState() =>
-      _CustomerManagementPageState();
+  State<CustomerManagementPage> createState() => _CustomerManagementPageState();
 }
 
 class _CustomerManagementPageState extends State<CustomerManagementPage> {
-  final CustomerManagementService _service =
-  CustomerManagementService();
+  final CustomerManagementService _service = CustomerManagementService();
 
   List<Customers> _customers = [];
   Map<String, bool> _customerStatus = {};
-  final TextEditingController _searchController =
-  TextEditingController();
+  final TextEditingController _searchController = TextEditingController();
 
   String _searchQuery = '';
   bool _isLoading = true;
 
+  // Memuat seluruh data customer beserta status akun dari database
   @override
   void initState() {
     super.initState();
     _loadCustomers();
   }
 
+  // Mengambil data customer dan status aktif atau nonaktif setiap akun
   Future<void> _loadCustomers() async {
     try {
       final result = await _service.getAllCustomers();
@@ -66,18 +65,19 @@ class _CustomerManagementPageState extends State<CustomerManagementPage> {
     }
   }
 
+  // Menonaktifkan akun customer setelah mendapatkan konfirmasi admin
   Future<void> _deactivateCustomer(Customers customer) async {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Deactivate Customer'),
+        title: Text('Deactivate Customer'),
         content: Text(
           'Are you sure you want to deactivate ${customer.name}\'s account?',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: Text('Cancel'),
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(context, true),
@@ -85,7 +85,7 @@ class _CustomerManagementPageState extends State<CustomerManagementPage> {
               backgroundColor: Colors.red,
               foregroundColor: Colors.white,
             ),
-            child: const Text('Deactivate'),
+            child: Text('Deactivate'),
           ),
         ],
       ),
@@ -118,26 +118,27 @@ class _CustomerManagementPageState extends State<CustomerManagementPage> {
     }
   }
 
+  // Mengaktifkan kembali akun customer setelah mendapatkan konfirmasi admin
   Future<void> _reactivateCustomer(Customers customer) async {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Reactivate Customer'),
+        title: Text('Reactivate Customer'),
         content: Text(
             'Are you sure you want to reactivate this account?',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: Text('Cancel'),
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(context, true),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF10A05A),
+              backgroundColor: Color(0xFF10A05A),
               foregroundColor: Colors.white,
             ),
-            child: const Text('Reactivate'),
+            child: Text('Reactivate'),
           ),
         ],
       ),
@@ -182,16 +183,18 @@ class _CustomerManagementPageState extends State<CustomerManagementPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Customer Management'),
-        backgroundColor: const Color(0xFF10A05A),
+        title: Text('Customer Management'),
+        backgroundColor: Color(0xFF10A05A),
         foregroundColor: Colors.white,
       ),
+      // Menampilkan loading atau daftar customer berdasarkan kondisi data
       body: _isLoading
-          ? const Center(child: CircularProgressIndicator())
+          ? Center(child: CircularProgressIndicator())
           : Column(
         children: [
+          // Kolom pencarian customer berdasarkan nama atau email
           Padding(
-            padding: const EdgeInsets.all(16),
+            padding: EdgeInsets.all(16),
             child: TextField(
               controller: _searchController,
               onChanged: (value) {
@@ -201,10 +204,10 @@ class _CustomerManagementPageState extends State<CustomerManagementPage> {
               },
               decoration: InputDecoration(
                 hintText: 'Search customer name or email...',
-                prefixIcon: const Icon(Icons.search),
+                prefixIcon: Icon(Icons.search),
                 suffixIcon: _searchQuery.isNotEmpty
                     ? IconButton(
-                  icon: const Icon(Icons.clear),
+                  icon: Icon(Icons.clear),
                   onPressed: () {
                     _searchController.clear();
                     setState(() {
@@ -219,25 +222,24 @@ class _CustomerManagementPageState extends State<CustomerManagementPage> {
               ),
             ),
           ),
+
+          // Menampilkan daftar customer atau pesan jika data tidak ditemukan
           Expanded(
             child: filteredCustomers.isEmpty
-                ? const Center(
+                ? Center(
               child: Text('Customer not found'),
             )
                 : ListView.builder(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 16,
-              ),
+              padding: EdgeInsets.symmetric(horizontal: 16),
               itemCount: filteredCustomers.length,
               itemBuilder: (context, index) {
-                final customer =
-                filteredCustomers[index];
+                final customer = filteredCustomers[index];
 
                 return Card(
                   child: ListTile(
                     leading: CircleAvatar(
                       backgroundColor:
-                      const Color(0xFF10A05A)
+                      Color(0xFF10A05A)
                           .withOpacity(0.1),
                       backgroundImage:
                       customer.avatarUrl != null &&

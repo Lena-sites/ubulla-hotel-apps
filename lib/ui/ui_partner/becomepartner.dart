@@ -14,12 +14,9 @@ class _BecomePartnerPageState extends State<BecomePartnerPage> {
   final supabase = Supabase.instance.client;
   bool _isSubmitting = false;
 
-  final TextEditingController _hotelNameController =
-  TextEditingController();
-  final TextEditingController _hotelAddressController =
-  TextEditingController();
-  final TextEditingController _descriptionController =
-  TextEditingController();
+  final TextEditingController _hotelNameController = TextEditingController();
+  final TextEditingController _hotelAddressController = TextEditingController();
+  final TextEditingController _descriptionController = TextEditingController();
 
   final List<Map<String, TextEditingController>> _roomControllers = [];
 
@@ -50,6 +47,20 @@ class _BecomePartnerPageState extends State<BecomePartnerPage> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Please add at least one room type'),
+        ),
+      );
+      return;
+    }
+
+    // Memastikan partner sudah menambahkan Standard Room
+    final hasStandardRoom = _roomControllers.any(
+          (room) => room['type']!.text == 'Standard',
+    );
+
+    if (!hasStandardRoom) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Standard Room is required'),
         ),
       );
       return;
@@ -216,7 +227,7 @@ class _BecomePartnerPageState extends State<BecomePartnerPage> {
               const SizedBox(height: 8),
 
               const Text(
-                'Add the room types available at your hotel.',
+                'Add the room types available at your hotel. Standard Room is required.',
                 style: TextStyle(color: Colors.grey),
               ),
 

@@ -11,8 +11,7 @@ class HotelManagementPage extends StatefulWidget {
 }
 
 class _HotelManagementPageState extends State<HotelManagementPage> {
-  final HotelManagementService _service =
-  HotelManagementService();
+  final HotelManagementService _service = HotelManagementService();
 
   List<Hotels> _hotels = [];
   final TextEditingController _searchController = TextEditingController();
@@ -20,12 +19,14 @@ class _HotelManagementPageState extends State<HotelManagementPage> {
   String _selectedStatus = 'All';
   bool _isLoading = true;
 
+  // Mengambil data hotel ketika halaman pertama kali dibuka
   @override
   void initState() {
     super.initState();
     _loadHotels();
   }
 
+  // Mengambil seluruh data hotel dari database Supabase
   Future<void> _loadHotels() async {
     try {
       final result = await _service.getAllHotels();
@@ -49,6 +50,7 @@ class _HotelManagementPageState extends State<HotelManagementPage> {
     }
   }
 
+  // Menghapus hotel setelah memastikan hotel tidak memiliki riwayat transaksi
   Future<void> _deleteHotel(Hotels hotel) async {
     //ini handling error dari supabase nya kalau misalnya hotel tersebut sudah bertransaksi (integritas tabel transaksi)
     try {
@@ -60,15 +62,16 @@ class _HotelManagementPageState extends State<HotelManagementPage> {
         await showDialog(
           context: context,
           builder: (context) => AlertDialog(
-            title: const Text('Cannot Delete Hotel'),
-            content: const Text(
+            title: Text('Cannot Delete Hotel'),
+            //bakal ada spasi di antara kedua kalimat ini
+            content: Text(
               'This hotel has transaction history and cannot be deleted. '
                   'Please change its status to Non-active instead.',
             ),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(context),
-                child: const Text('OK'),
+                child: Text('OK'),
               ),
             ],
           ),
@@ -87,24 +90,25 @@ class _HotelManagementPageState extends State<HotelManagementPage> {
 
       return;
     }
+    // Meminta konfirmasi sebelum menghapus data hotel
     final confirm = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete Hotel'),
+        title: Text('Delete Hotel'),
         content: Text(
           'Are you sure you want to delete "${hotel.name}"?',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: Text('Cancel'),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
             style: TextButton.styleFrom(
               foregroundColor: Colors.red,
             ),
-            child: const Text('Delete'),
+            child: Text('Delete'),
           ),
         ],
       ),
@@ -137,7 +141,7 @@ class _HotelManagementPageState extends State<HotelManagementPage> {
     }
   }
 
-
+  // Mengubah status hotel melalui pilihan pada dialog
   Future<void> _changeHotelStatus(Hotels hotel) async {
     String selectedStatus = hotel.status;
 
@@ -147,20 +151,20 @@ class _HotelManagementPageState extends State<HotelManagementPage> {
         return StatefulBuilder(
           builder: (dialogContext, setDialogState) {
             return AlertDialog(
-              title: const Text('Change Hotel Status'),
+              title: Text('Change Hotel Status'),
               content: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text('Hotel: ${hotel.name}'),
-                  const SizedBox(height: 16),
+                  SizedBox(height: 16),
                   DropdownButtonFormField<String>(
                     value: selectedStatus,
-                    decoration: const InputDecoration(
+                    decoration: InputDecoration(
                       labelText: 'Hotel Status',
                       border: OutlineInputBorder(),
                     ),
-                    items: const [
+                    items: [
                       DropdownMenuItem(
                         value: 'Active',
                         child: Text('Active'),
@@ -187,13 +191,13 @@ class _HotelManagementPageState extends State<HotelManagementPage> {
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(dialogContext),
-                  child: const Text('Cancel'),
+                  child: Text('Cancel'),
                 ),
                 ElevatedButton(
                   onPressed: () {
                     Navigator.pop(dialogContext, selectedStatus);
                   },
-                  child: const Text('Save'),
+                  child: Text('Save'),
                 ),
               ],
             );
@@ -253,14 +257,15 @@ class _HotelManagementPageState extends State<HotelManagementPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Hotel Management'),
-        backgroundColor: const Color(0xFF10A05A),
+        title: Text('Hotel Management'),
+        backgroundColor: Color(0xFF10A05A),
         foregroundColor: Colors.white,
       ),
       body: _isLoading
-          ? const Center(child: CircularProgressIndicator())
+          ? Center(child: CircularProgressIndicator())
           : Column(
         children: [
+          // Kolom pencarian hotel berdasarkan nama, alamat, kota, negara, atau pemilik
           Padding(
             padding: EdgeInsets.all(16),
             child: TextField(
@@ -272,10 +277,10 @@ class _HotelManagementPageState extends State<HotelManagementPage> {
               },
               decoration: InputDecoration(
                 hintText: 'Cari nama hotel...',
-                prefixIcon: const Icon(Icons.search),
+                prefixIcon: Icon(Icons.search),
                 suffixIcon: _searchQuery.isNotEmpty
                     ? IconButton(
-                  icon: const Icon(Icons.clear),
+                  icon: Icon(Icons.clear),
                   onPressed: () {
                     _searchController.clear();
                     setState(() {
@@ -291,7 +296,7 @@ class _HotelManagementPageState extends State<HotelManagementPage> {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: EdgeInsets.symmetric(horizontal: 16),
             child: DropdownButtonFormField<String>(
               value: _selectedStatus,
               decoration: InputDecoration(
@@ -300,7 +305,7 @@ class _HotelManagementPageState extends State<HotelManagementPage> {
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
-              items: const [
+              items: [
                 DropdownMenuItem(value: 'All', child: Text('All Status')),
                 DropdownMenuItem(value: 'Active', child: Text('Active')),
                 DropdownMenuItem(value: 'Non-active', child: Text('Non-active')),
@@ -313,12 +318,13 @@ class _HotelManagementPageState extends State<HotelManagementPage> {
               },
             ),
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: 12),
+          // Menampilkan daftar hotel yang sudah difilter
           Expanded(
             child: filteredHotels.isEmpty
-                ? const Center(child: Text('Hotel tidak ditemukan'))
+                ? Center(child: Text('Hotel tidak ditemukan'))
                 : ListView.builder(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding: EdgeInsets.symmetric(horizontal: 16),
               itemCount: filteredHotels.length,
               itemBuilder: (context, index) {
                 final hotel = filteredHotels[index];
@@ -326,27 +332,19 @@ class _HotelManagementPageState extends State<HotelManagementPage> {
                 return Card(
                   child: ListTile(
                     onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => HotelDetailPage(
-                            hotel: hotel,
-                          ),
-                        ),
-                      );
+                      // Membuka halaman detail hotel ketika item dipilih
+                      Navigator.push(context, MaterialPageRoute(builder: (context) => HotelDetailPage(hotel: hotel)));
                     },
-                    title: Text(
-                      hotel.name,
-                      style: TextStyle(fontWeight: FontWeight.bold),
-                    ),
+                    title: Text(hotel.name, style: TextStyle(fontWeight: FontWeight.bold)),
                     subtitle: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text('${hotel.city}, ${hotel.country}'),
                         Text('Owner: ${hotel.ownerName ?? 'Not assigned'}'),
+                        // Menampilkan label status hotel dengan warna berbeda
                         Container(
-                          margin: const EdgeInsets.only(top: 6),
-                          padding: const EdgeInsets.symmetric(
+                          margin: EdgeInsets.only(top: 6),
+                          padding: EdgeInsets.symmetric(
                             horizontal: 10,
                             vertical: 4,
                           ),
@@ -376,8 +374,9 @@ class _HotelManagementPageState extends State<HotelManagementPage> {
                     trailing: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
+                        // Tombol untuk mengubah status hotel
                         IconButton(
-                          icon: const Icon(
+                          icon: Icon(
                             Icons.edit_note,
                             color: Color(0xFF10A05A),
                           ),
@@ -385,7 +384,7 @@ class _HotelManagementPageState extends State<HotelManagementPage> {
                           onPressed: () => _changeHotelStatus(hotel),
                         ),
                         IconButton(
-                          icon: const Icon(
+                          icon: Icon(
                             Icons.delete_outline,
                             color: Colors.red,
                           ),

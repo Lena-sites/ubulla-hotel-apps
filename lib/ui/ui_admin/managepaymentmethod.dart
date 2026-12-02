@@ -8,20 +8,20 @@ class ManagePaymentMethodPage extends StatefulWidget {
   State<ManagePaymentMethodPage> createState() => _ManagePaymentMethodPageState();
 }
 
-class _ManagePaymentMethodPageState
-    extends State<ManagePaymentMethodPage> {
-  final PaymentMethodManagementService _service =
-  PaymentMethodManagementService();
+class _ManagePaymentMethodPageState extends State<ManagePaymentMethodPage> {
+  final PaymentMethodManagementService _service = PaymentMethodManagementService();
 
   List<Map<String, dynamic>> paymentMethods = [];
   bool isLoading = true;
 
+  // Mengambil data metode pembayaran ketika halaman pertama kali dibuka
   @override
   void initState() {
     super.initState();
     _loadPaymentMethods();
   }
 
+  // Mengambil seluruh metode pembayaran dari database
   Future<void> _loadPaymentMethods() async {
     try {
       final data = await _service.getPaymentMethods();
@@ -45,6 +45,7 @@ class _ManagePaymentMethodPageState
     }
   }
 
+  // Menampilkan dialog untuk menambahkan metode pembayaran baru
   Future<void> _showAddPaymentMethodDialog() async {
     final controller = TextEditingController();
 
@@ -52,10 +53,10 @@ class _ManagePaymentMethodPageState
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          title: const Text('Add Payment Method'),
+          title: Text('Add Payment Method'),
           content: TextField(
             controller: controller,
-            decoration: const InputDecoration(
+            decoration: InputDecoration(
               labelText: 'Payment Method Name',
               border: OutlineInputBorder(),
             ),
@@ -63,13 +64,13 @@ class _ManagePaymentMethodPageState
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext),
-              child: const Text('Cancel'),
+              child: Text('Cancel'),
             ),
             ElevatedButton(
               onPressed: () {
                 Navigator.pop(dialogContext, controller.text.trim());
               },
-              child: const Text('Add'),
+              child: Text('Add'),
             ),
           ],
         );
@@ -100,19 +101,20 @@ class _ManagePaymentMethodPageState
     }
   }
 
+  // Menghapus metode pembayaran setelah admin memberikan konfirmasi
   Future<void> _deletePaymentMethod(int id, String methodName) async {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          title: const Text('Delete Payment Method'),
+          title: Text('Delete Payment Method'),
           content: Text(
             'Are you sure you want to delete "$methodName"?',
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext, false),
-              child: const Text('Cancel'),
+              child: Text('Cancel'),
             ),
             ElevatedButton(
               onPressed: () => Navigator.pop(dialogContext, true),
@@ -120,7 +122,7 @@ class _ManagePaymentMethodPageState
                 backgroundColor: Colors.red,
                 foregroundColor: Colors.white,
               ),
-              child: const Text('Delete'),
+              child: Text('Delete'),
             ),
           ],
         );
@@ -157,21 +159,22 @@ class _ManagePaymentMethodPageState
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Manage Payment Method'),
+        title: Text('Manage Payment Method'),
+        // Tombol untuk menambahkan metode pembayaran
         actions: [
           IconButton(
-            icon: const Icon(Icons.add),
+            icon: Icon(Icons.add),
             tooltip: 'Add Payment Method',
             onPressed: _showAddPaymentMethodDialog,
           ),
         ],
       ),
       body: isLoading
-          ? const Center(child: CircularProgressIndicator())
+          ? Center(child: CircularProgressIndicator())
           : paymentMethods.isEmpty
-          ? const Center(child: Text('No payment methods found.'))
+          ? Center(child: Text('No payment methods found.'))
           : ListView.builder(
-        padding: const EdgeInsets.all(16),
+        padding: EdgeInsets.all(16),
         itemCount: paymentMethods.length,
         itemBuilder: (context, index) {
           final method = paymentMethods[index];
@@ -180,25 +183,22 @@ class _ManagePaymentMethodPageState
           final isCard = methodName == 'Credit/Debit Card';
 
           return Card(
-            margin: const EdgeInsets.only(bottom: 12),
+            margin: EdgeInsets.only(bottom: 12),
             child: ListTile(
               title: Text(
                 methodName,
-                style: const TextStyle(
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(fontWeight: FontWeight.bold),
               ),
               subtitle: Text(
                 isActive ? 'Active' : 'Non-active',
-                style: TextStyle(
-                  color: isActive ? Colors.green : Colors.red,
-                ),
+                style: TextStyle(color: isActive ? Colors.green : Colors.red),
               ),
               trailing: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
+                  // Tombol untuk mengubah nama metode pembayaran
                   IconButton(
-                    icon: const Icon(Icons.edit_outlined),
+                    icon: Icon(Icons.edit_outlined),
                     onPressed: () async {
                       final controller = TextEditingController(text: methodName);
 
@@ -206,10 +206,10 @@ class _ManagePaymentMethodPageState
                         context: context,
                         builder: (dialogContext) {
                           return AlertDialog(
-                            title: const Text('Edit Payment Method'),
+                            title: Text('Edit Payment Method'),
                             content: TextField(
                               controller: controller,
-                              decoration: const InputDecoration(
+                              decoration: InputDecoration(
                                 labelText: 'Payment Method Name',
                                 border: OutlineInputBorder(),
                               ),
@@ -217,13 +217,13 @@ class _ManagePaymentMethodPageState
                             actions: [
                               TextButton(
                                 onPressed: () => Navigator.pop(dialogContext),
-                                child: const Text('Cancel'),
+                                child: Text('Cancel'),
                               ),
                               ElevatedButton(
                                 onPressed: () {
                                   Navigator.pop(dialogContext, controller.text.trim());
                                 },
-                                child: const Text('Save'),
+                                child: Text('Save'),
                               ),
                             ],
                           );
@@ -258,12 +258,10 @@ class _ManagePaymentMethodPageState
                       }
                     },
                   ),
+                  // Metode Credit/Debit Card tidak dapat dihapus atau dinonaktifkan
                   if (!isCard)
                     IconButton(
-                      icon: const Icon(
-                        Icons.delete_outline,
-                        color: Colors.red,
-                      ),
+                      icon: Icon(Icons.delete_outline, color: Colors.red),
                       tooltip: 'Delete Payment Method',
                       onPressed: () {
                         _deletePaymentMethod(
@@ -272,6 +270,7 @@ class _ManagePaymentMethodPageState
                         );
                       },
                     ),
+                  // Switch untuk mengaktifkan atau menonaktifkan metode pembayaran
                   if (!isCard)
                     Switch(
                       value: isActive,

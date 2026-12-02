@@ -63,13 +63,9 @@ class _PaymentPage extends State<PaymentPage> {
       if (!mounted) return;
 
       setState(() {
-        final defaultCards = payments
-            .where((payment) => payment.isDefault)
-            .toList();
+        final defaultCards = payments.where((payment) => payment.isDefault).toList();
 
-        defaultPayment = defaultCards.isNotEmpty
-            ? defaultCards.first
-            : null;
+        defaultPayment = defaultCards.isNotEmpty ? defaultCards.first : null;
 
         isLoadingPayment = false;
       });
@@ -125,8 +121,7 @@ class _PaymentPage extends State<PaymentPage> {
           (method) => method.id == selected,
     );
 
-    if (selectedMethod.methodName == 'Credit/Debit Card' &&
-        defaultPayment == null) {
+    if (selectedMethod.methodName == 'Credit/Debit Card' && defaultPayment == null) {
       return;
     }
 
@@ -240,21 +235,16 @@ class _PaymentPage extends State<PaymentPage> {
                   itemBuilder: (context, index) {
                     final method = paymentMethods[index];
 
-                    final isCardMethod =
-                        method.methodName == 'Credit/Debit Card';
+                    final isCardMethod = method.methodName == 'Credit/Debit Card';
 
-                    final isCardUnavailable =
-                        isCardMethod &&
-                            (isLoadingPayment || defaultPayment == null);
+                    final isCardUnavailable = isCardMethod && (isLoadingPayment || defaultPayment == null);
 
                     final isSelected = selected == method.id;
 
                     return Padding(
                       padding: EdgeInsets.only(bottom: 15),
                       child: GestureDetector(
-                        onTap: isCardUnavailable
-                            ? null
-                            : () {
+                        onTap: isCardUnavailable ? null : () {
                           setState(() {
                             selected = method.id;
                           });

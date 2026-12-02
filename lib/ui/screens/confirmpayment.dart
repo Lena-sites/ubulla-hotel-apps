@@ -197,7 +197,8 @@ class _ConfirmPage extends State<ConfirmPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text('Booking Details', style: TextStyle(fontWeight: FontWeight.bold, color: textColor,),),
-                  SizedBox(height: 10,),
+                  SizedBox(height: 10),
+                  //detail hotel
                   Container(
                     padding: EdgeInsets.all(5),
                     decoration: BoxDecoration(
@@ -251,7 +252,8 @@ class _ConfirmPage extends State<ConfirmPage> {
                       ],
                     ),
                   ),
-                  SizedBox(height: 20,),
+                  SizedBox(height: 20),
+                  //tgl check-in and out dan total guest
                   Container(
                     padding: EdgeInsets.all(20),
                     decoration: BoxDecoration(
@@ -289,7 +291,8 @@ class _ConfirmPage extends State<ConfirmPage> {
                       ],
                     ),
                   ),
-                  SizedBox(height: 30,),
+                  SizedBox(height: 30),
+                  //total room, pajak, dan total final harga
                   Container(
                     padding: EdgeInsets.all(20),
                     decoration: BoxDecoration(
@@ -329,9 +332,11 @@ class _ConfirmPage extends State<ConfirmPage> {
                       ],
                     ),
                   ),
-                  SizedBox(height: 30,),
+                  SizedBox(height: 30),
+                  // metode pembayaran
                   Container(
-                    padding: EdgeInsets.all(10),
+                    width: double.infinity,
+                    padding: EdgeInsets.all(20),
                     decoration: BoxDecoration(
                       color: cardColor,
                       borderRadius: BorderRadius.circular(10),
@@ -339,57 +344,26 @@ class _ConfirmPage extends State<ConfirmPage> {
                         color: isDark ? Colors.white12 : Colors.grey.shade200,
                       ),
                     ),
-                    child: Row(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        if (widget.payMet == 'Paypal')
-                          Icon(
-                            Icons.paypal,
-                            size: 40,
+                        Text(
+                          widget.payMet,
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
                             color: textColor,
                           ),
-
-                        if (widget.payMet.startsWith('Credit Card'))
-                          Image.asset(
-                            'assets/images/cc.jpg',
-                            width: 50,
-                            height: 50,
-                            fit: BoxFit.contain,
-                          ),
-
-                        if (widget.payMet == 'BCA M-Banking')
-                          Image.asset(
-                            'assets/images/bca.jpg',
-                            width: 50,
-                            height: 50,
-                            fit: BoxFit.contain,
-                          ),
-
-                        SizedBox(width: 10),
-
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                widget.payMet,
-                                style: TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  color: textColor,
-                                ),
-                              ),
-
-                              if (widget.cardholderName != null &&
-                                  widget.cardholderName!.isNotEmpty)
-                                Text(
-                                  widget.cardholderName!,
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: secondaryTextColor,
-                                  ),
-                                ),
-                            ],
-                          ),
                         ),
+
+                        if (widget.cardholderName != null &&
+                            widget.cardholderName!.isNotEmpty)
+                          Text(
+                            widget.cardholderName!,
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: secondaryTextColor,
+                            ),
+                          ),
                       ],
                     ),
                   ),
@@ -401,7 +375,7 @@ class _ConfirmPage extends State<ConfirmPage> {
                       }
                     },
                     style: ElevatedButton.styleFrom(backgroundColor: Colors.green, minimumSize: Size(double.infinity, 50)),
-                    child: isLoading ? CircularProgressIndicator(color: Colors.white) : Text('Confirm Payment', style: TextStyle(color: Colors.white, fontSize: 20),)
+                    child: isLoading ? CircularProgressIndicator(color: Colors.white) : Text('Confirm Payment', style: TextStyle(color: Colors.white, fontSize: 20))
                   )
                 ],
               ),
@@ -530,20 +504,19 @@ class _ConfirmPage extends State<ConfirmPage> {
                             borderRadius: BorderRadius.circular(25),
                           ),
                         ),
-                        child: Text(
-                          'Cancel',
-                          style: TextStyle(fontWeight: FontWeight.w600),
-                        ),
+                        child: Text('Cancel', style: TextStyle(fontWeight: FontWeight.w600)),
                       ),
                     ),
                   ],
                 ),
                 ),
-                Positioned.fill(
+                //Animasi confetti [sumber : dibantu oleh AI]
+                Positioned.fill( //Membuat widget mengisi seluruh area yang tersedia di dalam Stack
                   child: IgnorePointer(
+                    //widget dari package confetti untuk menampilkan animasi confetti
                     child: ConfettiWidget(
                       confettiController: confettiController,
-                      blastDirectionality: BlastDirectionality.explosive,
+                      blastDirectionality: BlastDirectionality.explosive, //Mengatur arah penyebaran confetti, explosive = segala arah
                       shouldLoop: false,
                       numberOfParticles: 35,
                       maxBlastForce: 20,

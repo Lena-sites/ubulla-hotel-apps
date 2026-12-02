@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hotelapps/services/profile_service.dart';
 
+// Fungsi untuk menampilkan dialog pengelolaan profile
 Future<bool?> showEditProfileDialog(BuildContext context) async {
   final result = await showDialog<bool>(
     context: context,
@@ -138,9 +139,9 @@ class _EditProfileDialogState extends State<EditProfileDialog> {
         borderRadius: BorderRadius.circular(16),
       ),
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 420),
+        constraints: BoxConstraints(maxWidth: 420),
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(20),
+          padding: EdgeInsets.all(20),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -149,7 +150,7 @@ class _EditProfileDialogState extends State<EditProfileDialog> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text(
+                  Text(
                     'Edit Profile',
                     style: TextStyle(
                       fontSize: 20,
@@ -159,22 +160,22 @@ class _EditProfileDialogState extends State<EditProfileDialog> {
                   IconButton(
                     onPressed:
                     isLoading ? null : () => Navigator.pop(context),
-                    icon: const Icon(Icons.close),
+                    icon: Icon(Icons.close),
                   ),
                 ],
               ),
 
-              const SizedBox(height: 16),
+              SizedBox(height: 16),
 
               // Username
-              const Text(
+              Text(
                 'Username',
                 style: TextStyle(fontWeight: FontWeight.w600),
               ),
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
               TextField(
                 controller: usernameController,
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   hintText: 'Enter username',
                   prefixIcon: Icon(Icons.person_outline),
                   border: OutlineInputBorder(),
@@ -182,14 +183,14 @@ class _EditProfileDialogState extends State<EditProfileDialog> {
                 ),
               ),
 
-              const SizedBox(height: 16),
+              SizedBox(height: 16),
 
               // Email
-              const Text(
+              Text(
                 'Email Address',
                 style: TextStyle(fontWeight: FontWeight.w600),
               ),
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
               TextField(
                 controller: emailController,
                 keyboardType: TextInputType.emailAddress,
@@ -201,12 +202,12 @@ class _EditProfileDialogState extends State<EditProfileDialog> {
                 ),
               ),
 
-              const SizedBox(height: 24),
-              const Divider(),
-              const SizedBox(height: 12),
+              SizedBox(height: 24),
+              Divider(),
+              SizedBox(height: 12),
 
               // Password
-              const Text(
+              Text(
                 'Change Password',
                 style: TextStyle(
                   fontSize: 16,
@@ -214,12 +215,12 @@ class _EditProfileDialogState extends State<EditProfileDialog> {
                 ),
               ),
 
-              const SizedBox(height: 12),
+              SizedBox(height: 12),
 
               TextField(
                 controller: passwordController,
                 obscureText: true,
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   hintText: 'New password',
                   prefixIcon: Icon(Icons.lock_outline),
                   border: OutlineInputBorder(),
@@ -227,12 +228,12 @@ class _EditProfileDialogState extends State<EditProfileDialog> {
                 ),
               ),
 
-              const SizedBox(height: 12),
+              SizedBox(height: 12),
 
               TextField(
                 controller: confirmPasswordController,
                 obscureText: true,
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   hintText: 'Confirm new password',
                   prefixIcon: Icon(Icons.lock_outline),
                   border: OutlineInputBorder(),
@@ -240,7 +241,7 @@ class _EditProfileDialogState extends State<EditProfileDialog> {
                 ),
               ),
 
-              const SizedBox(height: 24),
+              SizedBox(height: 24),
 
               // Tombol Save
               SizedBox(
@@ -250,10 +251,10 @@ class _EditProfileDialogState extends State<EditProfileDialog> {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.black,
                     foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    padding: EdgeInsets.symmetric(vertical: 14),
                   ),
                   child: isLoading
-                      ? const SizedBox(
+                      ? SizedBox(
                     height: 20,
                     width: 20,
                     child: CircularProgressIndicator(

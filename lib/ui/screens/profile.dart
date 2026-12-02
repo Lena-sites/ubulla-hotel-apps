@@ -21,6 +21,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
   final userService = UserService();
 
+  // Mengubah foto profil dengan memilih gambar dari galeri
   Future<void> _changeProfilePhoto() async {
     final picker = ImagePicker();
 
@@ -54,6 +55,7 @@ class _ProfilePageState extends State<ProfilePage> {
     }
   }
 
+  // Menghapus foto profil setelah pengguna melakukan konfirmasi
   Future<void> _deleteProfilePhoto() async {
     final confirm = await showDialog<bool>(
       context: context,
@@ -91,6 +93,7 @@ class _ProfilePageState extends State<ProfilePage> {
     }
   }
 
+  // Menampilkan pilihan untuk mengganti atau menghapus foto profil
   void _showPhotoOptions() {
     showModalBottomSheet(
       context: context,
@@ -99,17 +102,16 @@ class _ProfilePageState extends State<ProfilePage> {
           mainAxisSize: MainAxisSize.min,
           children: [
             ListTile(
-              leading: const Icon(Icons.photo_library_outlined),
-              title: const Text('Ganti foto'),
+              leading: Icon(Icons.photo_library_outlined),
+              title: Text('Ganti foto'),
               onTap: () {
                 Navigator.pop(context);
                 _changeProfilePhoto();
               },
             ),
             ListTile(
-              leading: const Icon(Icons.delete_outline, color: Colors.redAccent),
-              title: const Text('Hapus foto',
-                  style: TextStyle(color: Colors.redAccent)),
+              leading: Icon(Icons.delete_outline, color: Colors.redAccent),
+              title: Text('Hapus foto', style: TextStyle(color: Colors.redAccent)),
               onTap: () {
                 Navigator.pop(context);
                 _deleteProfilePhoto();
@@ -176,12 +178,12 @@ class _ProfilePageState extends State<ProfilePage> {
           child: GestureDetector(
             onTap: _showPhotoOptions,
             child: Container(
-              padding: const EdgeInsets.all(8),
-              decoration: const BoxDecoration(
+              padding: EdgeInsets.all(8),
+              decoration: BoxDecoration(
                 color: Colors.black,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.edit,
                 color: Colors.white,
                 size: 14,
@@ -222,21 +224,19 @@ class _ProfilePageState extends State<ProfilePage> {
         width: 44,
         height: 24,
         decoration: BoxDecoration(
-          color: isDark
-              ? const Color(0xFF10B981)
-              : Colors.grey.shade400,
+          color: isDark ? Color(0xFF10B981) : Colors.grey.shade400,
           borderRadius: BorderRadius.circular(12),
         ),
         child: AnimatedAlign(
-          duration: const Duration(milliseconds: 200),
+          duration: Duration(milliseconds: 200),
           curve: Curves.easeInOut,
           alignment:
           isDark ? Alignment.centerRight : Alignment.centerLeft,
           child: Container(
             width: 20,
             height: 20,
-            margin: const EdgeInsets.symmetric(horizontal: 2),
-            decoration: const BoxDecoration(
+            margin: EdgeInsets.symmetric(horizontal: 2),
+            decoration: BoxDecoration(
               color: Colors.white,
               shape: BoxShape.circle,
             ),
@@ -487,10 +487,9 @@ class _ProfilePageState extends State<ProfilePage> {
                       Divider(height: 1, color: dividerColor),
                       // menu dark theme
                       // teken biar theme berubah
-
                       Container(
                         width: double.infinity,
-                        padding: const EdgeInsets.symmetric(
+                        padding: EdgeInsets.symmetric(
                           horizontal: 14,
                           vertical: 14,
                         ),
@@ -501,7 +500,7 @@ class _ProfilePageState extends State<ProfilePage> {
                               color: textColor,
                               size: 22,
                             ),
-                            const SizedBox(width: 16),
+                            SizedBox(width: 16),
                             Expanded(
                               child: Text(
                                 'Dark Theme',

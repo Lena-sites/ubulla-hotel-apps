@@ -15,12 +15,14 @@ class _PartnerApprovalPageState extends State<PartnerApprovalPage> {
   List<PartnerApplications> _applications = [];
   bool _isLoading = true;
 
+  // Mengambil data pengajuan partner ketika halaman pertama kali dibuka
   @override
   void initState() {
     super.initState();
     _loadApplications();
   }
 
+  // Mengambil seluruh data pengajuan partner dari database
   Future<void> _loadApplications() async {
     try {
       final result = await _service.getAllApplications();
@@ -46,19 +48,18 @@ class _PartnerApprovalPageState extends State<PartnerApprovalPage> {
     }
   }
 
-
+  // Memproses persetujuan atau penolakan pengajuan partner
   Future<void> _reviewApplication(
       PartnerApplications application,
       String status,
       ) async {
     final isApproved = status == 'approved';
 
+    // Meminta konfirmasi admin sebelum menyetujui atau menolak pengajuan
     final confirm = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(
-          isApproved ? 'Approve Application' : 'Reject Application',
-        ),
+        title: Text(isApproved ? 'Approve Application' : 'Reject Application'),
         content: Text(
           'Are you sure you want to ${isApproved ? 'approve' : 'reject'} '
               '${application.hotelName} application?',
@@ -66,13 +67,13 @@ class _PartnerApprovalPageState extends State<PartnerApprovalPage> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: Text('Cancel'),
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(context, true),
             style: ElevatedButton.styleFrom(
               backgroundColor:
-              isApproved ? const Color(0xFF10A05A) : Colors.red,
+              isApproved ? Colors.green: Colors.red,
               foregroundColor: Colors.white,
             ),
             child: Text(isApproved ? 'Approve' : 'Reject'),
@@ -98,9 +99,7 @@ class _PartnerApprovalPageState extends State<PartnerApprovalPage> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            isApproved
-                ? 'Application approved successfully'
-                : 'Application rejected successfully',
+            isApproved ? 'Application approved successfully' : 'Application rejected successfully',
           ),
         ),
       );
@@ -115,6 +114,7 @@ class _PartnerApprovalPageState extends State<PartnerApprovalPage> {
     }
   }
 
+  // Menentukan warna berdasarkan status pengajuan partner
   Color _statusColor(String status) {
     switch (status) {
       case 'approved':
@@ -130,16 +130,17 @@ class _PartnerApprovalPageState extends State<PartnerApprovalPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Partner Approval'),
-        backgroundColor: const Color(0xFF10A05A),
+        title: Text('Partner Approval'),
+        backgroundColor: Colors.green,
         foregroundColor: Colors.white,
       ),
+      // Menampilkan loading, pesan kosong, atau daftar pengajuan partner
       body: _isLoading
-          ? const Center(
+          ? Center(
         child: CircularProgressIndicator(),
       )
           : _applications.isEmpty
-          ? const Center(
+          ? Center(
         child: Text('No partner applications yet'),
       )
           : RefreshIndicator(
@@ -149,46 +150,38 @@ class _PartnerApprovalPageState extends State<PartnerApprovalPage> {
           itemCount: _applications.length,
           itemBuilder: (context, index) {
             final application = _applications[index];
-            final isPending =
-                application.status == 'pending';
+            final isPending = application.status == 'pending';
 
             return Card(
-              margin: const EdgeInsets.only(bottom: 12),
+              margin: EdgeInsets.only(bottom: 12),
               child: Padding(
-                padding: const EdgeInsets.all(16),
+                padding: EdgeInsets.all(16),
                 child: Column(
                   crossAxisAlignment:
                   CrossAxisAlignment.start,
                   children: [
+                    // Menampilkan nama hotel dan status pengajuannya
                     Row(
                       children: [
                         Expanded(
                           child: Text(
                             application.hotelName,
-                            style: const TextStyle(
-                              fontSize: 17,
-                              fontWeight: FontWeight.bold,
-                            ),
+                            style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
                           ),
                         ),
                         Container(
-                          padding: const EdgeInsets.symmetric(
+                          padding: EdgeInsets.symmetric(
                             horizontal: 10,
                             vertical: 5,
                           ),
                           decoration: BoxDecoration(
-                            color: _statusColor(
-                              application.status,
-                            ).withOpacity(0.12),
-                            borderRadius:
-                            BorderRadius.circular(20),
+                            color: _statusColor(application.status).withOpacity(0.1),
+                            borderRadius: BorderRadius.circular(20),
                           ),
                           child: Text(
                             application.status.toUpperCase(),
                             style: TextStyle(
-                              color: _statusColor(
-                                application.status,
-                              ),
+                              color: _statusColor(application.status),
                               fontSize: 11,
                               fontWeight: FontWeight.bold,
                             ),
@@ -196,17 +189,13 @@ class _PartnerApprovalPageState extends State<PartnerApprovalPage> {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 12),
+                    SizedBox(height: 12),
+                    // Menampilkan alamat hotel yang diajukan
                     Row(
-                      crossAxisAlignment:
-                      CrossAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Icon(
-                          Icons.location_on_outlined,
-                          size: 18,
-                          color: Colors.grey,
-                        ),
-                        const SizedBox(width: 6),
+                        Icon(Icons.location_on_outlined, size: 18, color: Colors.grey),
+                        SizedBox(width: 6),
                         Expanded(
                           child: Text(
                             application.hotelAddress,
@@ -214,37 +203,29 @@ class _PartnerApprovalPageState extends State<PartnerApprovalPage> {
                         ),
                       ],
                     ),
+                    // Menampilkan deskripsi hotel jika tersedia
                     if (application.description != null &&
                         application.description!.isNotEmpty) ...[
-                      const SizedBox(height: 10),
+                      SizedBox(height: 10),
                       Text(application.description!),
                     ],
-                    const SizedBox(height: 12),
-                    const SizedBox(height: 16),
+                    SizedBox(height: 28),
 
-                    const Text(
-                      'Room Details',
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
+                    // Menampilkan detail tipe kamar, jumlah kamar, dan harga
+                    Text('Room Details', style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
 
-                    const SizedBox(height: 8),
+                    SizedBox(height: 8),
 
                     ...application.rooms.map((room) {
-                      final price = double.tryParse(
-                        room['price_per_night'].toString(),
-                      ) ??
-                          0;
+                      final price = double.tryParse(room['price_per_night'].toString()) ?? 0;
 
                       return Padding(
-                        padding: const EdgeInsets.only(bottom: 8),
+                        padding: EdgeInsets.only(bottom: 8),
                         child: Container(
                           width: double.infinity,
-                          padding: const EdgeInsets.all(12),
+                          padding: EdgeInsets.all(12),
                           decoration: BoxDecoration(
-                            color: Colors.grey.withOpacity(0.08),
+                            color: Colors.grey.withOpacity(0.1),
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Column(
@@ -252,58 +233,42 @@ class _PartnerApprovalPageState extends State<PartnerApprovalPage> {
                             children: [
                               Text(
                                 room['room_type'] ?? '-',
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                ),
+                                style: TextStyle(fontWeight: FontWeight.bold),
                               ),
-                              const SizedBox(height: 4),
+                              SizedBox(height: 4),
                               Text('Total Rooms: ${room['total_rooms']}'),
-                              Text(
-                                'Price per Night: Rp ${price.toStringAsFixed(0)}',
-                              ),
+                              Text('Price per Night: Rp ${price.toStringAsFixed(0)}'),
                             ],
                           ),
                         ),
                       );
                     }),
+                    // Menampilkan tanggal pengajuan dibuat
                     Text(
                       'Submitted: ${application.createdAt?.toLocal().toString().split('.').first ?? '-'}',
-                      style: const TextStyle(
-                        color: Colors.grey,
-                        fontSize: 12,
-                      ),
+                      style: TextStyle(color: Colors.grey, fontSize: 12),
                     ),
+                    // Tombol persetujuan dan penolakan hanya muncul untuk pengajuan pending
                     if (isPending) ...[
-                      const SizedBox(height: 16),
+                      SizedBox(height: 16),
                       Row(
                         children: [
                           Expanded(
                             child: OutlinedButton(
-                              onPressed: () =>
-                                  _reviewApplication(
-                                    application,
-                                    'rejected',
-                                  ),
-                              style: OutlinedButton.styleFrom(
-                                foregroundColor: Colors.red,
-                              ),
-                              child: const Text('Reject'),
+                              onPressed: () => _reviewApplication(application, 'rejected'),
+                              style: OutlinedButton.styleFrom(foregroundColor: Colors.red),
+                              child: Text('Reject'),
                             ),
                           ),
-                          const SizedBox(width: 10),
+                          SizedBox(width: 10),
                           Expanded(
                             child: ElevatedButton(
-                              onPressed: () =>
-                                  _reviewApplication(
-                                    application,
-                                    'approved',
-                                  ),
+                              onPressed: () => _reviewApplication(application, 'approved'),
                               style: ElevatedButton.styleFrom(
-                                backgroundColor:
-                                const Color(0xFF10A05A),
+                                backgroundColor: Colors.green,
                                 foregroundColor: Colors.white,
                               ),
-                              child: const Text('Approve'),
+                              child: Text('Approve'),
                             ),
                           ),
                         ],

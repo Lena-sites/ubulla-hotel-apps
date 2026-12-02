@@ -48,10 +48,11 @@ class _DetailPage extends State<DetailPage> {
       'www.google.com',
       '/maps/search/',
       {
-        'api': '1',
+        'api': '1', //parameter format URL Google Maps, bukan API Key
         'query': '$latitude,$longitude',
       },
     );
+    //cth format url : https://www.google.com/maps/search/?api=1&query=-6.200000,106.816666
 
     try {
       await launchUrl(
@@ -79,6 +80,7 @@ class _DetailPage extends State<DetailPage> {
     loadHotelGallery();
   }
 
+  //fungsi untuk load data kamar hotel
   Future<void> loadHotelRooms() async {
     try {
       final rooms = await hotelRoomService.getHotelRooms(widget.hotel.id);
@@ -135,6 +137,7 @@ class _DetailPage extends State<DetailPage> {
     }
   }
 
+  //Fungsi untuk menentukan icon berdasarkan nama fasilitas hotel
   IconData getFacilityIcon(String facility) {
     switch (facility) {
       case 'Swimming Pool':
@@ -352,10 +355,9 @@ class _DetailPage extends State<DetailPage> {
                         );
                       }).toList(),
                     ),
+
                     //menampilkan tipe kamar
-
                     SizedBox(height: 20),
-
                     Text(
                       'Room Type',
                       style: TextStyle(
@@ -460,6 +462,7 @@ class _DetailPage extends State<DetailPage> {
                           height: 220,
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(15),
+                            // Widget untuk menampilkan peta menggunakan FlutterMap
                             child: FlutterMap(
                               options: MapOptions(
                                 initialCenter: LatLng(
@@ -469,11 +472,13 @@ class _DetailPage extends State<DetailPage> {
                                 initialZoom: 15,
                               ),
                               children: [
+                                // Menampilkan gambar peta dari OpenStreetMap
                                 TileLayer(
                                   urlTemplate:
                                   'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                                  userAgentPackageName: 'com.example.hotelapps',
+                                  userAgentPackageName: 'com.example.hotelapps', // Identitas package aplikasi yang menggunakan peta
                                 ),
+                                //menampilkan pin merah sebagai penanda lokasi hotel
                                 MarkerLayer(
                                   markers: [
                                     Marker(
@@ -512,15 +517,6 @@ class _DetailPage extends State<DetailPage> {
                         ),
                       ],
                     )
-                    // ClipRRect(
-                    //   borderRadius: BorderRadius.circular(30),
-                    //   child: Image.asset(
-                    //       'assets/images/maps.jpg',
-                    //       width: screenWidth,
-                    //       height: 230,
-                    //       fit: BoxFit.cover
-                    //   ),
-                    // ),
                   ],
                 ),
               ),
