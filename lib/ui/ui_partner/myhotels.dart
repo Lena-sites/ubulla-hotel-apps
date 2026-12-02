@@ -21,18 +21,14 @@ class _MyHotelsPageState extends State<MyHotelsPage> {
   String _selectedStatus = 'Active';
   bool _isLoading = true;
 
+  // Mengambil data hotel partner ketika halaman pertama kali dibuka
   @override
   void initState() {
     super.initState();
     _loadHotels();
   }
 
-  // @override
-  // void dispose() {
-  //   _searchController.dispose();
-  //   super.dispose();
-  // }
-
+  // Mengambil seluruh hotel yang dimiliki oleh partner dari database
   Future<void> _loadHotels() async {
     try {
       final result = await _service.getPartnerHotels();
@@ -73,46 +69,42 @@ class _MyHotelsPageState extends State<MyHotelsPage> {
     }).toList();
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F3EC),
+      backgroundColor: Color(0xFFF5F3EC),
       appBar: AppBar(
-        title: const Text(
+        title: Text(
           'My Hotels',
           style: TextStyle(
             fontWeight: FontWeight.bold,
             color: Color(0xFF394438),
           ),
         ),
-        backgroundColor: const Color(0xFFF5F3EC),
-        foregroundColor: const Color(0xFF394438),
+        backgroundColor: Color(0xFFF5F3EC),
+        foregroundColor: Color(0xFF394438),
         elevation: 0,
       ),
 
       body: _isLoading
-          ? const Center(child: CircularProgressIndicator())
+          ? Center(child: CircularProgressIndicator())
           : Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.all(16),
+            padding: EdgeInsets.all(16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
+                Text(
                   'Manage Your Properties',
                   style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                const SizedBox(height: 5),
-                const Text(
-                  'View and manage all your registered hotels.',
-                  style: TextStyle(color: Colors.grey),
-                ),
+                SizedBox(height: 5),
+                Text('View and manage all your registered hotels.', style: TextStyle(color: Colors.grey)),
+                SizedBox(height: 18),
 
-                const SizedBox(height: 18),
-
-                // Search
+                // Search (Mencari hotel berdasarkan nama, alamat, kota, atau negara)
                 TextField(
                   controller: _searchController,
                   onChanged: (value) {
@@ -122,10 +114,10 @@ class _MyHotelsPageState extends State<MyHotelsPage> {
                   },
                   decoration: InputDecoration(
                     hintText: 'Search hotel name or location...',
-                    prefixIcon: const Icon(Icons.search),
+                    prefixIcon: Icon(Icons.search),
                     suffixIcon: _searchQuery.isNotEmpty
                         ? IconButton(
-                      icon: const Icon(Icons.clear),
+                      icon: Icon(Icons.clear),
                       onPressed: () {
                         _searchController.clear();
                         setState(() {
@@ -143,8 +135,8 @@ class _MyHotelsPageState extends State<MyHotelsPage> {
                   ),
                 ),
 
-                const SizedBox(height: 16),
-                // Status Filters
+                SizedBox(height: 16),
+                // Status Filters (Menyaring daftar hotel berdasarkan status Active, Non-active, atau Suspend)
                 Row(
                   children: [
                     Expanded(
@@ -155,22 +147,18 @@ class _MyHotelsPageState extends State<MyHotelsPage> {
                           });
                         },
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: _selectedStatus == 'Active'
-                              ? const Color(0xFF10B981)
-                              : Colors.white,
-                          foregroundColor: _selectedStatus == 'Active'
-                              ? Colors.white
-                              : Colors.black87,
+                          backgroundColor: _selectedStatus == 'Active' ? Color(0xFF10B981) : Colors.white,
+                          foregroundColor: _selectedStatus == 'Active' ? Colors.white : Colors.black87,
                           elevation: 0,
-                          padding: const EdgeInsets.symmetric(vertical: 13),
+                          padding: EdgeInsets.symmetric(vertical: 13),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12),
                           ),
                         ),
-                        child: const Text('Active'),
+                        child: Text('Active'),
                       ),
                     ),
-                    const SizedBox(width: 8),
+                    SizedBox(width: 8),
                     Expanded(
                       child: ElevatedButton(
                         onPressed: () {
@@ -180,21 +168,21 @@ class _MyHotelsPageState extends State<MyHotelsPage> {
                         },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: _selectedStatus == 'Non-active'
-                              ? const Color(0xFF10B981)
+                              ? Color(0xFF10B981)
                               : Colors.white,
                           foregroundColor: _selectedStatus == 'Non-active'
                               ? Colors.white
                               : Colors.black87,
                           elevation: 0,
-                          padding: const EdgeInsets.symmetric(vertical: 13),
+                          padding: EdgeInsets.symmetric(vertical: 13),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12),
                           ),
                         ),
-                        child: const Text('Non-active'),
+                        child: Text('Non-active'),
                       ),
                     ),
-                    const SizedBox(width: 8),
+                    SizedBox(width: 8),
                     Expanded(
                       child: ElevatedButton(
                         onPressed: () {
@@ -204,18 +192,18 @@ class _MyHotelsPageState extends State<MyHotelsPage> {
                         },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: _selectedStatus == 'Suspend'
-                              ? const Color(0xFF10B981)
+                              ? Color(0xFF10B981)
                               : Colors.white,
                           foregroundColor: _selectedStatus == 'Suspend'
                               ? Colors.white
                               : Colors.black87,
                           elevation: 0,
-                          padding: const EdgeInsets.symmetric(vertical: 13),
+                          padding: EdgeInsets.symmetric(vertical: 13),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12),
                           ),
                         ),
-                        child: const Text('Suspend'),
+                        child: Text('Suspend'),
                       ),
                     ),
                   ],
@@ -224,19 +212,20 @@ class _MyHotelsPageState extends State<MyHotelsPage> {
             ),
           ),
 
-          // Hotel Count
+          // Hotel Count (Menampilkan jumlah hotel yang sesuai dengan pencarian dan filter)
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: EdgeInsets.symmetric(horizontal: 16),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
                   '${filteredHotels.length} Hotels',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
+                // Membuka halaman untuk menambahkan hotel baru
                 TextButton.icon(
                   onPressed: () {
                     Navigator.push(
@@ -247,19 +236,18 @@ class _MyHotelsPageState extends State<MyHotelsPage> {
                       ),
                     );
                   },
-                  icon: const Icon(Icons.add, size: 18),
-                  label: const Text('Add New Hotel'),
+                  icon: Icon(Icons.add, size: 18),
+                  label: Text('Add New Hotel'),
                   style: TextButton.styleFrom(
-                    foregroundColor: const Color(0xFF10B981),
+                    foregroundColor: Color(0xFF10B981),
                   ),
                 ),
               ],
             ),
           ),
+          SizedBox(height: 8),
 
-          const SizedBox(height: 8),
-
-          // Hotel List
+          // Hotel List (Menampilkan daftar hotel atau pesan jika tidak ada hasil yang ditemukan)
           Expanded(
             child: filteredHotels.isEmpty
                 ? Center(
@@ -271,26 +259,26 @@ class _MyHotelsPageState extends State<MyHotelsPage> {
                     size: 55,
                     color: Colors.grey.shade400,
                   ),
-                  const SizedBox(height: 12),
-                  const Text(
+                  SizedBox(height: 12),
+                  Text(
                     'No hotels found',
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  const SizedBox(height: 5),
-                  const Text(
+                  SizedBox(height: 5),
+                  Text(
                     'Try changing your search or filter.',
                     style: TextStyle(color: Colors.grey),
                   ),
                 ],
               ),
             )
-                : RefreshIndicator(
+                : RefreshIndicator( // Memungkinkan partner memperbarui daftar hotel dengan menarik layar ke bawah
               onRefresh: _loadHotels,
               child: ListView.builder(
-                padding: const EdgeInsets.symmetric(
+                padding: EdgeInsets.symmetric(
                   horizontal: 16,
                   vertical: 8,
                 ),
@@ -301,12 +289,13 @@ class _MyHotelsPageState extends State<MyHotelsPage> {
                   return Card(
                     color: Colors.white,
                     elevation: 1,
-                    margin: const EdgeInsets.only(bottom: 14),
+                    margin: EdgeInsets.only(bottom: 14),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
                     ),
                     child: ListTile(
-                      contentPadding: const EdgeInsets.all(16),
+                      contentPadding: EdgeInsets.all(16),
+                      // Membuka halaman detail hotel yang dipilih
                       onTap: () async {
                         await Navigator.push(
                           context,
@@ -317,29 +306,30 @@ class _MyHotelsPageState extends State<MyHotelsPage> {
                           ),
                         );
                       },
+                      // Menampilkan ikon hotel
                       leading: Container(
                         width: 52,
                         height: 52,
                         decoration: BoxDecoration(
-                          color: const Color(0xFF10B981)
-                              .withOpacity(0.1),
+                          color: Color(0xFF10B981).withOpacity(0.1),
                           borderRadius: BorderRadius.circular(12),
                         ),
-                        child: const Icon(
+                        child: Icon(
                           Icons.hotel_rounded,
                           color: Color(0xFF10B981),
                           size: 28,
                         ),
                       ),
+                      // Menampilkan nama dan lokasi hotel
                       title: Text(
                         hotel.name,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 15,
                         ),
                       ),
                       subtitle: Padding(
-                        padding: const EdgeInsets.only(top: 6),
+                        padding: EdgeInsets.only(top: 6),
                         child: Column(
                           crossAxisAlignment:
                           CrossAxisAlignment.start,
@@ -347,9 +337,10 @@ class _MyHotelsPageState extends State<MyHotelsPage> {
                             Text(
                               '${hotel.city}, ${hotel.country}',
                             ),
-                            const SizedBox(height: 8),
+                            SizedBox(height: 8),
+                            // Menampilkan status hotel dengan warna sesuai statusnya
                             Container(
-                              padding: const EdgeInsets.symmetric(
+                              padding: EdgeInsets.symmetric(
                                 horizontal: 10,
                                 vertical: 4,
                               ),

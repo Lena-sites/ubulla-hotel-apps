@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -15,8 +14,7 @@ class PartnerHotelDetailPage extends StatefulWidget {
   });
 
   @override
-  State<PartnerHotelDetailPage> createState() =>
-      _PartnerHotelDetailPageState();
+  State<PartnerHotelDetailPage> createState() => _PartnerHotelDetailPageState();
 }
 
 class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
@@ -51,6 +49,7 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
     'Fitness Center',
   ];
 
+  // Mengisi data hotel dari halaman sebelumnya dan memuat galeri saat halaman dibuka
   @override
   void initState() {
     super.initState();
@@ -69,7 +68,7 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
     loadHotelGallery();
   }
 
-  //fungsi Add Photos Gallery
+  //fungsi Add Photos Gallery, mengunggahnya ke Supabase Storage, lalu menyimpan URL-nya ke tabel galeri
   Future<void> addGalleryPhotos() async {
     final List<XFile> images = await ImagePicker().pickMultiImage(
       imageQuality: 80,
@@ -87,8 +86,7 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
       for (final image in images) {
         final imageBytes = await image.readAsBytes();
 
-        final fileName =
-            '${DateTime.now().microsecondsSinceEpoch}_${image.name}';
+        final fileName = '${DateTime.now().microsecondsSinceEpoch}_${image.name}';
 
         final storagePath = '${widget.hotel.id}/$fileName';
 
@@ -141,20 +139,20 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
     }
   }
 
-  //fungsi Delete Photos Gallery
+  //Menghapus foto dari Supabase Storage sekaligus menghapus datanya dari tabel hotel_gallery
   Future<void> deleteGalleryPhoto(Map<String, dynamic> photo) async {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          title: const Text('Delete Photo'),
-          content: const Text(
+          title: Text('Delete Photo'),
+          content: Text(
             'Are you sure you want to delete this gallery photo?',
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext, false),
-              child: const Text('Cancel'),
+              child: Text('Cancel'),
             ),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
@@ -162,7 +160,7 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
                 foregroundColor: Colors.white,
               ),
               onPressed: () => Navigator.pop(dialogContext, true),
-              child: const Text('Delete'),
+              child: Text('Delete'),
             ),
           ],
         );
@@ -186,9 +184,7 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
       final storagePath = pathSegments.sublist(bucketIndex + 1).join('/');
 
       // Hapus file dari Supabase Storage
-      await supabase.storage
-          .from('hotel-images')
-          .remove([storagePath]);
+      await supabase.storage.from('hotel-images').remove([storagePath]);
 
       // Hapus record dari tabel hotel_gallery
       await _service.deleteHotelGalleryImage(
@@ -217,7 +213,7 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
     }
   }
 
-  // Menyimpan perubahan hotel ke Supabase
+  // Menyimpan perubahan informasi hotel dan kamar ke Supabase, lalu memperbarui tampilan halaman
   Future<void> saveHotelChanges({
     String? name,
     String? address,
@@ -289,7 +285,7 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
     }
   }
 
-  // Dialog edit text
+  // Menampilkan dialog untuk mengedit teks informasi hotel
   Future<void> editText({
     required String title,
     required String label,
@@ -309,14 +305,14 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
             maxLines: maxLines,
             decoration: InputDecoration(
               labelText: label,
-              border: const OutlineInputBorder(),
+              border: OutlineInputBorder(),
               alignLabelWithHint: maxLines > 1,
             ),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext),
-              child: const Text('Cancel'),
+              child: Text('Cancel'),
             ),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
@@ -338,7 +334,7 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
                 Navigator.pop(dialogContext);
                 onSave(value);
               },
-              child: const Text('Save'),
+              child: Text('Save'),
             ),
           ],
         );
@@ -409,29 +405,29 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          title: const Text('Edit Hotel Coordinates'),
+          title: Text('Edit Hotel Coordinates'),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               TextField(
                 controller: latitudeController,
-                keyboardType: const TextInputType.numberWithOptions(
+                keyboardType: TextInputType.numberWithOptions(
                   decimal: true,
                   signed: true,
                 ),
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   labelText: 'Latitude',
                   border: OutlineInputBorder(),
                 ),
               ),
-              const SizedBox(height: 12),
+              SizedBox(height: 12),
               TextField(
                 controller: longitudeController,
-                keyboardType: const TextInputType.numberWithOptions(
+                keyboardType: TextInputType.numberWithOptions(
                   decimal: true,
                   signed: true,
                 ),
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   labelText: 'Longitude',
                   border: OutlineInputBorder(),
                 ),
@@ -441,7 +437,7 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext),
-              child: const Text('Cancel'),
+              child: Text('Cancel'),
             ),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
@@ -478,7 +474,7 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
                   longitude: longitude,
                 );
               },
-              child: const Text('Save'),
+              child: Text('Save'),
             ),
           ],
         );
@@ -496,16 +492,17 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
         return StatefulBuilder(
           builder: (context, setDialogState) {
             return AlertDialog(
-              title: const Text('Edit Hotel Stars'),
+              title: Text('Edit Hotel Stars'),
               content: DropdownButtonFormField<int>(
                 value: selectedStars,
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   labelText: 'Hotel Stars',
                   border: OutlineInputBorder(),
                 ),
+
+                //untuk membuat pilihan jumlah bintang hotel dari 1 sampai 5 bintang secara otomatis
                 items: List.generate(5, (index) {
                   final stars = index + 1;
-
                   return DropdownMenuItem(
                     value: stars,
                     child: Text('$stars Stars'),
@@ -522,7 +519,7 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(dialogContext),
-                  child: const Text('Cancel'),
+                  child: Text('Cancel'),
                 ),
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
@@ -533,7 +530,7 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
                     Navigator.pop(dialogContext);
                     saveHotelChanges(stars: selectedStars);
                   },
-                  child: const Text('Save'),
+                  child: Text('Save'),
                 ),
               ],
             );
@@ -566,7 +563,7 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
         return StatefulBuilder(
           builder: (context, setDialogState) {
             return AlertDialog(
-              title: const Text('Edit Hotel Facilities'),
+              title: Text('Edit Hotel Facilities'),
               content: SingleChildScrollView(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -593,7 +590,7 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(dialogContext),
-                  child: const Text('Cancel'),
+                  child: Text('Cancel'),
                 ),
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
@@ -604,7 +601,7 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
                     Navigator.pop(dialogContext);
                     saveHotelChanges(facilities: selectedFacilities);
                   },
-                  child: const Text('Save'),
+                  child: Text('Save'),
                 ),
               ],
             );
@@ -635,16 +632,16 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
               TextField(
                 controller: quantityController,
                 keyboardType: TextInputType.number,
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   labelText: 'Total Rooms',
                   border: OutlineInputBorder(),
                 ),
               ),
-              const SizedBox(height: 12),
+              SizedBox(height: 12),
               TextField(
                 controller: priceController,
                 keyboardType: TextInputType.number,
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   labelText: 'Price per Night (IDR)',
                   prefixText: 'Rp ',
                   border: OutlineInputBorder(),
@@ -655,7 +652,7 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext),
-              child: const Text('Cancel'),
+              child: Text('Cancel'),
             ),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
@@ -702,7 +699,7 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
 
                 saveHotelChanges(rooms: updatedRooms);
               },
-              child: const Text('Save'),
+              child: Text('Save'),
             ),
           ],
         );
@@ -727,8 +724,7 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
       final supabase = Supabase.instance.client;
       final imageBytes = await image.readAsBytes();
 
-      final fileName =
-          '${DateTime.now().millisecondsSinceEpoch}_${image.name}';
+      final fileName = '${DateTime.now().millisecondsSinceEpoch}_${image.name}';
 
       await supabase.storage
           .from('hotel-images')
@@ -741,9 +737,7 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
         ),
       );
 
-      final imageUrl = supabase.storage
-          .from('hotel-images')
-          .getPublicUrl(fileName);
+      final imageUrl = supabase.storage.from('hotel-images').getPublicUrl(fileName);
 
       await _service.updatePartnerHotelImage(
         hotelId: widget.hotel.id,
@@ -807,15 +801,11 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
   }
 
 
-
-
   Future<void> addRoom() async {
     // Simpan ScaffoldMessenger dari halaman utama sebelum dialog dibuka.
     final messenger = ScaffoldMessenger.of(context);
 
-    final existingRoomTypes = hotelRooms
-        .map((room) => room.roomType)
-        .toList();
+    final existingRoomTypes = hotelRooms.map((room) => room.roomType).toList();
 
     final availableRoomTypes = ['Standard', 'Deluxe', 'Suite']
         .where((type) => !existingRoomTypes.contains(type))
@@ -841,14 +831,14 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
         return StatefulBuilder(
           builder: (dialogContext, setDialogState) {
             return AlertDialog(
-              title: const Text('Add Room Type'),
+              title: Text('Add Room Type'),
               content: SingleChildScrollView(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     DropdownButtonFormField<String>(
                       value: selectedRoomType,
-                      decoration: const InputDecoration(
+                      decoration: InputDecoration(
                         labelText: 'Room Type',
                         border: OutlineInputBorder(),
                       ),
@@ -866,20 +856,20 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
                         }
                       },
                     ),
-                    const SizedBox(height: 14),
+                    SizedBox(height: 14),
                     TextField(
                       controller: quantityController,
                       keyboardType: TextInputType.number,
-                      decoration: const InputDecoration(
+                      decoration: InputDecoration(
                         labelText: 'Total Rooms',
                         border: OutlineInputBorder(),
                       ),
                     ),
-                    const SizedBox(height: 14),
+                    SizedBox(height: 14),
                     TextField(
                       controller: priceController,
                       keyboardType: TextInputType.number,
-                      decoration: const InputDecoration(
+                      decoration: InputDecoration(
                         labelText: 'Price per Night',
                         prefixText: 'Rp ',
                         border: OutlineInputBorder(),
@@ -891,7 +881,7 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(dialogContext),
-                  child: const Text('Cancel'),
+                  child: Text('Cancel'),
                 ),
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
@@ -969,7 +959,7 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
                       );
                     }
                   },
-                  child: const Text('Save'),
+                  child: Text('Save'),
                 ),
               ],
             );
@@ -982,14 +972,11 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
     priceController.dispose();
   }
 
-
-
   //Buat tampilan Gallery Photos
-
   Widget buildHotelGallery() {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(18),
+      padding: EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
@@ -999,7 +986,7 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
         children: [
           Row(
             children: [
-              const Expanded(
+              Expanded(
                 child: Text(
                   'Gallery Photos',
                   style: TextStyle(
@@ -1032,17 +1019,15 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
               ),
             ],
           ),
-
-          const SizedBox(height: 16),
-
+          SizedBox(height: 16),
           if (isLoadingGallery)
-            const Center(
+            Center(
               child: CircularProgressIndicator(
                 color: primaryColor,
               ),
             )
           else if (hotelGallery.isEmpty)
-            const Padding(
+            Padding(
               padding: EdgeInsets.symmetric(vertical: 20),
               child: Center(
                 child: Text('No gallery photos available.'),
@@ -1054,8 +1039,7 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 itemCount: hotelGallery.length,
-                separatorBuilder: (context, index) =>
-                const SizedBox(width: 12),
+                separatorBuilder: (context, index) => SizedBox(width: 12),
                 itemBuilder: (context, index) {
                   final photo = hotelGallery[index];
 
@@ -1075,7 +1059,7 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
                                 width: 165,
                                 height: 135,
                                 color: Colors.grey.shade200,
-                                child: const Icon(
+                                child: Icon(
                                   Icons.broken_image_outlined,
                                   size: 35,
                                   color: Colors.grey,
@@ -1089,18 +1073,18 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
                           top: 7,
                           right: 7,
                           child: Container(
-                            decoration: const BoxDecoration(
+                            decoration: BoxDecoration(
                               color: Colors.white,
                               shape: BoxShape.circle,
                             ),
                             child: IconButton(
                               onPressed: () => deleteGalleryPhoto(photo),
-                              icon: const Icon(
+                              icon: Icon(
                                 Icons.delete_outline,
                                 color: Colors.red,
                                 size: 20,
                               ),
-                              constraints: const BoxConstraints(
+                              constraints: BoxConstraints(
                                 minWidth: 36,
                                 minHeight: 36,
                               ),
@@ -1116,7 +1100,7 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
               ),
             ),
 
-          const SizedBox(height: 8),
+          SizedBox(height: 8),
 
           Text(
             '${hotelGallery.length} photos',
@@ -1130,12 +1114,11 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
     );
   }
 
-
   // Widget tombol pensil
   Widget editButton(VoidCallback onPressed) {
     return IconButton(
       onPressed: onPressed,
-      icon: const Icon(
+      icon: Icon(
         Icons.edit_outlined,
         size: 19,
         color: Colors.grey,
@@ -1154,7 +1137,7 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
     return Row(
       children: [
         Icon(icon, color: Colors.grey, size: 22),
-        const SizedBox(width: 12),
+        SizedBox(width: 12),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1166,13 +1149,8 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
                   fontSize: 12,
                 ),
               ),
-              const SizedBox(height: 4),
-              Text(
-                value,
-                style: const TextStyle(
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
+              SizedBox(height: 4),
+              Text(value, style: TextStyle(fontWeight: FontWeight.w500)),
             ],
           ),
         ),
@@ -1188,7 +1166,7 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
         Expanded(
           child: Text(
             title,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,
             ),
@@ -1202,17 +1180,16 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F3EC),
+      backgroundColor: Color(0xFFF5F3EC),
       appBar: AppBar(
-        title: const Text(
-          'Hotel Details',
+        title: Text('Hotel Details',
           style: TextStyle(
             fontWeight: FontWeight.bold,
             color: Color(0xFF394438),
           ),
         ),
-        backgroundColor: const Color(0xFFF5F3EC),
-        foregroundColor: const Color(0xFF394438),
+        backgroundColor: Color(0xFFF5F3EC),
+        foregroundColor: Color(0xFF394438),
         elevation: 0,
       ),
       body: SingleChildScrollView(
@@ -1232,7 +1209,7 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
                       width: double.infinity,
                       height: 230,
                       color: Colors.grey.shade200,
-                      child: const Icon(
+                      child: Icon(
                         Icons.hotel,
                         size: 65,
                         color: Colors.grey,
@@ -1246,7 +1223,7 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
                   child: ElevatedButton.icon(
                     onPressed: isUploadingImage ? null : editHotelImage,
                     icon: isUploadingImage
-                        ? const SizedBox(
+                        ? SizedBox(
                       width: 16,
                       height: 16,
                       child: CircularProgressIndicator(
@@ -1254,7 +1231,7 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
                         color: Colors.white,
                       ),
                     )
-                        : const Icon(Icons.edit_outlined, size: 18),
+                        : Icon(Icons.edit_outlined, size: 18),
                     label: Text(
                       isUploadingImage ? 'Uploading...' : 'Change Photo',
                     ),
@@ -1267,11 +1244,11 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
               ],
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(18, 18, 18, 0),
+              padding: EdgeInsets.fromLTRB(18, 18, 18, 0),
               child: buildHotelGallery(),
             ),
             Padding(
-              padding: const EdgeInsets.all(18),
+              padding: EdgeInsets.all(18),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -1281,7 +1258,7 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
                       Expanded(
                         child: Text(
                           hotelName,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 24,
                             fontWeight: FontWeight.bold,
                           ),
@@ -1291,16 +1268,16 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
                     ],
                   ),
 
-                  const SizedBox(height: 8),
+                  SizedBox(height: 8),
 
                   Row(
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.location_on,
                         color: primaryColor,
                         size: 19,
                       ),
-                      const SizedBox(width: 5),
+                      SizedBox(width: 5),
                       Expanded(
                         child: Text(
                           '$hotelCity, $hotelCountry',
@@ -1312,26 +1289,26 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
                     ],
                   ),
 
-                  const SizedBox(height: 14),
+                  SizedBox(height: 14),
 
                   // STARS AND STATUS
                   Row(
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.star,
                         color: Colors.amber,
                       ),
-                      const SizedBox(width: 5),
+                      SizedBox(width: 5),
                       Text(
                         '$hotelStars Star Hotel',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontWeight: FontWeight.w600,
                         ),
                       ),
                       editButton(editHotelStars),
-                      const Spacer(),
+                      Spacer(),
                       Container(
-                        padding: const EdgeInsets.symmetric(
+                        padding: EdgeInsets.symmetric(
                           horizontal: 12,
                           vertical: 6,
                         ),
@@ -1354,13 +1331,12 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
                       ),
                     ],
                   ),
-
-                  const SizedBox(height: 24),
+                  SizedBox(height: 24),
 
                   // HOTEL INFORMATION
                   Container(
                     width: double.infinity,
-                    padding: const EdgeInsets.all(18),
+                    padding: EdgeInsets.all(18),
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(16),
@@ -1368,14 +1344,14 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
+                        Text(
                           'Hotel Information',
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
-                        const SizedBox(height: 16),
+                        SizedBox(height: 16),
 
                         informationTile(
                           icon: Icons.location_on_outlined,
@@ -1384,7 +1360,7 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
                           onEdit: editHotelAddress,
                         ),
 
-                        const Divider(height: 28),
+                        Divider(height: 28),
 
                         informationTile(
                           icon: Icons.location_city_outlined,
@@ -1393,7 +1369,7 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
                           onEdit: editHotelCity,
                         ),
 
-                        const Divider(height: 28),
+                        Divider(height: 28),
 
                         informationTile(
                           icon: Icons.public,
@@ -1402,7 +1378,7 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
                           onEdit: editHotelCountry,
                         ),
 
-                        const Divider(height: 28),
+                        Divider(height: 28),
 
                         informationTile(
                           icon: Icons.map_outlined,
@@ -1414,12 +1390,12 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
                     ),
                   ),
 
-                  const SizedBox(height: 20),
+                  SizedBox(height: 20),
 
                   // DESCRIPTION
                   Container(
                     width: double.infinity,
-                    padding: const EdgeInsets.all(18),
+                    padding: EdgeInsets.all(18),
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(16),
@@ -1431,11 +1407,9 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
                           'About Hotel',
                           editHotelDescription,
                         ),
-                        const SizedBox(height: 12),
+                        SizedBox(height: 12),
                         Text(
-                          hotelDescription.isNotEmpty
-                              ? hotelDescription
-                              : 'No description available.',
+                          hotelDescription.isNotEmpty ? hotelDescription : 'No description available.',
                           style: TextStyle(
                             color: Colors.grey.shade700,
                             height: 1.5,
@@ -1444,13 +1418,11 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
                       ],
                     ),
                   ),
-
-                  const SizedBox(height: 20),
-
+                  SizedBox(height: 20),
                   // FACILITIES
                   Container(
                     width: double.infinity,
-                    padding: const EdgeInsets.all(18),
+                    padding:  EdgeInsets.all(18),
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(16),
@@ -1462,17 +1434,17 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
                           'Hotel Facilities',
                           editHotelFacilities,
                         ),
-                        const SizedBox(height: 14),
+                        SizedBox(height: 14),
 
                         if (hotelFacilities.isEmpty)
-                          const Text('No facilities added.')
+                           Text('No facilities added.')
                         else
                           Wrap(
                             spacing: 8,
                             runSpacing: 8,
                             children: hotelFacilities.map((facility) {
                               return Container(
-                                padding: const EdgeInsets.symmetric(
+                                padding: EdgeInsets.symmetric(
                                   horizontal: 12,
                                   vertical: 9,
                                 ),
@@ -1482,7 +1454,7 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
                                 ),
                                 child: Text(
                                   facility,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     color: primaryColor,
                                     fontWeight: FontWeight.w500,
                                   ),
@@ -1493,13 +1465,12 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
                       ],
                     ),
                   ),
-
-                  const SizedBox(height: 24),
+                  SizedBox(height: 24),
 
                   // ROOM DETAILS
                   Row(
                     children: [
-                      const Expanded(
+                      Expanded(
                         child: Text(
                           'Room Details & Pricing',
                           style: TextStyle(
@@ -1510,8 +1481,8 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
                       ),
                       ElevatedButton.icon(
                         onPressed: addRoom,
-                        icon: const Icon(Icons.add, size: 18),
-                        label: const Text('Add Room'),
+                        icon: Icon(Icons.add, size: 18),
+                        label: Text('Add Room'),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: primaryColor,
                           foregroundColor: Colors.white,
@@ -1519,7 +1490,7 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 12),
+                  SizedBox(height: 12),
 
                   ...hotelRooms.map((room) {
                     final available = room.totalRooms > 0;
@@ -1527,27 +1498,27 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
                     return Card(
                       color: Colors.white,
                       elevation: 1,
-                      margin: const EdgeInsets.only(bottom: 12),
+                      margin: EdgeInsets.only(bottom: 12),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(14),
                       ),
                       child: Padding(
-                        padding: const EdgeInsets.all(16),
+                        padding: EdgeInsets.all(16),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Row(
                               children: [
-                                const Icon(
+                                Icon(
                                   Icons.bed_outlined,
                                   color: primaryColor,
                                   size: 23,
                                 ),
-                                const SizedBox(width: 10),
+                                SizedBox(width: 10),
                                 Expanded(
                                   child: Text(
                                     room.roomType,
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontSize: 16,
                                       fontWeight: FontWeight.bold,
                                     ),
@@ -1556,9 +1527,7 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
                                 Text(
                                   available ? 'Available' : 'Unavailable',
                                   style: TextStyle(
-                                    color: available
-                                        ? Colors.green
-                                        : Colors.red,
+                                    color: available ? Colors.green : Colors.red,
                                     fontWeight: FontWeight.bold,
                                     fontSize: 12,
                                   ),
@@ -1567,7 +1536,7 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
                               ],
                             ),
 
-                            const SizedBox(height: 12),
+                            SizedBox(height: 12),
 
                             Row(
                               mainAxisAlignment:
@@ -1581,14 +1550,13 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
                                 ),
                                 Text(
                                   '${room.totalRooms} Rooms',
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontWeight: FontWeight.w600,
                                   ),
                                 ),
                               ],
                             ),
-
-                            const SizedBox(height: 8),
+                            SizedBox(height: 8),
 
                             Row(
                               mainAxisAlignment:
@@ -1602,7 +1570,7 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
                                 ),
                                 Text(
                                   'Rp ${room.pricePerNight}',
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     color: primaryColor,
                                     fontWeight: FontWeight.bold,
                                   ),
@@ -1615,27 +1583,27 @@ class _PartnerHotelDetailPageState extends State<PartnerHotelDetailPage> {
                     );
                   }),
 
-                  const SizedBox(height: 24),
+                  SizedBox(height: 24),
 
                   // HOTEL CATEGORY
-                  const Text(
+                  Text(
                     'Hotel Category',
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  SizedBox(height: 8),
 
                   Text(
                     hotelStars == 5 ? 'Recommended' : 'New',
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: primaryColor,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
 
-                  const SizedBox(height: 30),
+                  SizedBox(height: 30),
                 ],
               ),
             ),

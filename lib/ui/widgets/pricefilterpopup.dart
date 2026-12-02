@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 class PriceFilterPopup extends StatefulWidget {
@@ -16,6 +15,7 @@ class PriceFilterPopup extends StatefulWidget {
 }
 
 class _PriceFilterPopupState extends State<PriceFilterPopup> {
+  // Daftar kategori rentang harga per malam
   static const categories = [
     '< Rp 500.000',
     'Rp 500.000 - 1.500.000',
@@ -27,13 +27,13 @@ class _PriceFilterPopupState extends State<PriceFilterPopup> {
   @override
   void initState() {
     super.initState();
+    // Mengatur pilihan awal berdasarkan filter harga yang sudah dipilih sebelumnya
     selected = widget.selectedPrice;
   }
 
   @override
   Widget build(BuildContext context) {
-    final isDark =
-        Theme.of(context).brightness == Brightness.dark;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     final textColor = Theme.of(context).colorScheme.onSurface;
 
@@ -58,7 +58,8 @@ class _PriceFilterPopupState extends State<PriceFilterPopup> {
                 color: textColor,
               ),
             ),
-            const Divider(),
+            Divider(),
+            // Menampilkan pilihan rentang harga menggunakan Radio
             RadioGroup<String>(
               groupValue: selected,
               onChanged: (v) => setState(() => selected = v),
@@ -68,7 +69,7 @@ class _PriceFilterPopupState extends State<PriceFilterPopup> {
                     RadioListTile<String>(
                       dense: true,
                       contentPadding: EdgeInsets.zero,
-                      activeColor: const Color(0xFF10B981),
+                      activeColor: Color(0xFF10B981),
                       title: Text(
                         c,
                         style: TextStyle(
@@ -81,26 +82,27 @@ class _PriceFilterPopupState extends State<PriceFilterPopup> {
                 ],
               ),
             ),
-            const Divider(),
+            Divider(),
+            // Tombol untuk menghapus pilihan atau menerapkan filter harga
             Row(
               children: [
                 TextButton(
                   onPressed: () => setState(() => selected = null),
-                  child: const Text(
+                  child: Text(
                     'Reset',
                     style: TextStyle(
                       color: Colors.grey,
                     ),
                   ),
                 ),
-                const Spacer(),
+                Spacer(),
                 ElevatedButton(
                   onPressed: () => widget.onApply(selected),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF10B981),
+                    backgroundColor: Color(0xFF10B981),
                     foregroundColor: Colors.white,
                   ),
-                  child: const Text('Apply'),
+                  child: Text('Apply'),
                 ),
               ],
             ),

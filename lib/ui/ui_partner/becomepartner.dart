@@ -20,6 +20,7 @@ class _BecomePartnerPageState extends State<BecomePartnerPage> {
 
   final List<Map<String, TextEditingController>> _roomControllers = [];
 
+  // Menambahkan form baru untuk mengisi informasi tipe kamar hotel
   void _addRoom() {
     setState(() {
       _roomControllers.add({
@@ -30,6 +31,7 @@ class _BecomePartnerPageState extends State<BecomePartnerPage> {
     });
   }
 
+  // Menghapus form tipe kamar beserta seluruh controller yang digunakan
   void _removeRoom(int index) {
     setState(() {
       for (final controller in _roomControllers[index].values) {
@@ -40,6 +42,7 @@ class _BecomePartnerPageState extends State<BecomePartnerPage> {
     });
   }
 
+  // Memvalidasi dan mengirimkan pengajuan hotel partner ke database Supabase
   Future<void> _submitApplication() async {
     if (!_formKey.currentState!.validate()) return;
 
@@ -73,6 +76,7 @@ class _BecomePartnerPageState extends State<BecomePartnerPage> {
     try {
       final userId = supabase.auth.currentUser!.id;
 
+      // Mengubah data setiap tipe kamar menjadi format yang akan disimpan ke database
       final rooms = _roomControllers.map((room) {
         return {
           'room_type': room['type']!.text.trim(),
@@ -82,6 +86,7 @@ class _BecomePartnerPageState extends State<BecomePartnerPage> {
         };
       }).toList();
 
+      // Menyimpan data pengajuan partner beserta informasi hotel dan kamar ke Supabase
       await supabase.from('partner_applications').insert({
         'user_id': userId,
         'hotel_name': _hotelNameController.text.trim(),
@@ -121,19 +126,19 @@ class _BecomePartnerPageState extends State<BecomePartnerPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Become a Partner'),
-        backgroundColor: const Color(0xFF10A05A),
+        title: Text('Become a Partner'),
+        backgroundColor: Color(0xFF10A05A),
         foregroundColor: Colors.white,
       ),
 
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
+        padding: EdgeInsets.all(20),
         child: Form(
           key: _formKey,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
+              Text(
                 'Register Your Hotel',
                 style: TextStyle(
                   fontSize: 22,
@@ -141,82 +146,70 @@ class _BecomePartnerPageState extends State<BecomePartnerPage> {
                 ),
               ),
 
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
 
-              const Text(
+              Text(
                 'Fill in your hotel information to become one of our partners.',
                 style: TextStyle(color: Colors.grey),
               ),
 
-              const SizedBox(height: 24),
+              SizedBox(height: 24),
 
               // HOTEL INFORMATION
-
-              const Text(
+              // Bagian untuk mengisi nama, alamat, dan deskripsi hotel
+              Text(
                 'Hotel Name',
                 style: TextStyle(fontWeight: FontWeight.w600),
               ),
-
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
 
               TextFormField(
                 controller: _hotelNameController,
-                validator: (value) =>
-                value == null || value.trim().isEmpty
-                    ? 'Hotel name is required'
-                    : null,
-                decoration: const InputDecoration(
+                validator: (value) => value == null || value.trim().isEmpty ? 'Hotel name is required' : null,
+                decoration: InputDecoration(
                   hintText: 'Enter hotel name',
                   border: OutlineInputBorder(),
                 ),
               ),
+              SizedBox(height: 16),
 
-              const SizedBox(height: 16),
-
-              const Text(
+              Text(
                 'Hotel Address',
                 style: TextStyle(fontWeight: FontWeight.w600),
               ),
-
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
 
               TextFormField(
                 controller: _hotelAddressController,
                 maxLines: 2,
-                validator: (value) =>
-                value == null || value.trim().isEmpty
-                    ? 'Hotel address is required'
-                    : null,
-                decoration: const InputDecoration(
+                validator: (value) => value == null || value.trim().isEmpty ? 'Hotel address is required' : null,
+                decoration: InputDecoration(
                   hintText: 'Enter hotel address',
                   border: OutlineInputBorder(),
                 ),
               ),
+              SizedBox(height: 16),
 
-
-              const SizedBox(height: 16),
-
-              const Text(
+              Text(
                 'Hotel Description',
                 style: TextStyle(fontWeight: FontWeight.w600),
               ),
 
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
 
               TextFormField(
                 controller: _descriptionController,
                 maxLines: 4,
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   hintText: 'Describe your hotel',
                   border: OutlineInputBorder(),
                 ),
               ),
 
-              const SizedBox(height: 28),
+              SizedBox(height: 28),
 
               // ROOM DETAILS
-
-              const Text(
+              Text(
                 'Room Details',
                 style: TextStyle(
                   fontSize: 20,
@@ -224,22 +217,22 @@ class _BecomePartnerPageState extends State<BecomePartnerPage> {
                 ),
               ),
 
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
 
-              const Text(
+              Text(
                 'Add the room types available at your hotel. Standard Room is required.',
                 style: TextStyle(color: Colors.grey),
               ),
 
-              const SizedBox(height: 16),
-
+              SizedBox(height: 16),
+              // Menampilkan form kamar sesuai jumlah tipe kamar yang ditambahkan
               ...List.generate(_roomControllers.length, (index) {
                 final room = _roomControllers[index];
 
                 return Card(
-                  margin: const EdgeInsets.only(bottom: 16),
+                  margin: EdgeInsets.only(bottom: 16),
                   child: Padding(
-                    padding: const EdgeInsets.all(16),
+                    padding: EdgeInsets.all(16),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -248,32 +241,28 @@ class _BecomePartnerPageState extends State<BecomePartnerPage> {
                             Expanded(
                               child: Text(
                                 'Room ${index + 1}',
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontWeight: FontWeight.bold,
                                   fontSize: 16,
                                 ),
                               ),
                             ),
-
+                            // Tombol untuk menghapus tipe kamar dari form
                             IconButton(
                               onPressed: () => _removeRoom(index),
-                              icon: const Icon(
-                                Icons.delete_outline,
-                                color: Colors.red,
-                              ),
+                              icon: Icon(Icons.delete_outline, color: Colors.red),
                             ),
                           ],
                         ),
 
+                        // Memilih tipe kamar yang tersedia di hotel
                         DropdownButtonFormField<String>(
-                          value: room['type']!.text.isEmpty
-                              ? null
-                              : room['type']!.text,
-                          decoration: const InputDecoration(
+                          value: room['type']!.text.isEmpty ? null : room['type']!.text,
+                          decoration: InputDecoration(
                             labelText: 'Room Type',
                             border: OutlineInputBorder(),
                           ),
-                          items: const [
+                          items: [
                             DropdownMenuItem(
                               value: 'Standard',
                               child: Text('Standard'),
@@ -293,25 +282,21 @@ class _BecomePartnerPageState extends State<BecomePartnerPage> {
                           validator: (value) =>
                           value == null ? 'Please select a room type' : null,
                         ),
+                        SizedBox(height: 12),
 
-                        const SizedBox(height: 12),
-
+                        // Mengisi harga sewa kamar per malam dalam Rupiah
                         TextFormField(
                           controller: room['total'],
                           keyboardType: TextInputType.number,
                           inputFormatters: [
                             FilteringTextInputFormatter.digitsOnly,
                           ],
-                          validator: (value) =>
-                          (int.tryParse(value ?? '') ?? 0) <= 0
-                              ? 'Enter a valid quantity'
-                              : null,
-                          decoration: const InputDecoration(
+                          validator: (value) => (int.tryParse(value ?? '') ?? 0) <= 0 ? 'Enter a valid quantity' : null,
+                          decoration: InputDecoration(
                             labelText: 'Total Rooms',
                           ),
                         ),
-
-                        const SizedBox(height: 12),
+                        SizedBox(height: 12),
 
                         TextFormField(
                           controller: room['price'],
@@ -319,45 +304,37 @@ class _BecomePartnerPageState extends State<BecomePartnerPage> {
                           inputFormatters: [
                             FilteringTextInputFormatter.digitsOnly,
                           ],
-                          validator: (value) =>
-                          (int.tryParse(value ?? '') ?? 0) <= 0
-                              ? 'Enter a valid price'
-                              : null,
-                          decoration: const InputDecoration(
+                          validator: (value) => (int.tryParse(value ?? '') ?? 0) <= 0 ? 'Enter a valid price' : null,
+                          decoration: InputDecoration(
                             labelText: 'Price per Night (IDR)',
                             hintText: 'Example: 750000',
                           ),
                         ),
-
-                        const SizedBox(height: 12),
-
-
+                        SizedBox(height: 12),
                       ],
                     ),
                   ),
                 );
               }),
-
+              // Tombol untuk menambahkan form tipe kamar baru
               OutlinedButton.icon(
                 onPressed: _addRoom,
-                icon: const Icon(Icons.add),
-                label: const Text('Add Room Type'),
+                icon: Icon(Icons.add),
+                label: Text('Add Room Type'),
               ),
+              SizedBox(height: 24),
 
-              const SizedBox(height: 24),
-
+              // Tombol untuk mengirim pengajuan partner dengan indikator loading
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
                   onPressed: _isSubmitting ? null : _submitApplication,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF10A05A),
+                    backgroundColor: Color(0xFF10A05A),
                     foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    padding: EdgeInsets.symmetric(vertical: 16),
                   ),
-                  child: _isSubmitting
-                      ? const CircularProgressIndicator(color: Colors.white)
-                      : const Text('Submit Application'),
+                  child: _isSubmitting ? CircularProgressIndicator(color: Colors.white) : Text('Submit Application'),
                 ),
               ),
             ],

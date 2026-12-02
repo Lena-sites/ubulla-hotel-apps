@@ -5,8 +5,7 @@ class ReservationReportsPage extends StatefulWidget {
   const ReservationReportsPage({super.key});
 
   @override
-  State<ReservationReportsPage> createState() =>
-      _ReservationReportsPageState();
+  State<ReservationReportsPage> createState() => _ReservationReportsPageState();
 }
 
 class _ReservationReportsPageState extends State<ReservationReportsPage> {
@@ -14,6 +13,7 @@ class _ReservationReportsPageState extends State<ReservationReportsPage> {
 
   late Future<List<Map<String, dynamic>>> reservationsFuture;
 
+  // Mengambil data reservasi partner saat halaman pertama kali dibuk
   @override
   void initState() {
     super.initState();
@@ -25,19 +25,21 @@ class _ReservationReportsPageState extends State<ReservationReportsPage> {
     const green = Color(0xFF10B981);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F3EC),
+      backgroundColor: Color(0xFFF5F3EC),
       appBar: AppBar(
-        title: const Text(
+        title: Text(
           'Reservation Reports',
           style: TextStyle(
             fontWeight: FontWeight.bold,
             color: Color(0xFF394438),
           ),
         ),
-        backgroundColor: const Color(0xFFF5F3EC),
-        foregroundColor: const Color(0xFF394438),
+        backgroundColor: Color(0xFFF5F3EC),
+        foregroundColor: Color(0xFF394438),
         elevation: 0,
       ),
+
+      // Menangani kondisi loading, error, dan data reservasi
       body: FutureBuilder(
         future: reservationsFuture,
         builder: (context, snapshot) {
@@ -45,18 +47,21 @@ class _ReservationReportsPageState extends State<ReservationReportsPage> {
             return const Center(child: CircularProgressIndicator());
           }
 
+          // Menampilkan pesan jika terjadi kesalahan saat mengambil data
           if (snapshot.hasError) {
             return Center(child: Text('Error: ${snapshot.error}'));
           }
 
           final reservations = snapshot.data ?? [];
 
+          // Menampilkan pesan jika belum ada reservas
           if (reservations.isEmpty) {
-            return const Center(child: Text('No reservations yet.'));
+            return Center(child: Text('No reservations yet.'));
           }
 
+          // Menampilkan seluruh data reservasi dalam bentuk daftar
           return ListView.builder(
-            padding: const EdgeInsets.all(16),
+            padding: EdgeInsets.all(16),
             itemCount: reservations.length,
             itemBuilder: (context, index) {
               final item = reservations[index];
@@ -65,21 +70,22 @@ class _ReservationReportsPageState extends State<ReservationReportsPage> {
 
               return Card(
                 color: Colors.white,
-                margin: const EdgeInsets.only(bottom: 12),
+                margin: EdgeInsets.only(bottom: 12),
                 child: Padding(
-                  padding: const EdgeInsets.all(16),
+                  padding: EdgeInsets.all(16),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
                         item['hotel_name'] ?? 'Hotel',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-                      const Divider(),
+                      Divider(),
 
+                      // Menampilkan informasi customer dan detail reservasi
                       Text('Customer: ${customer?['name'] ?? '-'}'),
                       Text('Email: ${customer?['email'] ?? '-'}'),
                       Text('Room: ${roomInfo?['room_type'] ?? '-'}'),
@@ -88,17 +94,19 @@ class _ReservationReportsPageState extends State<ReservationReportsPage> {
                       Text('Guests: ${item['guest'] ?? 0}'),
                       Text('Rooms: ${item['room'] ?? 0}'),
 
-                      const Divider(),
+                      Divider(),
 
+                      // Menampilkan total harga reservasi
                       Text(
                         'Total Price: Rp ${item['total_price'] ?? 0}',
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: green,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-                      const SizedBox(height: 8),
+                      SizedBox(height: 8),
 
+                      // Menampilkan status pembayaran dan status booking
                       Text('Payment Status: ${item['status'] ?? '-'}'),
                       Text('Booking Status: ${item['booking_status'] ?? '-'}'),
                     ],

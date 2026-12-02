@@ -25,6 +25,7 @@ class _PartnerHelpPageState extends State<PartnerHelpPage> {
     'Other',
   ];
 
+  // Memvalidasi dan mengirim laporan pengguna melalui SupportService
   Future<void> sendMessage() async {
     final subject = subjectController.text.trim();
     final message = messageController.text.trim();
@@ -38,6 +39,7 @@ class _PartnerHelpPageState extends State<PartnerHelpPage> {
       return;
     }
 
+    // Mengaktifkan status loading selama laporan dikirim
     setState(() => isSending = true);
 
     try {
@@ -68,12 +70,14 @@ class _PartnerHelpPageState extends State<PartnerHelpPage> {
         ),
       );
     } finally {
+      // Mengembalikan tombol ke kondisi normal setelah proses selesai
       if (mounted) {
         setState(() => isSending = false);
       }
     }
   }
 
+  // Membersihkan controller ketika halaman ditutup
   @override
   void dispose() {
     subjectController.dispose();
@@ -86,50 +90,50 @@ class _PartnerHelpPageState extends State<PartnerHelpPage> {
     return Scaffold(
       backgroundColor:  Colors.white,
       appBar: AppBar(
-        title: const Text('Help & Support'),
+        title: Text('Help & Support'),
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
+        padding: EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
+            Text(
               'Report an Issue',
               style: TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.bold,
               ),
             ),
-            const SizedBox(height: 8),
-            const Text(
+            SizedBox(height: 8),
+            Text(
               'Having trouble managing your hotel? '
                   'Send us a report and our team will assist you.',
               style: TextStyle(color: Colors.grey),
             ),
-            const SizedBox(height: 24),
+            SizedBox(height: 24),
 
-            const Text(
+            Text(
               'Subject',
               style: TextStyle(fontWeight: FontWeight.w600),
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: 8),
             TextField(
               controller: subjectController,
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 hintText: 'Enter your issue subject',
                 border: OutlineInputBorder(),
               ),
             ),
-            const SizedBox(height: 20),
+            SizedBox(height: 20),
 
-            const Text(
+            Text(
               'Category',
               style: TextStyle(fontWeight: FontWeight.w600),
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: 8),
             DropdownButtonFormField<String>(
               value: category,
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 border: OutlineInputBorder(),
               ),
               items: categories.map((item) {
@@ -144,38 +148,35 @@ class _PartnerHelpPageState extends State<PartnerHelpPage> {
                 }
               },
             ),
-            const SizedBox(height: 20),
+            SizedBox(height: 20),
 
-            const Text(
+            Text(
               'Message',
               style: TextStyle(fontWeight: FontWeight.w600),
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: 8),
             TextField(
               controller: messageController,
               maxLines: 7,
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 hintText: 'Describe your issue in detail...',
                 border: OutlineInputBorder(),
                 alignLabelWithHint: true,
               ),
             ),
-            const SizedBox(height: 24),
+            SizedBox(height: 24),
 
             SizedBox(
               width: double.infinity,
               height: 50,
               child: ElevatedButton(
                 onPressed: isSending ? null : sendMessage,
-                child: isSending
-                    ? const CircularProgressIndicator(
-                  color: Colors.white,
-                )
-                    : const Text('Send Report'),
+                // Menampilkan loading indicator ketika laporan sedang dikirim
+                child: isSending ? CircularProgressIndicator(color: Colors.white) : Text('Send Report'),
               ),
             ),
-            const SizedBox(height: 16),
-            const Center(
+            SizedBox(height: 16),
+            Center(
               child: Text(
                 'Our support team will receive your report '
                     'and can reply to your registered email.',

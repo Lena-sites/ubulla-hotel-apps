@@ -172,6 +172,7 @@ class _MyAppState extends State<MyApp>{
           navigatorKey: navigatorKey,
           debugShowCheckedModeBanner: false,
 
+          //sumber : sesi praktikum di kelas
           // LIGHT MODE
           theme: ThemeData(
             useMaterial3: true,
@@ -221,3 +222,9 @@ class _MyAppState extends State<MyApp>{
     );
   }
 }
+
+
+//Sumber : https://www.color-hex.com/color/10b981#10b981-color
+//beberapa warna ada yang coba custome sendiri, cthnya 0xFF10B981
+//FF = tingkat opacity (100% atau tidak transparan)
+//10B981 = kode warna hijau

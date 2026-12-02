@@ -18,18 +18,21 @@ class _PartnerProfilePageState extends State<PartnerProfilePage> {
   bool isLoading = true;
   bool isSaving = false;
 
+  // Memuat data profil partner saat halaman pertama kali dibuka
   @override
   void initState() {
     super.initState();
     _loadProfile();
   }
 
+  // Membersihkan controller ketika halaman ditutup
   @override
   void dispose() {
     _nameController.dispose();
     super.dispose();
   }
 
+  // Mengambil nama dari tabel profiles dan email dari akun Supabase yang sedang login
   Future<void> _loadProfile() async {
     try {
       final user = supabase.auth.currentUser;
@@ -44,8 +47,7 @@ class _PartnerProfilePageState extends State<PartnerProfilePage> {
           .eq('id', user.id)
           .maybeSingle();
 
-      _nameController.text =
-          response?['name'] ?? user.userMetadata?['name'] ?? '';
+      _nameController.text = response?['name'] ?? user.userMetadata?['name'] ?? '';
     } catch (e) {
       _showMessage('Failed to load profile: $e', isError: true);
     } finally {
@@ -57,6 +59,7 @@ class _PartnerProfilePageState extends State<PartnerProfilePage> {
     }
   }
 
+  // Memperbarui nama partner pada tabel profiles dan metadata akun Supabase
   Future<void> _saveProfile() async {
     final user = supabase.auth.currentUser;
     final name = _nameController.text.trim();
@@ -99,6 +102,7 @@ class _PartnerProfilePageState extends State<PartnerProfilePage> {
     }
   }
 
+  // Menampilkan dialog untuk memasukkan dan mengonfirmasi password baru
   Future<void> _changePassword() async {
     final passwordController = TextEditingController();
     final confirmController = TextEditingController();
@@ -107,23 +111,23 @@ class _PartnerProfilePageState extends State<PartnerProfilePage> {
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          title: const Text('Change Password'),
+          title: Text('Change Password'),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               TextField(
                 controller: passwordController,
                 obscureText: true,
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   labelText: 'New Password',
                   border: OutlineInputBorder(),
                 ),
               ),
-              const SizedBox(height: 14),
+              SizedBox(height: 14),
               TextField(
                 controller: confirmController,
                 obscureText: true,
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   labelText: 'Confirm New Password',
                   border: OutlineInputBorder(),
                 ),
@@ -133,7 +137,7 @@ class _PartnerProfilePageState extends State<PartnerProfilePage> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext, false),
-              child: const Text('Cancel'),
+              child: Text('Cancel'),
             ),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
@@ -141,7 +145,7 @@ class _PartnerProfilePageState extends State<PartnerProfilePage> {
                 foregroundColor: Colors.white,
               ),
               onPressed: () => Navigator.pop(dialogContext, true),
-              child: const Text('Update'),
+              child: Text('Update'),
             ),
           ],
         );
@@ -160,6 +164,7 @@ class _PartnerProfilePageState extends State<PartnerProfilePage> {
     passwordController.dispose();
     confirmController.dispose();
 
+    // Memastikan kedua password yang dimasukkan sama sebelum diperbarui
     if (password != confirmPassword) {
       _showMessage('Passwords do not match.', isError: true);
       return;
@@ -178,6 +183,7 @@ class _PartnerProfilePageState extends State<PartnerProfilePage> {
     }
   }
 
+  // Menampilkan pesan berhasil atau gagal menggunakan SnackBar
   void _showMessage(String message, {bool isError = false}) {
     if (!mounted) return;
 
@@ -192,28 +198,28 @@ class _PartnerProfilePageState extends State<PartnerProfilePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F3EC),
+      backgroundColor: Color(0xFFF5F3EC),
       appBar: AppBar(
-        title: const Text(
+        title: Text(
           'My Profile',
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
         backgroundColor: Colors.white,
-        foregroundColor: const Color(0xFF1F2937),
+        foregroundColor: Color(0xFF1F2937),
         elevation: 0,
       ),
       body: isLoading
-          ? const Center(child: CircularProgressIndicator())
+          ? Center(child: CircularProgressIndicator())
           : SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
+        padding: EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Container(
               width: double.infinity,
-              padding: const EdgeInsets.all(22),
+              padding: EdgeInsets.all(22),
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
+                gradient: LinearGradient(
                   colors: [
                     Color(0xFF193B40),
                     Color(0xFF31565A),
@@ -225,7 +231,7 @@ class _PartnerProfilePageState extends State<PartnerProfilePage> {
               ),
               child: Column(
                 children: [
-                  const CircleAvatar(
+                  CircleAvatar(
                     radius: 35,
                     backgroundColor: Colors.white,
                     child: Icon(
@@ -234,21 +240,19 @@ class _PartnerProfilePageState extends State<PartnerProfilePage> {
                       color: primaryGreen,
                     ),
                   ),
-                  const SizedBox(height: 12),
+                  SizedBox(height: 12),
                   Text(
-                    _nameController.text.isEmpty
-                        ? 'Partner Account'
-                        : _nameController.text,
-                    style: const TextStyle(
+                    _nameController.text.isEmpty ? 'Partner Account' : _nameController.text,
+                    style: TextStyle(
                       color: Colors.white,
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  const SizedBox(height: 5),
+                  SizedBox(height: 5),
                   Text(
                     email,
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: Colors.white70,
                       fontSize: 13,
                     ),
@@ -257,9 +261,10 @@ class _PartnerProfilePageState extends State<PartnerProfilePage> {
               ),
             ),
 
-            const SizedBox(height: 28),
+            SizedBox(height: 28),
 
-            const Text(
+            // Bagian untuk mengubah informasi pribadi partner
+            Text(
               'Personal Information',
               style: TextStyle(
                 fontSize: 18,
@@ -267,18 +272,18 @@ class _PartnerProfilePageState extends State<PartnerProfilePage> {
                 color: Color(0xFF1F2937),
               ),
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: 16),
 
-            const Text(
+            Text(
               'Full Name',
               style: TextStyle(fontWeight: FontWeight.w600),
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: 8),
             TextField(
               controller: _nameController,
               decoration: InputDecoration(
                 hintText: 'Enter your full name',
-                prefixIcon: const Icon(Icons.person_outline),
+                prefixIcon: Icon(Icons.person_outline),
                 filled: true,
                 fillColor: Colors.white,
                 border: OutlineInputBorder(
@@ -288,18 +293,18 @@ class _PartnerProfilePageState extends State<PartnerProfilePage> {
               ),
             ),
 
-            const SizedBox(height: 18),
+            SizedBox(height: 18),
 
-            const Text(
+            Text(
               'Email Address',
               style: TextStyle(fontWeight: FontWeight.w600),
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: 8),
             TextField(
               controller: TextEditingController(text: email),
-              readOnly: true,
+              readOnly: true, //hanya read (ga bisa diedit)
               decoration: InputDecoration(
-                prefixIcon: const Icon(Icons.email_outlined),
+                prefixIcon: Icon(Icons.email_outlined),
                 filled: true,
                 fillColor: Colors.grey.shade100,
                 border: OutlineInputBorder(
@@ -309,8 +314,9 @@ class _PartnerProfilePageState extends State<PartnerProfilePage> {
               ),
             ),
 
-            const SizedBox(height: 22),
+            SizedBox(height: 22),
 
+            // Tombol menyimpan perubahan nama dengan indikator loading
             SizedBox(
               width: double.infinity,
               height: 50,
@@ -324,10 +330,10 @@ class _PartnerProfilePageState extends State<PartnerProfilePage> {
                   ),
                 ),
                 child: isSaving
-                    ? const CircularProgressIndicator(
+                    ? CircularProgressIndicator(
                   color: Colors.white,
                 )
-                    : const Text(
+                    : Text(
                   'Save Changes',
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
@@ -336,9 +342,10 @@ class _PartnerProfilePageState extends State<PartnerProfilePage> {
               ),
             ),
 
-            const SizedBox(height: 30),
+            SizedBox(height: 30),
 
-            const Text(
+            // Bagian pengaturan keamanan akun partner
+            Text(
               'Security',
               style: TextStyle(
                 fontSize: 18,
@@ -346,7 +353,7 @@ class _PartnerProfilePageState extends State<PartnerProfilePage> {
                 color: Color(0xFF1F2937),
               ),
             ),
-            const SizedBox(height: 14),
+            SizedBox(height: 14),
 
             Card(
               color: Colors.white,
@@ -355,18 +362,18 @@ class _PartnerProfilePageState extends State<PartnerProfilePage> {
                 borderRadius: BorderRadius.circular(14),
               ),
               child: ListTile(
-                leading: const Icon(
+                leading: Icon(
                   Icons.lock_outline_rounded,
                   color: primaryGreen,
                 ),
-                title: const Text(
+                title: Text(
                   'Change Password',
                   style: TextStyle(fontWeight: FontWeight.w600),
                 ),
-                subtitle: const Text(
+                subtitle: Text(
                   'Update your account password.',
                 ),
-                trailing: const Icon(Icons.chevron_right_rounded),
+                trailing: Icon(Icons.chevron_right_rounded),
                 onTap: _changePassword,
               ),
             ),

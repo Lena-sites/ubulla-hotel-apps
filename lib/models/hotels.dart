@@ -69,9 +69,7 @@ class Hotels {
           (room) => room.roomType == 'Standard',
     ).toList();
 
-    final standardPrice = standardRoom.isNotEmpty
-        ? standardRoom.first
-        : null;
+    final standardPrice = standardRoom.isNotEmpty ? standardRoom.first : null;
 
     return Hotels(
       id: (json['id'] as num).toInt(),

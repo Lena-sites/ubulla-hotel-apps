@@ -528,9 +528,9 @@ class _AddHotelPageState extends State<AddHotelPage> {
                   fontWeight: FontWeight.bold,
                 ),
               ),
+              SizedBox(height: 6),
 
-              const SizedBox(height: 6),
-
+              //pilih fasilitas
               Text(
                 'Select the facilities available at your property.',
                 style: TextStyle(
@@ -538,15 +538,12 @@ class _AddHotelPageState extends State<AddHotelPage> {
                   color: Colors.grey.shade600,
                 ),
               ),
-
-              const SizedBox(height: 20),
-
+              SizedBox(height: 20),
               Wrap(
                 spacing: 10,
                 runSpacing: 10,
                 children: availableFacilities.map((facility) {
-                  final isSelected =
-                  selectedFacilities.contains(facility);
+                  final isSelected = selectedFacilities.contains(facility);
 
                   return FilterChip(
                     label: Text(facility),
@@ -563,32 +560,25 @@ class _AddHotelPageState extends State<AddHotelPage> {
                     selectedColor: Colors.green.shade100,
                     checkmarkColor: Colors.green.shade800,
                     side: BorderSide(
-                      color: isSelected
-                          ? Colors.green
-                          : Colors.grey.shade300,
+                      color: isSelected ? Colors.green : Colors.grey.shade300,
                     ),
                   );
                 }).toList(),
               ),
 
-              const SizedBox(height: 32),
-              const Divider(),
-              const SizedBox(height: 20),
+              SizedBox(height: 32),
+              Divider(),
+              SizedBox(height: 20),
 
-              // =====================================
               // ROOM DETAILS & PRICING
-              // =====================================
-
-              const Text(
+              Text(
                 'Room Details & Pricing',
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
                 ),
               ),
-
-              const SizedBox(height: 6),
-
+              SizedBox(height: 6),
               Text(
                 'Select available room types and enter their quantity and price.',
                 style: TextStyle(
@@ -596,43 +586,32 @@ class _AddHotelPageState extends State<AddHotelPage> {
                   color: Colors.grey.shade600,
                 ),
               ),
-
-              const SizedBox(height: 20),
+              SizedBox(height: 20),
 
               // STANDARD ROOM
-
               CheckboxListTile(
                 contentPadding: EdgeInsets.zero,
-                title: const Text(
-                  'Standard Room',
-                  style: TextStyle(fontWeight: FontWeight.w600),
-                ),
+                title: Text('Standard Room', style: TextStyle(fontWeight: FontWeight.w600)),
                 value: standardAvailable,
                 activeColor: Colors.green,
                 onChanged: null,
               ),
-
               if (standardAvailable) ...[
                 TextFormField(
                   controller: standardRoomsController,
                   keyboardType: TextInputType.number,
-                  decoration: const InputDecoration(
+                  decoration: InputDecoration(
                     labelText: 'Total Standard Rooms',
                     border: OutlineInputBorder(),
                   ),
                   validator: (value) {
-                    if (standardAvailable &&
-                        (value == null ||
-                            int.tryParse(value) == null ||
-                            int.parse(value) <= 0)) {
+                    if (standardAvailable && (value == null || int.tryParse(value) == null || int.parse(value) <= 0)) {
                       return 'Enter a valid room quantity';
                     }
                     return null;
                   },
                 ),
-
-                const SizedBox(height: 12),
-
+                SizedBox(height: 12),
                 TextFormField(
                   controller: standardPriceController,
                   keyboardType: TextInputType.number,
@@ -652,17 +631,12 @@ class _AddHotelPageState extends State<AddHotelPage> {
                   },
                 ),
               ],
-
-              const SizedBox(height: 16),
+              SizedBox(height: 16),
 
               // DELUXE ROOM
-
               CheckboxListTile(
                 contentPadding: EdgeInsets.zero,
-                title: const Text(
-                  'Deluxe Room',
-                  style: TextStyle(fontWeight: FontWeight.w600),
-                ),
+                title: Text('Deluxe Room', style: TextStyle(fontWeight: FontWeight.w600)),
                 value: deluxeAvailable,
                 activeColor: Colors.green,
                 onChanged: (value) {
@@ -671,7 +645,6 @@ class _AddHotelPageState extends State<AddHotelPage> {
                   });
                 },
               ),
-
               if (deluxeAvailable) ...[
                 TextFormField(
                   controller: deluxeRoomsController,
@@ -681,18 +654,13 @@ class _AddHotelPageState extends State<AddHotelPage> {
                     border: OutlineInputBorder(),
                   ),
                   validator: (value) {
-                    if (deluxeAvailable &&
-                        (value == null ||
-                            int.tryParse(value) == null ||
-                            int.parse(value) <= 0)) {
+                    if (deluxeAvailable && (value == null || int.tryParse(value) == null || int.parse(value) <= 0)) {
                       return 'Enter a valid room quantity';
                     }
                     return null;
                   },
                 ),
-
-                const SizedBox(height: 12),
-
+                SizedBox(height: 12),
                 TextFormField(
                   controller: deluxePriceController,
                   keyboardType: TextInputType.number,
@@ -702,27 +670,19 @@ class _AddHotelPageState extends State<AddHotelPage> {
                     border: OutlineInputBorder(),
                   ),
                   validator: (value) {
-                    if (deluxeAvailable &&
-                        (value == null ||
-                            double.tryParse(value) == null ||
-                            double.parse(value) <= 0)) {
+                    if (deluxeAvailable && (value == null || double.tryParse(value) == null || double.parse(value) <= 0)) {
                       return 'Enter a valid room price';
                     }
                     return null;
                   },
                 ),
               ],
-
-              const SizedBox(height: 16),
+              SizedBox(height: 16),
 
               // SUITE ROOM
-
               CheckboxListTile(
                 contentPadding: EdgeInsets.zero,
-                title: const Text(
-                  'Suite Room',
-                  style: TextStyle(fontWeight: FontWeight.w600),
-                ),
+                title: Text('Suite Room', style: TextStyle(fontWeight: FontWeight.w600)),
                 value: suiteAvailable,
                 activeColor: Colors.green,
                 onChanged: (value) {
@@ -731,7 +691,6 @@ class _AddHotelPageState extends State<AddHotelPage> {
                   });
                 },
               ),
-
               if (suiteAvailable) ...[
                 TextFormField(
                   controller: suiteRoomsController,
@@ -741,18 +700,13 @@ class _AddHotelPageState extends State<AddHotelPage> {
                     border: OutlineInputBorder(),
                   ),
                   validator: (value) {
-                    if (suiteAvailable &&
-                        (value == null ||
-                            int.tryParse(value) == null ||
-                            int.parse(value) <= 0)) {
+                    if (suiteAvailable && (value == null || int.tryParse(value) == null || int.parse(value) <= 0)) {
                       return 'Enter a valid room quantity';
                     }
                     return null;
                   },
                 ),
-
-                const SizedBox(height: 12),
-
+                SizedBox(height: 12),
                 TextFormField(
                   controller: suitePriceController,
                   keyboardType: TextInputType.number,
@@ -762,36 +716,23 @@ class _AddHotelPageState extends State<AddHotelPage> {
                     border: OutlineInputBorder(),
                   ),
                   validator: (value) {
-                    if (suiteAvailable &&
-                        (value == null ||
-                            double.tryParse(value) == null ||
-                            double.parse(value) <= 0)) {
+                    if (suiteAvailable && (value == null || double.tryParse(value) == null || double.parse(value) <= 0)) {
                       return 'Enter a valid room price';
                     }
                     return null;
                   },
                 ),
               ],
+              SizedBox(height: 32),
 
-              const SizedBox(height: 32),
-
-              // =====================================
               // SAVE HOTEL BUTTON
-              // =====================================
-
               SizedBox(
                 width: double.infinity,
                 height: 52,
                 child: ElevatedButton.icon(
                   onPressed: saveHotel,
-                  icon: const Icon(Icons.save_outlined),
-                  label: const Text(
-                    'Save Hotel',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
+                  icon: Icon(Icons.save_outlined),
+                  label: Text('Save Hotel', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.green,
                     foregroundColor: Colors.white,
@@ -801,8 +742,7 @@ class _AddHotelPageState extends State<AddHotelPage> {
                   ),
                 ),
               ),
-
-              const SizedBox(height: 20),
+              SizedBox(height: 20),
             ],
           ),
         ),
