@@ -10,6 +10,8 @@ class SignupPage extends StatefulWidget{
 }
 
 class _SignupPageState extends State<SignupPage>{
+
+  //deklarasi controller untuk field input
   final emailController = TextEditingController();
   final usernameController = TextEditingController();
   final passwordController = TextEditingController();
@@ -66,23 +68,15 @@ class _SignupPageState extends State<SignupPage>{
                       //kondisi klo fieldnya ditekan, bordernya tetap warna hitam
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide(
-                        color: Theme.of(context).colorScheme.outline,
-                      ),
+                      borderSide: BorderSide(color: Theme.of(context).colorScheme.outline,),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide(
-                        color: Theme.of(context).colorScheme.primary,
-                      ),
+                      borderSide: BorderSide(color: Theme.of(context).colorScheme.primary,),
                     ),
-                    floatingLabelStyle: TextStyle(
-                      color: Theme.of(context).colorScheme.primary,
-                    ),
+                    floatingLabelStyle: TextStyle(color: Theme.of(context).colorScheme.primary,),
                   ),
-                  style: TextStyle(
-                    color: Theme.of(context).colorScheme.onSurface,
-                  ),
+                  style: TextStyle(color: Theme.of(context).colorScheme.onSurface,),
                 ),
                 SizedBox(height: 20),
                 //input username
@@ -91,32 +85,22 @@ class _SignupPageState extends State<SignupPage>{
                   decoration: InputDecoration(
                       filled: true,
                       fillColor: Theme.of(context).colorScheme.surface,
-                      labelStyle: TextStyle(
-                        color: Theme.of(context).colorScheme.onSurface,
-                      ),
+                      labelStyle: TextStyle(color: Theme.of(context).colorScheme.onSurface,),
                       prefixIconColor: Theme.of(context).colorScheme.onSurface,
                       labelText: 'Username',
                       prefixIcon: Icon(Icons.email_outlined),
                       floatingLabelBehavior: FloatingLabelBehavior.auto, //supaya pas pencet field inputnya, textnya jd naik ke atas kiri
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide(
-                        color: Theme.of(context).colorScheme.outline,
-                      ),
+                      borderSide: BorderSide(color: Theme.of(context).colorScheme.outline),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide(
-                        color: Theme.of(context).colorScheme.primary,
-                      ),
+                      borderSide: BorderSide(color: Theme.of(context).colorScheme.primary),
                     ),
-                    floatingLabelStyle: TextStyle(
-                      color: Theme.of(context).colorScheme.primary,
-                    ),
+                    floatingLabelStyle: TextStyle(color: Theme.of(context).colorScheme.primary),
                   ),
-                  style: TextStyle(
-                    color: Theme.of(context).colorScheme.onSurface,
-                  ),
+                  style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
                 ),
                 SizedBox(height: 20),
                 //input password
@@ -126,9 +110,7 @@ class _SignupPageState extends State<SignupPage>{
                   decoration: InputDecoration(
                       filled: true,
                       fillColor: Theme.of(context).colorScheme.surface,
-                      labelStyle: TextStyle(
-                        color: Theme.of(context).colorScheme.onSurface,
-                      ),
+                      labelStyle: TextStyle(color: Theme.of(context).colorScheme.onSurface),
                       prefixIconColor: Theme.of(context).colorScheme.onSurface,
                       labelText: 'Create your Password',
                       prefixIcon: Icon(Icons.lock_outline),
@@ -146,23 +128,15 @@ class _SignupPageState extends State<SignupPage>{
                       ),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide(
-                        color: Theme.of(context).colorScheme.outline,
-                      ),
+                      borderSide: BorderSide(color: Theme.of(context).colorScheme.outline),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide(
-                        color: Theme.of(context).colorScheme.primary,
-                      ),
+                      borderSide: BorderSide(color: Theme.of(context).colorScheme.primary),
                     ),
-                    floatingLabelStyle: TextStyle(
-                      color: Theme.of(context).colorScheme.primary,
-                    ),
+                    floatingLabelStyle: TextStyle(color: Theme.of(context).colorScheme.primary),
                   ),
-                  style: TextStyle(
-                    color: Theme.of(context).colorScheme.onSurface,
-                  ),
+                  style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
                 ),
                 SizedBox(height: 25),
                 //tombol submit (Login)
@@ -217,11 +191,10 @@ class _SignupPageState extends State<SignupPage>{
                           SnackBar(content: Text('Account created successfully!')),
                         );
 
-                        Navigator.pushNamedAndRemoveUntil(
-                          context,
-                          '/',
-                              (route) => false,
-                        );
+                        //Membuka halaman baru berdasarkan nama route yang sudah didaftarkan di MaterialApp
+                        //home: const SplashScreen(), route '/' secara default mengarah ke SplashScreen
+                        //(route) => false menghapus seluruh halaman sebelumnya dari navigation stack
+                        Navigator.pushNamedAndRemoveUntil(context, '/', (route) => false);
                       } else {
                         // Jika perlu konfirmasi email
                         ScaffoldMessenger.of(context).showSnackBar(
@@ -285,12 +258,7 @@ class _SignupPageState extends State<SignupPage>{
                     Expanded(child: Divider()),
                     Padding(
                       padding: EdgeInsets.symmetric(horizontal: 15),
-                      child: Text(
-                        'OR',
-                        style: TextStyle(
-                          color: Theme.of(context).colorScheme.onSurfaceVariant,
-                        ),
-                      ),
+                      child: Text('OR', style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)),
                     ),
                     Expanded(child: Divider())
                   ],
@@ -341,7 +309,7 @@ class _SignupPageState extends State<SignupPage>{
                       //supaya ga ada efek2 di pas mau mencet tulisannya
                       style: TextButton.styleFrom(overlayColor: Colors.transparent),
                       child: Text('Log In', style: TextStyle(
-                        color: Color(0xFF10B981),
+                        color: Color(0xFF10B981), //Emerald Green
                         fontWeight: FontWeight.bold,
                         fontSize: 14,
                       ),

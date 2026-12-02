@@ -15,12 +15,14 @@ class LoginPage extends StatefulWidget{
 }
 
 class _LoginPageState extends State<LoginPage>{
+
+  //deklarasi controller untuk field input
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
 
   late final StreamSubscription<AuthState> authSubscription;
 
-  bool _obscurePassword = true; //menyembunyikan password
+  bool _obscurePassword = true; //deklarasi variabel untuk menyembunyikan password
   bool _isNavigating = false;
 
   @override
@@ -32,7 +34,6 @@ class _LoginPageState extends State<LoginPage>{
           !_isNavigating) {
         _isNavigating = true;
         _navigateBasedOnRole();
-        // Navigator.push(context, MaterialPageRoute(builder: (context) => const HomePage()));
       }
     });
   }
@@ -68,6 +69,9 @@ class _LoginPageState extends State<LoginPage>{
 
       final role = profile['role'];
 
+      //penggunaan pushAndRemovedUntil
+      //Supaya setelah admin berhasil login dan masuk ke AdminDashboard, admin tidak bisa menekan tombol Back lalu kembali ke halaman Login atau SplashScreen
+      //membuka halaman baru sekaligus menghapus halaman-halaman sebelumnya dari navigation stack
       if (role == 'admin') {
         Navigator.pushAndRemoveUntil(
           context,
@@ -209,32 +213,21 @@ class _LoginPageState extends State<LoginPage>{
                       ),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide(
-                        color: Theme.of(context).colorScheme.outline,
-                      ),
+                      borderSide: BorderSide(color: Theme.of(context).colorScheme.outline,),
                     ),
-
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide(
-                        color: Theme.of(context).colorScheme.primary,
-                      ),
+                      borderSide: BorderSide(color: Theme.of(context).colorScheme.primary,),
                     ),
-
-                    floatingLabelStyle: TextStyle(
-                      color: Theme.of(context).colorScheme.primary,
-                    ),
+                    floatingLabelStyle: TextStyle(color: Theme.of(context).colorScheme.primary,),
                   ),
-                  style: TextStyle(
-                    color: Theme.of(context).colorScheme.onSurface,
-                  ),
+                  style: TextStyle(color: Theme.of(context).colorScheme.onSurface,),
                 ),
                 SizedBox(height: 20),
                 //tombol submit (Login)
                 ElevatedButton(
                     onPressed: () async {
-                      if (emailController.text.trim().isEmpty ||
-                          passwordController.text.isEmpty) {
+                      if (emailController.text.trim().isEmpty || passwordController.text.isEmpty) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(content: Text('Email dan password wajib diisi')),
                         );
@@ -272,12 +265,7 @@ class _LoginPageState extends State<LoginPage>{
                     Expanded(child: Divider()),
                     Padding(
                       padding: EdgeInsets.symmetric(horizontal: 15),
-                      child: Text(
-                        'OR',
-                        style: TextStyle(
-                          color: Theme.of(context).colorScheme.onSurfaceVariant,
-                        ),
-                      ),
+                      child: Text('OR', style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant,),),
                     ),
                     Expanded(child: Divider())
                   ],

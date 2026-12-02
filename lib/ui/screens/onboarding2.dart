@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart'; //pake shared preference karnaa onboarding2 maunya cuman tampil 1x di awal before login/msh user baru
+import 'package:shared_preferences/shared_preferences.dart'; //pake shared preference karnaa onboarding2 maunya cuman tampil 1x di awal saat msh user baru
 import 'package:hotelapps/ui/authentication/login.dart';
 
 class Onboarding2 extends StatefulWidget{
@@ -15,7 +15,6 @@ class _Onboarding2State extends State<Onboarding2>{
     return Padding(
       padding: EdgeInsets.only(left: 20, top: 150, right: 20, bottom: 20),
       child: Column(
-        // crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Image.asset(
             'assets/images/fotoOnboarding2.png',
@@ -47,7 +46,8 @@ class _Onboarding2State extends State<Onboarding2>{
             onPressed: () async {
               final prefs = await SharedPreferences.getInstance();
 
-              //simpan status onboarding sudah selesai
+              //simpan status onboarding sudah selesai pada shared preferences
+              // hasSeenOnboarding = true saat menekan button get started
               await prefs.setBool('hasSeenOnboarding', true);
 
               if (!mounted) return;

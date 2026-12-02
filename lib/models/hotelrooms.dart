@@ -1,4 +1,5 @@
 class HotelRooms {
+  //atribut
   final int id;
   final int hotelId;
   final String roomType;
@@ -6,6 +7,7 @@ class HotelRooms {
   final int pricePerNight;
   final String currency;
 
+  //constructor
   HotelRooms({
     required this.id,
     required this.hotelId,
@@ -15,9 +17,15 @@ class HotelRooms {
     required this.currency,
   });
 
+  //membuat objek HotelRooms dari data JSON
   factory HotelRooms.fromJson(Map<String, dynamic> json) {
+    //mengambil data hotel_prices
     final rawPrices = json['hotel_prices'];
 
+    //Memeriksa bentuk data harga
+    //Ambil data pertama jika list tidak kosong. Kalau kosong, hasilnya null
+    //yang map artinya gunakan data secara langsung
+    //bukan list ataupun map, hasilnya null
     final price = rawPrices is List
         ? (rawPrices.isNotEmpty ? rawPrices.first : null)
         : rawPrices is Map

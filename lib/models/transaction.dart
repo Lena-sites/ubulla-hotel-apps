@@ -1,4 +1,5 @@
 class Transaction {
+  //atribut
   final int hotelId;
   final int roomId;
   final String hotelName;
@@ -10,6 +11,7 @@ class Transaction {
   final String paymentMethod;
   final int paymentMethodId;
 
+  //constructor
   Transaction({
     required this.hotelId,
     required this.roomId,
@@ -31,12 +33,11 @@ class Transaction {
       'hotel_name': hotelName,
       'guest': guest,
       'room': room,
-      'check_in': checkIn.toIso8601String().split('T')[0],
-      'check_out': checkOut.toIso8601String().split('T')[0],
+      'check_in': checkIn.toIso8601String().split('T')[0], //Mengubah objek DateTime menjadi String dengan format ISO 8601
+      'check_out': checkOut.toIso8601String().split('T')[0], //toIso8601String() menghasilkan tanggal + waktu, sedangkan .split('T')[0] mengambil tanggalnya saja
       'total_price': totalPrice,
       'payment_method': paymentMethod,
       'payment_method_id': paymentMethodId,
-
       'status': 'success',
       'booking_status': 'ongoing',
     };

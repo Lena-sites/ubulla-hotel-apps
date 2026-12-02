@@ -1,4 +1,5 @@
 class PaymentUser {
+  //atribut
   final int id;
   final String userId;
   final String cardholderName;
@@ -8,6 +9,7 @@ class PaymentUser {
   final bool isDefault;
   final DateTime createdAt;
 
+  //constructor
   PaymentUser({
     required this.id,
     required this.userId,
@@ -19,6 +21,7 @@ class PaymentUser {
     required this.createdAt,
   });
 
+  //membuat objek PaymentUser dari data JSON
   factory PaymentUser.fromJson(Map<String, dynamic> json) {
     return PaymentUser(
       id: json['id'],

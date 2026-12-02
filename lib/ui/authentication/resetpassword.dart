@@ -47,7 +47,7 @@ class  _ResetPasswordPageState extends State<ResetPasswordPage>{
                       textAlign: TextAlign.center
                   ),
                   SizedBox(height: 40),
-                  //input password baruu
+                  //input password baru
                   TextFormField(
                     controller: passwordController,
                     obscureText: _obscurePassword,
@@ -72,7 +72,7 @@ class  _ResetPasswordPageState extends State<ResetPasswordPage>{
                   SizedBox(height: 25),
                   //tombol reset password
                   ElevatedButton(
-
+                    //Dengan null, Flutter otomatis menonaktifkan tombol selama proses berlangsung
                     onPressed: isLoading ? null : () async {
                       // Validasi password kosong
                       if (passwordController.text.isEmpty) {
@@ -165,6 +165,7 @@ class  _ResetPasswordPageState extends State<ResetPasswordPage>{
                       isPasswordRecovery = false;
                       await Supabase.instance.client.auth.signOut();
                       if (!mounted) return;
+                      //buildernya di _ karna tujuan builder hanya membuat dan mengembalikan halaman LoginPage, bukan melakukan sesuatu yang membutuhkan BuildContext
                       Navigator.of(context).pushAndRemoveUntil(
                         MaterialPageRoute(builder: (_) => const LoginPage()),
                             (route) => false,
@@ -182,4 +183,3 @@ class  _ResetPasswordPageState extends State<ResetPasswordPage>{
     );
   }
 }
-

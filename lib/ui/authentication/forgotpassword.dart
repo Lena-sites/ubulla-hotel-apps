@@ -61,7 +61,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage>{
                   ),
                 ),
                 SizedBox(height: 20),
-                //tombol untuk mengirimkan link reset password
+                //tombol untuk mengirimkan link reset password (Send Reset Link)
                 ElevatedButton(
                     onPressed: isLoading ? null: () async {
                       if (emailController.text.trim().isEmpty){
@@ -103,7 +103,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage>{
                               content: Text('An error occurred. Please try again.'),
                             )
                         );
-                      } finally{
+                      } finally{ //mengembalikan loading ke kondisi awal setelah proses reset password selesai
                         if(mounted){
                           setState(() {
                             isLoading = false;
@@ -116,8 +116,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage>{
                         foregroundColor: Colors.white,
                         minimumSize: Size(double.infinity, 45) //lebar,tinggi
                     ),
-                    child: isLoading
-                        ? SizedBox(
+                    child: isLoading ? SizedBox(
                             width: 20,
                             height: 20,
                             child: CircularProgressIndicator(color: Colors.white,strokeWidth: 2),
@@ -131,7 +130,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage>{
                       Navigator.pop(context);
                     },
                     style: TextButton.styleFrom(overlayColor: Colors.transparent),
-                    child: Text('Back to Log In', style: TextStyle(color: Colors.black, fontSize: 14, decoration: TextDecoration.underline),)
+                    child: Text('Back to Log In', style: TextStyle(color: Colors.black, fontSize: 14, decoration: TextDecoration.underline))
                 )
               ],
             ),

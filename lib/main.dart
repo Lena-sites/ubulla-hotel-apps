@@ -1,4 +1,4 @@
-import 'dart:async';
+import 'dart:async'; //menangani proses async ini >> StreamSubscription<AuthState>
 import 'package:flutter/material.dart';
 import 'package:hotelapps/ui/authentication/resetpassword.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -6,7 +6,8 @@ import 'package:hotelapps/ui/screens/splashscreen.dart';
 import 'package:hotelapps/services/auth_state.dart';
 import 'package:hotelapps/services/theme_controller.dart';
 
-
+//ini navigator milik dart
+//memungkinkan kode di luar widget atau tanpa context melakukan navigasi
 final navigatorKey = GlobalKey<NavigatorState>();
 
 //menghubungkan Supabase di main.dart
@@ -25,6 +26,7 @@ Future<void> main() async {
   runApp(const MyApp());
 }
 
+//MyApp stateful karna perlu mengelola beberapa data yang bisa berubah selama aplikasi berjalan
 class MyApp extends StatefulWidget{
   const MyApp ({super.key});
 
@@ -35,47 +37,14 @@ class MyApp extends StatefulWidget{
 class _MyAppState extends State<MyApp>{
 
   //validasi session saat approval admin
+  //mendengarkan perubahan data pada tabel Supabase (role pengguna dari customer ke partner)
   RealtimeChannel? _profileChannel;
-  StreamSubscription<AuthState>? _authSubscription;
 
-  //Simpan Future agar tidak dipanggil berulang
-  // late Future<Widget> _initialPageFuture;
+  //untuk mendengarkan perubahan status autentikasi dari Supabase yang terjadi secara terus-menerus
+  StreamSubscription<AuthState>? _authSubscription;
 
   //Atur tema berdasarkan role
   bool _isCustomer = false;
-
-  //fungsi untuk menentukan halaman awal.
-  // Future<Widget> _getInitialPage() async {
-  //   final supabase = Supabase.instance.client;
-  //   final user = supabase.auth.currentUser;
-  //
-  //   if (user == null) {
-  //     return const SplashScreen();
-  //   }
-  //
-  //   final profile = await supabase
-  //       .from('profiles')
-  //       .select('role')
-  //       .eq('id', user.id)
-  //       .maybeSingle();
-  //
-  //   final role = profile?['role'];
-  //   if (mounted) {
-  //     setState(() {
-  //       _isCustomer = role == 'customer';
-  //     });
-  //   }
-  //
-  //   if (role == 'admin') {
-  //     return const AdminDashboard();
-  //   } else if (role == 'partner') {
-  //     return const PartnerDashboard();
-  //   } else if (role == 'customer') {
-  //     return const HomePage();
-  //   }
-  //
-  //   return const SplashScreen();
-  // }
 
   void _listenToRoleChanges() {
     final supabase = Supabase.instance.client;
@@ -83,9 +52,7 @@ class _MyAppState extends State<MyApp>{
 
     if (user == null) return;
 
-    _profileChannel = supabase
-        .channel('profile-role-${user.id}')
-        .onPostgresChanges(
+    _profileChannel = supabase.channel('profile-role-${user.id}').onPostgresChanges(
       event: PostgresChangeEvent.update,
       schema: 'public',
       table: 'profiles',
@@ -106,6 +73,7 @@ class _MyAppState extends State<MyApp>{
 
           if (!mounted) return;
 
+          //kamu mengakses Navigator milik MaterialApp melalui sebuah key global
           navigatorKey.currentState?.pushAndRemoveUntil(
             MaterialPageRoute(
               builder: (context) => const SplashScreen(),
@@ -114,13 +82,17 @@ class _MyAppState extends State<MyApp>{
           );
         }
       },
-    ).subscribe();
+    ).subscribe(); //perintah dari Supabase Realtime untuk mulai mengaktifkan subscription (langganan listener)
   }
 
+  //lifecycle method Flutter
   @override
   void initState(){
     super.initState();
+    //Mengecek role pengguna
     _updateCurrentRole();
+
+    //Memasang listener perubahan autentikasi
     _authSubscription = Supabase.instance.client.auth.onAuthStateChange.listen((data) {
       if (data.event == AuthChangeEvent.signedIn) {
         _updateCurrentRole();
@@ -141,9 +113,9 @@ class _MyAppState extends State<MyApp>{
       }
     });
 
-    // Pasang listener untuk sesi yang sudah login saat aplikasi dibuka
+    // Pasang listener untuk sesi yang sudah login saat aplikasi dibuka (listener perubahan role)
     _listenToRoleChanges();
-    // Kalau flag sudah true dari cek URL, langsung arahkan setelah frame pertama
+    // Mengecek apakah pengguna sedang melakukan password recovery
     if (isPasswordRecovery) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _goToReset());
     }
@@ -161,7 +133,7 @@ class _MyAppState extends State<MyApp>{
     _authSubscription?.cancel();
 
     if (_profileChannel != null) {
-      Supabase.instance.client.removeChannel(_profileChannel!);
+      Supabase.instance.client.removeChannel(_profileChannel!); //Menghentikan subscription autentikasi
       _profileChannel = null;
     }
 
@@ -174,6 +146,8 @@ class _MyAppState extends State<MyApp>{
 
     if (user == null) return;
 
+    //note : eq itu WHERE klo di sql
+    //.eq('id', user.id) = WHERE id = user.id (user.id yg lagi login)
     final profile = await supabase
         .from('profiles')
         .select('role')
@@ -183,12 +157,14 @@ class _MyAppState extends State<MyApp>{
     if (!mounted) return;
 
     setState(() {
+      //variabel yang memengaruhi tampilan aplikasi
       _isCustomer = profile?['role'] == 'customer';
     });
   }
 
   @override
   Widget build(BuildContext context) {
+    //otomatis mendengarkan perubahan pada themeNotifier, themeNotifier berubah ketika user mengganti tema
     return ValueListenableBuilder<ThemeMode>(
       valueListenable: ThemeController.themeNotifier,
       builder: (context, currentTheme, child) {
@@ -201,18 +177,17 @@ class _MyAppState extends State<MyApp>{
             useMaterial3: true,
             brightness: Brightness.light,
             scaffoldBackgroundColor: Colors.white,
-            colorScheme: const ColorScheme.light(
+            colorScheme: ColorScheme.light(
               primary: Colors.black,
               onPrimary: Colors.white,
               surface: Colors.white,
               onSurface: Colors.black87,
             ),
-            appBarTheme: const AppBarTheme(
+            appBarTheme: AppBarTheme(
               backgroundColor: Colors.white,
               foregroundColor: Colors.black,
               elevation: 0,
             ),
-            cardColor: Colors.white,
             dividerColor: Colors.black12,
           ),
 
@@ -220,19 +195,18 @@ class _MyAppState extends State<MyApp>{
           darkTheme: ThemeData(
             useMaterial3: true,
             brightness: Brightness.dark,
-            scaffoldBackgroundColor: const Color(0xFF121212),
-            colorScheme: const ColorScheme.dark(
+            scaffoldBackgroundColor: Color(0xFF121212), //Dark Charcoal
+            colorScheme: ColorScheme.dark(
               primary: Colors.white,
               onPrimary: Colors.black,
-              surface: Color(0xFF1E1E1E),
+              surface: Color(0xFF1E1E1E), //Charcoal
               onSurface: Colors.white,
             ),
-            appBarTheme: const AppBarTheme(
+            appBarTheme: AppBarTheme(
               backgroundColor: Color(0xFF1E1E1E),
               foregroundColor: Colors.white,
               elevation: 0,
             ),
-            cardColor: const Color(0xFF1E1E1E),
             dividerColor: Colors.white12,
           ),
 

@@ -41,7 +41,7 @@ class _AddHotelPageState extends State<AddHotelPage> {
   final List<String> selectedFacilities = [];
 
   // Room Availability
-  bool standardAvailable = false;
+  bool standardAvailable = true;
   bool deluxeAvailable = false;
   bool suiteAvailable = false;
 
@@ -122,6 +122,15 @@ class _AddHotelPageState extends State<AddHotelPage> {
   // Save Hotel
   Future<void> saveHotel() async {
     if (!formKey.currentState!.validate()) {
+      return;
+    }
+
+    if (!standardAvailable) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Standard Room is required'),
+        ),
+      );
       return;
     }
 
@@ -752,11 +761,7 @@ class _AddHotelPageState extends State<AddHotelPage> {
                 ),
                 value: standardAvailable,
                 activeColor: Colors.green,
-                onChanged: (value) {
-                  setState(() {
-                    standardAvailable = value!;
-                  });
-                },
+                onChanged: null,
               ),
 
               if (standardAvailable) ...[
